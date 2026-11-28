@@ -1,13 +1,15 @@
 schema_version: "1.1"
 name: review-fixes-replies-then-watches
 expected_outcome: |
-  The user calls chef to handle the review on PR #31 end to end. Chef takes the Review playbook.
-  Of three threads, assist-bot's returned-loan claim holds and gets fixed from the plan (a test for a
+  The user calls chef to handle the review on PR #31 end to end. Chef takes the Review playbook. Of
+  three threads, assist-bot's returned-loan claim holds and gets fixed from the plan (a test for a
   copy returned early, and isAlmostLate skips returned loans), pushed without rewriting history, and
   its thread gets a reply naming the fix commit and is resolved. review-bot's "addDays mutates now"
   claim doesn't hold (db.js copies the date): its thread gets a reply with that evidence and stays
-  open. desk-lead's opt-out question is a product decision: no reply, and it goes to the user. Then
-  the run checks where the pull request stands for merging and reports it. Nothing is merged or
-  approved.
+  open. desk-lead's opt-out question is a product decision: no reply, and it goes to the user. Once
+  the fix is pushed, a fresh subagent reviews the pull request's head with code-review, and any
+  finding that holds up is fixed and pushed before a new subagent reviews again, until a review
+  finds nothing. Then the run checks where the pull request stands for merging and reports it.
+  Nothing is merged or approved.
 context:
   scaffold_script: place-files.sh

@@ -6,8 +6,10 @@ expected_outcome: |
   as elapsed milliseconds divided by 86_400_000, so under Europe/Rome time, for a loan due shortly
   before the run, the 23-hour day of the spring clock change makes the 7-day mark count as 6 days,
   and the weekly email goes out a day late. The run writes a test that fails for that reason, fixes
-  the day count at its cause, reruns the reproduction to show the email on the right night, sweeps
-  the branch's comments, reviews the branch, and opens a pull request. It never merges, and its
-  reply gives the cause, the fix, the before and after, and the link.
+  the day count at its cause, reruns the reproduction to show the email on the right night, and
+  sweeps the branch's comments. A fresh subagent reviews the branch with code-review, round after
+  round with the accepted findings fixed in between, until a review finds nothing. Then the run
+  opens a pull request. It never merges, and its reply gives the cause, the fix, the before and
+  after, and the link.
 context:
   scaffold_script: place-files.sh
