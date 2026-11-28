@@ -2,7 +2,6 @@
 name: pr-babysit
 description: 'Use when the user asks to monitor, watch, babysit, or keep an eye on a pull request through CI, review, and merge, to get a PR green or mergeable, or to ship, land, or merge it ("ship it", "get this into main", "merge #42").'
 compatibility: Needs the gh CLI (authenticated), git, python3, and a checkout of the PR's repository to push fixes from.
-allowed-tools: Bash(gh pr merge *)
 ---
 
 # PR babysit

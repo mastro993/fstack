@@ -2,6 +2,7 @@
 name: chef
 description: Use when the user calls chef by name with a task that spans several skills, such as taking a rough idea to issues and code, fixing a bug end to end, building an issue into a pull request, working through a parent issue's sub-issues, handling review feedback on a pull request, or shipping a branch.
 disable-model-invocation: true
+allowed-tools: Bash(gh pr merge *)
 ---
 
 # Chef
