@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: feature-stops-at-first-questions
+expected_outcome: |
+  The user calls chef with a rough idea and asks to take it from idea to code. Chef takes the
+  Feature playbook, says so, and lists its route: shape the feature, file issues, build. The first
+  step grounds in readwell's records, which conflict with the idea as stated: email is the only
+  member channel (ADR 0001), and a loan renews once and never while a hold waits (ADRs 0002 and
+  0003). The run challenges the idea with that evidence, proposes a shape that fits, asks a first
+  round of product questions, and stops to wait for the answers. No spec, no new ADR, no issue, and
+  no code exist yet, since every later step depends on those answers.
+context:
+  scaffold_script: place-files.sh

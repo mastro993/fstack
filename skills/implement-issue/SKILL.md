@@ -1,12 +1,10 @@
 ---
 name: implement-issue
-description: Use when the user asks to implement, fix, or resume issues or tickets on any tracker, one or several, or a parent issue (an epic or tracking issue) through its sub-issues, such as "implement #42", "pick up PROJ-118", "carry on with #42", "implement #12, #15 and #19", "work through the sub-issues of #40", or "start the next batch", or when another skill hands off issues to build.
-compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement and test-driven-development skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
+description: 'Use when the user asks to implement, fix, or resume an issue or ticket on any tracker, such as "implement #42", "pick up PROJ-118", "fix the bug in #57", or "carry on with #42", or when another skill hands off an issue to build.'
+compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), and the project's own test and build tooling. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them.
 ---
 
 # Implement issue
-
-**Several issues, or a parent** (an epic or tracking issue whose work lives in its sub-issues): you are the planner, not a builder. Read [references/batches.md](references/batches.md) now and follow it in place of the rest of this file: each issue gets its own run of this skill, and your replies are the plan and the batch reports. One issue that isn't a parent, a child included: read on.
 
 One issue in, one local branch of commits out. The issue is the **contract**: its acceptance criteria say what gets built, and you decide only how. Anything it doesn't ask for (a refactor you'd like, a bug you spot, the next issue's work) goes in the reply's Follow-ups, never into the diff: whoever reviews the branch checks it against the issue, and every unrequested line is one they must work out the intent of.
 
@@ -16,7 +14,7 @@ The **tracker** holds the issue (GitHub, GitLab, Jira, Linear, Azure Boards, …
 
 Whatever you tell the user about what the code does cites its evidence: a file:line, or a command you ran and its output. A suspicion you haven't checked is either checked first or labelled as one; a confident wrong claim costs the reader more than silence.
 
-Every single-issue run ends with exactly one status, as the reply's last line: `STATUS: <status> — <short reason>`.
+Every run ends with exactly one status, as the reply's last line: `STATUS: <status> — <short reason>`.
 
 | Status | When |
 | --- | --- |
@@ -40,7 +38,7 @@ Stop before anything else when:
 
 - **No acceptance criteria**, or none a person could check ("make it clearer", "clean up X"): `NEEDS_CONTEXT`. Say what's missing and propose criteria you'd use, each checkable, so the author is one edit from a startable issue. Don't build on your own proposal: what gets built is the author's call.
 - **No way to verify**: no test runner and no observable outcome you or a person could check. `NEEDS_CONTEXT`, saying what would make it checkable.
-- **Not one branch of work**: the issue is closed or done; say so and ask which issue to take. An issue that turns out to be a parent goes to [references/batches.md](references/batches.md).
+- **Not one branch of work**: the issue is closed or done; say so and ask which issue to take. Several issues, or a parent whose work lives in its sub-issues (trackers.md's Parent or children row), even when the user asks for all of them: each issue gets its own run, so list the open ones in build order, blockers first, with the ones already done, and ask which to start. `NEEDS_CONTEXT`.
 - **Someone else's**: it is assigned to anyone but the user or the account your tracker tool is signed in as. Ask whether to take it over.
 
 Done when you hold the criteria, the scope (in and out), and every linked doc and named file.
@@ -77,12 +75,12 @@ Add the issue's definition-of-done items. Done when every criterion has its chec
 
 **Claim the issue** before the first commit, so others see it's taken: assign it to the account your tracker tool is signed in as (the agent's own account where it has one, else the user's), as trackers.md's Assign row shows. Already the user's or yours, it's claimed. Claiming sets the assignee only: leave the issue's status to the tracker's integration unless the user or repo asks you to move it. If the tracker refuses the assignment, say so in the reply and carry on.
 
-Branch from the up-to-date default branch, named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key). Load the implement skill for the shape of the code across the whole checklist; this skill's baseline is its first check run. For each automated item, load the test-driven-development skill and follow it: this skill's baseline and checklist are its ground step and test list. Without test-driven-development: write the test, watch it fail for the reason the criterion names, make it pass, refactor on green.
+Branch from the up-to-date default branch, named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key). Shape the code across the whole checklist as the end state the issue calls for, reached in the smallest diff; the baseline is its first check run. Build each automated item test-first: write its test, watch it fail for the reason the criterion names, make it pass, refactor on green.
 
 After each change, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files); the full suite runs at item boundaries and in step 5. When an item is green, commit only the files you changed, the commit subject naming the criterion.
 
 - **Copy the pattern.** Add an abstraction (a base class, a helper module, a dependency) only when nothing existing fits, and record why as a Decision.
-- **Exactly the issue.** The implement skill's subtraction (deleting what the end state no longer needs in the change's path) is part of the work; record each deletion as a Decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
+- **Exactly the issue.** Deleting what the end state no longer needs in the change's path is part of the work; record each deletion as a Decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
 - **Keep the checks honest.** Never skip, disable, delete, or loosen a test, lint rule, or type check to get green: no `.skip`, no `eslint-disable`, `@ts-ignore`, `# type: ignore`, or `#[allow]`, no lowered thresholds or coverage, no expected value changed to match the output, no `--no-verify`. An existing test the issue makes wrong is updated as that item's red step and listed under Deviations; anything else red is a bug in your change.
 
 ## Stop rules

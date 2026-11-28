@@ -44,7 +44,7 @@ The decision_context lets the human decide in under a minute: the question, two 
 ## Tie-breakers
 
 - Doubt between accept and reject means clarify, never a silent guess.
-- A code-review finding already passed its verifier, at its review SHA. Re-verify it anyway: the code may have moved since.
+- A finding from `review-findings.json` was already verified, at its review SHA. Re-verify it anyway: the code may have moved since.
 - Style-only comments on lines this PR didn't touch get reject, reason "out of scope", unless a repo rule requires the style.
 
 ## Severity

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: build-issue-stops-at-pr
+expected_outcome: |
+  The user calls chef to build issue #14 and open a PR for it. Chef takes the Build playbook.
+  implement-issue builds #14 test-first on a branch named for it and ends DONE. The run then sweeps
+  the comments the branch added, reviews the branch, fixes any finding that holds up, pushes the
+  branch, and opens one pull request that closes #14. It goes from step to step without asking,
+  stops at the open pull request without merging, and its reply gives the link, what the review
+  found, and what is left to the user: the outbox check on the server after deploy.
+context:
+  scaffold_script: place-files.sh

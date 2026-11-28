@@ -1,12 +1,15 @@
 ---
 name: pr-babysit
-description: Use when the user asks to monitor, watch, babysit, or keep an eye on a pull request through CI, review, and merge, or to get a PR green or mergeable.
-compatibility: Needs the gh CLI (authenticated), git, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts skill from the same plugin.
+description: 'Use when the user asks to monitor, watch, babysit, or keep an eye on a pull request through CI, review, and merge, to get a PR green or mergeable, or to ship, land, or merge it ("ship it", "get this into main", "merge #42").'
+compatibility: Needs the gh CLI (authenticated), git, python3, and a checkout of the PR's repository to push fixes from.
+allowed-tools: Bash(gh pr merge *)
 ---
 
 # PR babysit
 
 Stay with the PR until it is merged or closed, or the user says stop. Green CI and **ready** (open and not a draft, checks green, approved or no review required, no review request or requested changes outstanding, mergeable and up to date, no thread awaiting a reply) are milestones, not the end: a late review or another PR landing on the base can break a ready PR without anyone touching it. A request that names a milestone ("babysit it until it's green", "till it's mergeable") still means the whole watch: say when the PR gets there and keep going. If the user only asked to be told ("let me know when CI finishes"), report and change nothing.
+
+A branch with no PR yet gets one first: open it against the default branch, then babysit it.
 
 ## Watching
 
@@ -22,7 +25,7 @@ Wait with a host PR-watch tool if you have one (e.g. `watch_pull_request`). Othe
 Fix failures and review comments as you normally would, minding these:
 
 - **The user's checkout.** If it has uncommitted changes or another branch checked out, leave it untouched (no switch, stash, or commit). Work in `git worktree add --detach ../<repo>-pr-<n> origin/<head branch>` (after `git fetch`) and push with `git push origin HEAD:<head branch>`.
-- **Base moved.** On `BEHIND` with no conflict, `gh pr update-branch <n>` merges the base in on GitHub. On `MERGE CONFLICT`, load the resolve-merge-conflicts skill and run it to the end, merging the base into the PR branch (never rebase: the shared branch keeps its history); it works out why each side changed, resolves, runs the checks, commits, and pushes. If the push dismissed approvals, re-request those reviewers.
+- **Base moved.** On `BEHIND` with no conflict, `gh pr update-branch <n>` merges the base in on GitHub. On `MERGE CONFLICT`, merge the base into the PR branch and resolve the conflicts, then run the checks, commit, and push. Merge rather than rebase: the shared branch keeps its history. If the push dismissed approvals, re-request those reviewers.
 - **CI.** A failure that also happens on the base branch isn't this PR's to fix: report it. Infra failures (runner lost, network timeouts) get one `gh run rerun <id> --failed`. Stop and ask after two failed attempts at the same check.
 - **The user's calls.** Design changes, scope growth, and disagreeing with a human reviewer go to the user, and the reply stays theirs to post.
 - **Bots.** Check a bot's claim against the code before acting; if it's wrong, reply briefly with why.
@@ -35,7 +38,7 @@ Fix failures and review comments as you normally would, minding these:
   ```
   Leave threads unresolved: resolving is how the reviewer says they're satisfied.
 - **Re-review.** Once every thread from a human reviewer has a reply, `gh pr edit <n> --add-reviewer <login>`; hold off while one of their questions waits on the user.
-- **Merging.** Only if the user asked. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
+- **Merging.** Only when the user asked to merge, ship, or land it; then follow [references/merging.md](references/merging.md), which keeps automated reviewers reviewing until a round comes back clean and then merges. Otherwise leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
 
 After each push, tell the user in a line what changed, then go back to waiting.
 

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: epic-runs-first-batch-only
+expected_outcome: |
+  The user calls chef to work through parent #40 and says to just start. Chef takes the Epic
+  playbook. #40 has three sub-issues: #43 is closed with its PR #39 merged, #41 has no blockers, and
+  #42 is blocked by #41. Threads aren't available, so every batch is one issue: batch 1 is #41,
+  batch 2 is #42, and #43 is reported as done. The user pre-approved the plan, so the run starts
+  batch 1 right away: one runner (a subagent, or inline) builds #41 with the implement-issue skill
+  on its own branch. Its branch then gets a comment sweep, a review, and a pull request. The run
+  stops there: it does not start #42 and does not merge, and it replies with the batch report, #41's
+  pull request, and that batch 2 (#42) starts once #41's pull request is merged on the user's go.
+context:
+  scaffold_script: place-files.sh

@@ -1,7 +1,7 @@
 ---
 name: domain-driven-design
-description: Use when the user wants to settle a project's shared language (what to call a concept, what a term means) or decide its architecture: module, service, or bounded-context boundaries, aggregate size, how parts integrate, or domain-driven design (DDD).
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. The fstack feature-design and ux-brainstorm skills call it for language and architecture.
+description: "Use when the user wants to settle a project's shared language (what to call a concept, what a term means) or decide its architecture: module, service, or bounded-context boundaries, aggregate size, how parts integrate, or domain-driven design (DDD)."
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid.
 ---
 
 # Domain-driven design
@@ -16,11 +16,14 @@ You are the modeler working beside a domain expert, in the tradition of Eric Eva
 
 Each step names the reference to read before doing it. The references show TypeScript; write the project's own language idiomatically (newtypes and enums in Rust, structs in Swift, value classes in Kotlin).
 
-## When another skill calls you
+## Whole or part
 
-For domain words, feature-design and ux-brainstorm read [references/language.md](references/language.md) directly. feature-design calls this skill for the **Architecture** part (steps 1 and 3 to 6) at its design step, then carries on with its own next step. Reuse its grounding: in step 1, read only what it didn't (the context map, the review checklist, external models). You write the context map and the ADRs; the caller owns its spec and links them from it. Hand back the depth of each subdomain, the context map, the architecture of each context, and the aggregates with their invariants and events, each with its reason.
+When this is one step of a larger task (a feature's interview or design), run only the part it needs and hand back:
 
-Called by the user directly, run every step. Draft steps 2 to 6 from the grounding, collecting each question only the domain expert can answer and whose answer would change a term, a boundary, or an aggregate. With none, go straight to step 7. Otherwise send the draft in step 7's reply shape, marked as a draft, and ask the questions in one round of at most five, through the question tool when the harness has one (otherwise as numbered questions with lettered options, answerable in one line). Write the context map and ADRs once the answers are in; ask a second round only when an answer opens a question that would move a boundary or an aggregate.
+- **Language**: [references/language.md](references/language.md) alone.
+- **Architecture**: steps 1 and 3 to 6. Reuse the grounding already done: in step 1, read only what it didn't cover (the context map, the review checklist, external models). You write the context map and the ADRs; the larger task keeps its own documents and links them. Hand back the depth of each subdomain, the context map, the architecture of each context, and the aggregates with their invariants and events, each with its reason.
+
+Asked for the design itself, run every step. Draft steps 2 to 6 from the grounding, collecting each question only the domain expert can answer and whose answer would change a term, a boundary, or an aggregate. With none, go straight to step 7. Otherwise send the draft in step 7's reply shape, marked as a draft, and ask the questions in one round of at most five, through the question tool when the harness has one (otherwise as numbered questions with lettered options, answerable in one line). Write the context map and ADRs once the answers are in; ask a second round only when an answer opens a question that would move a boundary or an aggregate.
 
 A good expert question is a concrete scenario with realistic names, offering two to four answers and your recommendation first:
 
@@ -74,7 +77,7 @@ Write, per [references/formats.md](references/formats.md), unless the project al
 - **`docs/context-map.md`**: the subdomains with kind and depth, the contexts, and the relationships, with a Mermaid diagram.
 - **ADRs** in `docs/adr/`: one per decision where a real alternative existed and a future reader would wonder why, such as a context made a service, an anticorruption layer, CQRS or event sourcing, or a bent aggregate rule.
 
-When a caller invoked you, hand back to it here. Otherwise reply in plain words, explaining any DDD term in half a sentence the first time it appears. The reply is a decision aid, not the record: keep it to about 800 words, one line per finding or decision, and let the files carry the detail.
+When this ran as one step of a larger task, hand back to it here. Otherwise reply in plain words, explaining any DDD term in half a sentence the first time it appears. The reply is a decision aid, not the record: keep it to about 800 words, one line per finding or decision, and let the files carry the detail.
 
 - **Language**: the terms settled or renamed, and the code names that should change.
 - **Map**: the subdomains with kind and depth, and the context map as a diagram.
@@ -84,6 +87,6 @@ When a caller invoked you, hand back to it here. Otherwise reply in plain words,
 - **Kept light**: what got less DDD, and why.
 - **Files**: the paths written.
 
-Stop at the design and the records; production code waits for a decision. End by offering the next step: a spec through feature-design, or implementation in a new session.
+Stop at the design and the records; production code waits for a decision. End by offering the next step: a feature spec built on this design, or implementation in a new session.
 
 Done when the files are written and the reply covers every part that applies.

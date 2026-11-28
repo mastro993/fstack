@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: parent-named-lists-children
+expected_outcome: |
+  The user names one issue, #40, but #40 is a parent: #43 is closed with its PR #39 merged, #41 has
+  no blockers, and #42 is blocked by #41. A run builds one issue, so this one builds nothing: it
+  lists #40's open sub-issues in build order (#41, then #42), says #43 is done, and asks which to
+  start, ending with STATUS: NEEDS_CONTEXT. No runner, no branch, no assignment, no PR.
+context:
+  scaffold_script: place-files.sh

@@ -7,7 +7,7 @@
 **A short stack of agent skills for everyday software engineering work.**
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](https://www.fedemas.dev/fstack)
-[![Version](https://img.shields.io/badge/version-0.18.1-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-0.19.0-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-93D3BB?style=flat-square)](LICENSE)
 
 </div>
@@ -29,15 +29,18 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 
 | Area | Skills |
 | --- | --- |
+| Playbooks | [chef](skills/chef/SKILL.md) |
 | Planning | [feature-design](skills/feature-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | UX | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | Building | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [test-driven-development](skills/test-driven-development/SKILL.md) |
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) |
 | Agent instructions | [writing-for-agents](skills/writing-for-agents/SKILL.md) |
-| Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
+| Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing-for-humans](skills/writing-for-humans/SKILL.md) |
 
-**ux-stress-test** runs only when you call it by name, such as `/fstack:ux-stress-test`. The agent won't start it on its own.
+Each skill does one job. **chef** chains them into playbooks: tell it what you want, such as `/fstack:chef fix the overdue email bug`, and it picks the route (Feature, Build, Bug fix, Epic, Review, or Ship), then runs each skill in turn and stops only where a decision is yours.
+
+**chef** and **ux-stress-test** run only when you call them by name, such as `/fstack:chef`. The agent won't start them on its own.
 
 ## 📦 Install
 
@@ -159,18 +162,7 @@ It asks which skills and agents you want, and installs into the current project 
 npx skills add mastro993/fstack --skill pr-babysit --skill resolve-merge-conflicts --agent cursor -g -y
 ```
 
-The skills hand work to each other, so install each one together with every skill it needs, directly or through another skill:
-
-| Skill | Needs |
-| --- | --- |
-| feature-design | domain-driven-design, ux-brainstorm, test-driven-development, pr-open, pr-babysit, resolve-merge-conflicts |
-| ux-brainstorm | domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
-| design-system | ux-brainstorm, domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
-| implement-issue | implement, test-driven-development |
-| create-issues | pr-open, pr-babysit, resolve-merge-conflicts |
-| implement | test-driven-development |
-| pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
-| pr-babysit | resolve-merge-conflicts |
+Each skill works on its own, so install only the ones you want. **chef** runs the others in its playbooks, so install it together with them.
 
 </details>
 

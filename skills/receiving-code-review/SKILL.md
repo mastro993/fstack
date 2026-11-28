@@ -1,7 +1,7 @@
 ---
 name: receiving-code-review
-description: Use when the user wants review feedback on their change dealt with, such as "address the review", "handle the PR comments", "go through the bot feedback", "what do we do about the bot's comments?", or "the fixes are pushed, finish the review replies", or when a review-findings.json from the code-review skill arrives. Not for writing a review.
-compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to the implement skill from the same plugin, or to the fixing skill the user names.
+description: Use when the user wants review feedback on their change dealt with, such as "address the review", "handle the PR comments", "go through the bot feedback", "what do we do about the bot's comments?", or "the fixes are pushed, finish the review replies", or when a review-findings.json from a code review arrives. Not for writing a review.
+compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent when the harness has them, or to the fixing skill the user names.
 ---
 
 # Receiving code review
@@ -44,7 +44,7 @@ Check each claim at the PR's head commit. If the checkout isn't on it, read with
 - Read the code the claim is about, its callers, and its tests. An outdated thread's lines have moved, not necessarily its problem: find the code by content.
 - When reading doesn't settle behavior, run the test that covers it, or a throwaway probe outside the repository (a script in a temp directory that imports the module). Never write into the repository.
 - Before calling something deliberate, find the record of intent: an ADR, a rules file, a code comment, a commit message (`git log -L`), the issue. "The code does X today" is no evidence that X was meant.
-- A finding passed code-review's verifier, but at its review SHA. Re-verify it: the code may have moved since.
+- A finding in `review-findings.json` was verified at its review SHA. Re-verify it: the code may have moved since.
 - When one source makes the same kind of claim in several places and it fails in one, check the others harder.
 
 Verify as deep as the verdict needs; most claims settle by reading the code. Write down what you checked and what it showed (file:line, test and result, command and output): that is the item's evidence.
@@ -90,8 +90,8 @@ Done when the plan validates.
 ## 4. Hand off the fixes (pipeline)
 
 1. Post the reject and clarify replies: `scripts/post_replies.sh resolution-plan.json`. It holds accepted items back until their fix is published and never posts on needs-human items.
-2. Hand the plan to the fixing skill in a fresh subagent with this brief; without subagents, load the fixing skill yourself and work from the plan alone:
-   > Load the implement skill (or <the fixing skill the user named>). Fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order go in one commit. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Run the project's checks, commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch>. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
+2. Hand the plan to a fixer in a fresh subagent with this brief, opening it with the fixing skill the user named when they named one; without subagents, switch to fixing yourself and work from the plan alone:
+   > Fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order go in one commit. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Run the project's checks, commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch>. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
 3. The fixer doesn't judge. A brief it can't meet comes back to you, and you decide that item again.
 
 Done when each ordered accept item has a pushed commit or a reason.

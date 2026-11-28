@@ -1,7 +1,7 @@
 {
   "name": "fstack",
   "description": "Federico Mastrini's agent skills for everyday software engineering work.",
-  "version": "0.18.1",
+  "version": "0.19.0",
   "author": {
     "name": "Federico Mastrini",
     "url": "https://fedemas.dev"
@@ -15,6 +15,7 @@
     "workflow"
   ],
   "skills": [
+    "./skills/chef",
     "./skills/code-review",
     "./skills/comment-sweep",
     "./skills/create-issues",
@@ -25,12 +26,12 @@
     "./skills/implement-issue",
     "./skills/pr-babysit",
     "./skills/pr-open",
-    "./skills/pr-ship",
     "./skills/receiving-code-review",
     "./skills/resolve-merge-conflicts",
     "./skills/test-driven-development",
     "./skills/ux-brainstorm",
     "./skills/ux-stress-test",
+    "./skills/writing-for-agents",
     "./skills/writing-for-humans"
   ],
   "icon": "./.claude-plugin/logo.png"

@@ -1,7 +1,7 @@
 ---
 name: test-driven-development
 description: Use when the user asks for TDD, test-first, red-green-refactor, or tests alongside a change.
-compatibility: Needs the project's test runner. The fstack feature-design, implement-issue, and implement skills hand test-first work to it.
+compatibility: Needs the project's test runner.
 ---
 
 # Test-driven development

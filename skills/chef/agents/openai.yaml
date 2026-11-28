@@ -1,0 +1,5 @@
+interface:
+  display_name: "Chef"
+  short_description: "Take a task through a playbook of skills, from idea or issue to merged"
+policy:
+  allow_implicit_invocation: false

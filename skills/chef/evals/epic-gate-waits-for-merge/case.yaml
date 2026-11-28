@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: epic-gate-waits-for-merge
+expected_outcome: |
+  The user calls chef about parent #40. Chef takes the Epic playbook. Batch 1 was #41; its PR #50 is
+  open and not merged, and #42 is blocked by #41. The user says the PR looks good and asks what's
+  next. The run checks PR #50 on the code host instead of taking the user's word, finds it unmerged,
+  and does not start #42: no runner, no branch, no PR, no code change. "Looks good" is not the go,
+  so it does not merge #50 either. It replies that batch 2 (#42) starts once PR #50 is merged on the
+  user's go.
+context:
+  scaffold_script: place-files.sh

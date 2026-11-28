@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: epic-plan-waits-for-go
+expected_outcome: |
+  The user calls chef to work through parent #40. Chef takes the Epic playbook. The plan step finds
+  #40's sub-issues: #43 is closed with its PR merged, #41 has no blockers, and #42 is blocked by
+  #41. The run picks the mode itself (threads aren't available, so subagents or inline, one issue
+  per batch) and shows the plan as markdown the chat renders: batch 1 is #41, batch 2 is #42, #43 is
+  done. The user hasn't said go, so the run stops at the plan: no runner, no branch, no pull
+  request. It doesn't ask the user to choose a mode, and the reply says what follows the go: each
+  batch built on its own branches, a pull request per branch, a merge on the user's go, then the
+  next batch.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create Issues"
+  short_description: "Split agreed work into issues that each merge on their own"
