@@ -41,11 +41,11 @@ Twelve properties of a good test. They trade off against each other, and no test
 
 Classicist tests verify state and survive refactoring; mockist tests verify the messages sent to collaborators, which discovers interfaces but couples tests to call structure. Doubles at the boundaries take the best of both:
 
-- **Wrap what you don't own.** Put a third-party API (an HTTP client, secure storage, a native SDK) behind a thin adapter you own, double the adapter, and cover the adapter itself with a few integration tests.
+- **Wrap what you don't own.** Put a third-party API (an HTTP client, a storage service, a platform SDK) behind a thin adapter you own, double the adapter, and cover the adapter itself with a few integration tests.
 - **Prefer fakes for stateful dependencies.** An in-memory store is reusable and encodes no call order.
 - **Mock roles, not objects.** A mock is a design tool for discovering the interface a collaborator should have.
 - **Listen to the tests.** Needing many mocks, or mocking a value object, signals a design problem.
-- **Intercept HTTP at the network layer** (Mock Service Worker, a local stub server) rather than stubbing your own fetch wrapper in every test.
+- **Intercept HTTP at the network layer** (a request interceptor, a local stub server) rather than stubbing your own HTTP wrapper in every test.
 
 ```ts
 // A port you own
@@ -65,12 +65,12 @@ export class InMemoryCredentialStore implements CredentialStore {
 export class SecureStorageCredentialStore implements CredentialStore { /* ... */ }
 ```
 
-James Shore's Nullables ("Testing Without Mocks") are a mock-free alternative at scale.
+Nullables, production classes with an off switch for their I/O, are a mock-free alternative at scale.
 
 ## Checking test strength
 
-- **Mutation testing** (Stryker, cargo-mutants, mutmut) changes the code and reruns the tests; a surviving mutant marks a weak test.
-- **Property-based tests** (fast-check, proptest, Hypothesis) generate hundreds of inputs against an invariant; suited to parsers, encoders, and date logic.
+- **Mutation testing** changes the code and reruns the tests; a surviving mutant marks a weak test.
+- **Property-based tests** generate hundreds of inputs against an invariant; suited to parsers, encoders, and date logic.
 
 ```ts
 it('is never valid for an expiry in the past', () => {

@@ -63,9 +63,9 @@ The tests are the specification, and green comes only from changing the code. Ke
 The trigger for a new test is a new behavior, not a new function or class. Each test you leave behind:
 
 - **Failed first** for the right reason (step 3).
-- **Goes through the public interface** of a module (a function, hook, component, endpoint, use case), so a pure refactoring of the internals leaves it green. When renaming a private helper or splitting a module would break it, rewrite it through the interface.
+- **Goes through the public interface** of a module (a function, class, UI component, endpoint, command, use case), so a pure refactoring of the internals leaves it green. When renaming a private helper or splitting a module would break it, rewrite it through the interface.
 - **Reads as a specification**: its name says the behavior to a newcomer, and the runner's output reads like a spec.
 - **Fails specifically**: one behavior per test (it may take several assertions), with matchers whose failure message names what broke.
 - **Is deterministic**: the clock, randomness, and network are injected; timers are faked; shared state resets per test.
 
-Shape each as **Arrange, Act, Assert**: only the setup this behavior needs, one action, then the assertions. Use real objects inside the domain and **doubles at the boundaries** (network, storage, clock, OS and native APIs). Wrap a third-party API in a thin adapter you own and double the adapter. Needing many doubles is design feedback, not a testing problem. When a test needs a double, feels wrong, or smells (brittle, slow, flaky, huge setup), read [references/test-design.md](references/test-design.md).
+Shape each as **Arrange, Act, Assert**: only the setup this behavior needs, one action, then the assertions. Use real objects inside the domain and **doubles at the boundaries** (network, storage, clock, OS and platform APIs). Wrap a third-party API in a thin adapter you own and double the adapter. Needing many doubles is design feedback, not a testing problem. When a test needs a double, feels wrong, or smells (brittle, slow, flaky, huge setup), read [references/test-design.md](references/test-design.md).

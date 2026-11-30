@@ -10,12 +10,12 @@ The order of tests and the size of each step shape both the session and the fina
 
 ## Transformation Priority Premise
 
-When going green, prefer the simplest transformation of the code, and choose the next test so that it can pass with a simpler one: this leads to better algorithms and fewer impasses. A heuristic, partly language-specific. Simplest first:
+When going green, prefer the simplest transformation of the code, and choose the next test so that it can pass with a simpler one: this leads to better algorithms and fewer impasses. A heuristic; map each step onto your language's nearest form. Simplest first:
 
 | # | Transformation | # | Transformation |
 | --- | --- | --- | --- |
-| 1 | `{}` → nil (no code → return nil) | 8 | array → container |
-| 2 | nil → constant | 9 | statement → tail recursion |
+| 1 | nothing → null (no code → return an empty value) | 8 | array → container |
+| 2 | null → constant | 9 | statement → tail recursion |
 | 3 | constant → constant+ (a more complex constant) | 10 | if → while |
 | 4 | constant → scalar (a variable or argument) | 11 | statement → recursion |
 | 5 | statement → statements | 12 | expression → function |
