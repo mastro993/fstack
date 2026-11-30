@@ -1,0 +1,5 @@
+interface:
+  display_name: "Chef"
+  short_description: "Work in Federico's style: fstack skills, principles, draft PRs"
+policy:
+  allow_implicit_invocation: false
