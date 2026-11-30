@@ -6,74 +6,66 @@ compatibility: Needs the project's test runner. The fstack feature-design, imple
 
 # Test-driven development
 
-Change behavior in small, verified steps: a **test list**, then one **red → green → refactor** cycle per item, until your fear about the behavior has turned into boredom.
+Change a system's behavior in small, verified steps: write a **test list**, then take its items one at a time through **red → green → refactor**. The session leaves everything that worked still working, the new behavior working, and the code ready for the next change.
 
-- **Red**: one new test, seen failing for the right reason.
-- **Green**: the smallest code change that passes the whole fast suite.
-- **Refactor**: a better design on green, behavior unchanged. **Two hats**: you add behavior or change structure, one at a time.
-- **Budget**: every test costs CI time and upkeep for years. One test per behavior a caller would notice breaking; the tests you touch end leaner than you found them.
+Wear **two hats**, one at a time: red → green adds behavior, refactor changes structure.
 
-Read [references/tests.md](references/tests.md) before the first test.
+## Steps
 
-## 1. Ground
+1. **Ground.** Find the commands for the fast suite and the full suite, and run both once: the **baseline**. Note each test already red or flaky, so you never mistake it for your own red. Read the tests that cover the code you'll change, wherever the repo keeps them: their location, naming, and helpers are the pattern yours follow. Done when the baseline is recorded and you know where your tests go.
 
-- Find the fast and full test commands and run the suite once: the **baseline**. Record what already fails or flakes, so you never take it for your own red or fix it silently.
-- **Placement**: the repo's convention for that kind of code (the tests beside the file, the runner config), else the language's (Go `_test.go` beside the file, Rust's inline `mod tests`, `src/test/` under Maven and Gradle), else co-locate (`pricing.test.ts` beside `pricing.ts`). Prefer the unit's existing test file.
-- A bug fix, untested code, a UI, a feature across layers, or a third-party library: read its part of [references/situations.md](references/situations.md).
+2. **Write the test list**: behaviors a caller would notice, leaving implementation design to green and refactor. Order them by **ZOMBIES**:
 
-Done when you hold the commands, the baseline, each new test's file, and the existing tests that cover the code you'll change.
+   - **Zero, One, Many**: empty or missing input, a single item, several.
+   - **Boundaries**: each rule's exact edge (expires exactly now, exactly 30 days left) and one step past it.
+   - **Interface**: how callers invoke the behavior, decided while writing the first tests.
+   - **Exceptions**: invalid input, failing collaborators (a timeout, corrupt storage).
+   - **Simple** scenarios first, with simple solutions.
 
-## 2. Test list
+   Add the existing behaviors the change must keep, each with the test that already covers it; only an uncovered one needs a new test. For a bug, the first item is the test that would have caught it. A calling skill's checklist is the list. Before the list, follow the branch that fits:
 
-List behaviors, not methods. Walk **ZOMBIES**: Zero, One, Many, Boundaries, Interface, Exceptions, Simple first. A bug fix starts with a test on the reported input and its expected result. Then spend the budget:
+   - The code around the change has no tests: read [references/legacy-code.md](references/legacy-code.md) and pin its current behavior first.
+   - The change is a feature crossing layers, or a UI: read [references/outside-in.md](references/outside-in.md) and start from the acceptance test.
 
-- Cut what a type, the framework, or an existing test already guarantees.
-- Inputs of one behavior become rows of one table (`it.each`, `parametrize`, or a table the file already has).
-- Test at the cheapest level that gives confidence.
-- Mark the existing tests the change makes wrong or redundant.
+   A behavior the requirement leaves open is the user's to decide: ask about all of them in one round, your recommendation first. When a calling skill already settled them, use its answers; with no one to answer, take your recommendation and report it as an assumption. Done when every rule in the requirement has its cases, every boundary has a case on each side, and the list sits where you track the session's work.
 
-An expected outcome the task, code, and docs leave open (exactly at a limit, rounding, empty input) is the user's call: ask in one round, your recommendation first, and carry on with the rest. With no one to answer, take your recommendation and list it as an open question.
+3. **Red.** Write exactly one test, for the next item. Start where the answer is trivially known (often Zero), then take the item that teaches you something and that you are confident you can pass.
 
-Done when every item has a behavior, an expected outcome from the spec, and a file.
+   - Name it after the behavior, in domain words: `returns expired when expiry equals now`.
+   - Write it backwards: the assertion, then the call, then the setup the call needs.
+   - Call the API you wish existed. The compile error is the first red: stub the API until the test compiles.
+   - Write the expected value by hand, from the requirement.
 
-## 3. Cycle
+   Run it and watch it fail **for the right reason**: its assertion fails, not an import, typo, or setup error. A new test that passes at once proves nothing yet. Drop it when an existing test already covers the behavior; keep it when it pins a decision, such as which side of a boundary a value falls on, after breaking the code on purpose (flip `<=` to `<`) to watch it go red, then restoring the code. Where the requirement changes what an existing test asserts, updating that test is this item's red. Done when you have seen this test fail on its assertion.
 
-One item at a time; tests written ahead mean rework and no feedback.
+4. **Green.** Make the smallest change that passes, by one of:
 
-**Red.** Name the test as a sentence in domain words. Write it backwards: assertion, call, then only the setup it needs, against the API you wish existed. Write expected values by hand from the spec; a value copied from the code's output checks the code against itself. Run it and watch it fail on an assertion about the behavior, after stubbing away any compile or import error. A test that passes at once is covered: drop it, or, when it pins a decision such as a boundary, break the code to watch it go red, then restore.
+   - **Fake It**: return the constant the test expects, then turn constants into variables as later tests demand.
+   - **Triangulate**: add a second example that forces the general code, when you don't yet see the abstraction.
+   - **Obvious Implementation**: type the real code when it is obvious; at the first surprising red, drop back to smaller steps.
 
-**Green.** The smallest change: Fake It, Triangulate, or Obvious Implementation. Run the whole fast suite. A case you discover goes on the list. Stuck after a couple of tries: revert to the last green and take a smaller test.
+   Hard-coded values and duplication may stand until the refactor. Run the whole fast suite, not only the new test; an acceptance test still open under outside-in runs on its own command. A new case you notice goes on the list, not into the code. When green takes more than a couple of attempts, revert to the last green and write a smaller test first. When choosing the step is hard, read [references/getting-to-green.md](references/getting-to-green.md). Done when the whole fast suite is green.
 
-Existing tests are the spec, so green comes from changing code. An existing assertion changes only when the task changes the behavior it pins; then change it first, as this cycle's red, and report it. Skipping, deleting, or loosening a failing test to get green removes the safety net the method stands on.
+5. **Refactor**, on green only. Remove duplication between test and code (a hard-coded expected value in the code is duplication), improve names, extract functions, simplify conditionals. Refactor the tests you wrote or changed too: merge tests that check the same behavior, turn rows of examples into one table-driven test. Tests you didn't touch keep their shape. Run the suite after each micro-step. A change that needs new behavior is a new test on the list. Refactor as far as the next test needs: duplication is a hint, not a command. Done when the suite is green, no duplication remains between test and code, and each name states its intent.
 
-**Refactor.** On green only, running the suite after each step. Remove duplication, including between test and code (a faked constant). In the tests you added, fold triangulation examples into one table and drop the starter test it covers. Tests you didn't add keep their shape; offer a restyle in the report.
+6. **Repeat** from step 3 until the list is empty and your fear about the behavior has turned into boredom. Then run the full suite. Done when the list is empty, each test you wrote or changed passes the checks under Good tests, and the full suite matches the baseline with your tests added, all green.
 
-Done when every item's test was seen red for the right reason, the fast suite is green, and the list is empty.
+7. **Report** the behaviors now covered, each existing test you changed or dropped with its reason, the assumptions you made, the list items you deferred, and the baseline failures you left as they were.
 
-## 4. Prune
+Commit as the calling skill or the user directs. With no direction, commit only when asked, keeping behavior changes and refactorings in separate commits.
 
-Sweep the touched test files and the tests that cover the code you changed, nothing wider. Prune removes or fixes; the tests that stay keep their shape.
+## Honest tests
 
-- **Redundant**: the same behavior is asserted elsewhere at the same or a cheaper level. Delete or merge.
-- **Obsolete**: pins removed behavior, deleted code, or a private detail. Delete, or rewrite through the public behavior when nothing else covers it. Production code that only tests reach goes too.
-- **Flaky**: real clock, sleeps, network, randomness, shared state, test order. Fix the cause: inject the clock or random source, fake timers, intercept the network, reset state. Unfixable: delete it if it adds nothing, otherwise keep and report it.
-- **Weak**: no assertion, only mock-call checks, a large unread snapshot. Assert the outcome a caller sees, or delete.
+The tests are the specification, and green comes only from changing the code. Keep every assertion, expected value, and test as written, all of them running; finish with no skip or focus marker of your own. An expected value changes only when the requirement does: the user says so, or the issue you implement does. Copying the code's actual output into the expectation destroys the independent check that gives the test its value.
 
-A test that fails because of your change is a red, never a prune.
+## Good tests
 
-Done when each swept test is kept, merged, fixed, or deleted, and each removal names its reason and what still covers the behavior.
+The trigger for a new test is a new behavior, not a new function or class. Each test you leave behind:
 
-## 5. Verify and report
+- **Failed first** for the right reason (step 3).
+- **Goes through the public interface** of a module (a function, hook, component, endpoint, use case), so a pure refactoring of the internals leaves it green. When renaming a private helper or splitting a module would break it, rewrite it through the interface.
+- **Reads as a specification**: its name says the behavior to a newcomer, and the runner's output reads like a spec.
+- **Fails specifically**: one behavior per test (it may take several assertions), with matchers whose failure message names what broke.
+- **Is deterministic**: the clock, randomness, and network are injected; timers are faked; shared state resets per test.
 
-Run the full suite, lint, and type check, and match or beat the baseline. When the repo already runs mutation testing, run it on the changed files. Commit only when asked, with behavior changes apart from refactoring and pruning.
-
-Report in this shape, dropping empty lines:
-
-```text
-<what changed, one line>
-Test list: ✓ <behavior> — <test>, <file> · ✗ cut <behavior> — <why>
-Tests: +<added> −<removed> ~<changed> (suite <before> → <after>)
-Changed assertions · Removed or merged · Fixed flaky · Kept flaky: <test> — <reason; what still covers it>
-Open questions: <outcomes you assumed>
-Verified: <commands and results against the baseline>
-```
+Shape each as **Arrange, Act, Assert**: only the setup this behavior needs, one action, then the assertions. Use real objects inside the domain and **doubles at the boundaries** (network, storage, clock, OS and native APIs). Wrap a third-party API in a thin adapter you own and double the adapter. Needing many doubles is design feedback, not a testing problem. When a test needs a double, feels wrong, or smells (brittle, slow, flaky, huge setup), read [references/test-design.md](references/test-design.md).
