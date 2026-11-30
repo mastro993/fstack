@@ -59,7 +59,7 @@ Done when the checks match or beat the first run and the diff passes each princi
 
 Reply in this shape, dropping empty lines:
 
-```
+```text
 <what changed, one line>
 End state: <one sentence: the shape, where parsing happens, what replaces what>
 Removed: <what you deleted>

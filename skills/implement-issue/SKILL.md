@@ -50,7 +50,7 @@ Done when you hold the criteria, the scope (in and out), and every linked doc an
 - **Dependencies.** Every issue this one is blocked by (its Dependencies section, "after #n" or "depends on PROJ-7" in the text, and the tracker's native blocked-by links) must be closed or done, with its work merged into the default branch: a merged PR (found the way trackers.md finds an existing one, filtered to merged) or commits on the default branch carrying its reference. An open one is `BLOCKED`, naming it; never build on its unmerged branch. One closed as won't-do or cancelled may have left its work undone: the drift check below settles whether the code has it.
 - **Drift.** Check each thing the issue assumes (a file, function, behavior, data shape, documented decision) against the up-to-date default branch. Where they disagree, stop with `NEEDS_CONTEXT` and this report:
 
-  ```
+  ```text
   Expected: <what the issue says, quoted>
   Found: <what the code or docs say, with file:line>
   Why it matters: <what building it as written would break or miss>

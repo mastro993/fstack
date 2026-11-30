@@ -116,6 +116,7 @@ The report file holds the detail, so the reply carries only what the user acts o
 **9 items: 3 accept · 4 reject · 1 clarify · 1 needs-human** (full report: /path/to/repo/resolution-report.md)
 
 **Needs you:** should a coupon stack with the loyalty discount?
+
 - Stack them: no new code; margins drop on discounted carts.
 - Apply only the larger one: one more rule in `applyDiscounts`; some customers save less.
 - Recommendation: the larger one, until finance decides.
@@ -123,6 +124,7 @@ The report file holds the detail, so the reply carries only what the user acts o
 **Asked:** on `src/cart.ts:52`, rounding per line or once on the total?
 
 **Fix queue:**
+
 1. A cart with only empty lines is still charged shipping: `shippingFor` skips empty lines, with a test.
 2. `parseQuantity` accepts "-1": it rejects negatives, with a test.
 

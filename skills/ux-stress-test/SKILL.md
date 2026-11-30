@@ -30,7 +30,7 @@ Done when every field of the persona brief (step 2) has a value and the app resp
 
 Spawn all five in one message, as general-purpose subagents. Give each exactly this brief, filled in, and nothing about the codebase or your guesses:
 
-```
+```text
 You are the <persona> persona in a UX stress test of a web app. Read and follow, in order:
 1. <skill-dir>/references/persona-protocol.md
 2. <skill-dir>/references/personas/<persona>.md
@@ -59,7 +59,7 @@ Rank issues by **how many personas hit them**, 5 down to 1; break ties by severi
 Write `RUN/round-1/issues.md` as one ranked table:
 
 | # | Issue | Hit by | Severity | Where | Root cause | Findings |
-|---|-------|--------|----------|-------|------------|----------|
+| --- | --- | --- | --- | --- | --- | --- |
 | UX-01 | Password rule only revealed by a generic error | 4/5: impatient, mobile, non-native, breaker | blocker | /signup | Rule enforced server-side only; error says "Invalid input" | [impatient-r1-02](impatient/02-signup-error.png), [mobile-r1-03](mobile/03-invalid-input.png), … |
 
 Tag an issue **needs owner** when code can't decide it (legal text, prices, brand voice, business rules), noting what the owner must supply. Those can only be filed, not fixed.
