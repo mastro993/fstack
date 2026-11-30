@@ -31,7 +31,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | --- | --- |
 | Planning | [feature-design](skills/feature-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | UX | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
-| Building | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [test-driven-development](skills/test-driven-development/SKILL.md) |
+| Building | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [tdd](skills/tdd/SKILL.md) |
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) |
 | Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing-for-humans](skills/writing-for-humans/SKILL.md) |
@@ -162,12 +162,12 @@ The skills hand work to each other, so install each one together with every skil
 
 | Skill | Needs |
 | --- | --- |
-| feature-design | domain-driven-design, ux-brainstorm, test-driven-development, pr-open, pr-babysit, resolve-merge-conflicts |
+| feature-design | domain-driven-design, ux-brainstorm, tdd, pr-open, pr-babysit, resolve-merge-conflicts |
 | ux-brainstorm | domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
 | design-system | ux-brainstorm, domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
-| implement-issue | implement, test-driven-development |
+| implement-issue | implement, tdd |
 | create-issues | pr-open, pr-babysit, resolve-merge-conflicts |
-| implement | test-driven-development |
+| implement | tdd |
 | pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
 | pr-babysit | resolve-merge-conflicts |
 

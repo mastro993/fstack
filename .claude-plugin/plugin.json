@@ -28,7 +28,7 @@
     "./skills/pr-ship",
     "./skills/receiving-code-review",
     "./skills/resolve-merge-conflicts",
-    "./skills/test-driven-development",
+    "./skills/tdd",
     "./skills/ux-brainstorm",
     "./skills/ux-stress-test",
     "./skills/writing-for-humans"
