@@ -50,7 +50,7 @@ Wear **two hats**, one at a time: red → green adds behavior, refactor changes 
 
 6. **Repeat** from step 3 until the list is empty and your fear about the behavior has turned into boredom. Then run the full suite. Done when the list is empty, each test you wrote or changed passes the checks under Good tests, and the full suite matches the baseline with your tests added, all green.
 
-7. **Report** the behaviors now covered, each existing test you changed or dropped with its reason, the assumptions you made, the list items you deferred, and the baseline failures you left as they were.
+7. **Report** the behaviors now covered; which new tests failed first and which passed as soon as written, with how you saw each of those fail; each existing test you changed or dropped with its reason; the assumptions you made; the list items you deferred; and the baseline failures you left as they were.
 
 Commit as the calling skill or the user directs. With no direction, commit only when asked, keeping behavior changes and refactorings in separate commits.
 
