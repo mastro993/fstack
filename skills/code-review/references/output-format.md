@@ -12,7 +12,7 @@
 
 `scripts/rank_findings.sh` renders it from the verdicts:
 
-```
+```text
 Review <target> <base7>..<head7> · <strictness> · <engine>
 ## Correctness
 <path>:L<line>: <Severity> <problem>. <fix>.
@@ -30,9 +30,9 @@ Findings: review-findings.json (<n> at <head7>) · Correctness <n>, worst <Sever
 - No praise, no hedging, no restating the diff. An uncertain point is a `q:` line under `## Questions`, after the axes.
 - A security finding, or an architectural one, carries its reasoning: two indented lines under it, `why:` the evidence chain with the trigger, and `impact:` who is hurt and how.
 - The last line counts the findings per axis with the worst severity in each and the action it calls for, and gets `· Posted: <link>` after posting. The header adds `· Earlier review: <k> of <n> addressed` when the script found an earlier review.
-- When nothing survived, the whole report is one line: `No findings in <target> <base7>..<head7> (<strictness>); review-findings.json is empty.`, followed by ` Not reviewed: Spec (no stated intent).` when an axis didn't run.
+- When nothing survived, the whole report is one line: `No findings in <target> <base7>..<head7> (<strictness>); review-findings.json is empty.`, followed on the same line by `Not reviewed: Spec (no stated intent).` when an axis didn't run.
 
-```
+```text
 Review PR #42 3f2a1c9..9b0e4d2 · balanced · 5 finders
 ## Correctness
 src/cart.py:L42: Critical `total()` ignores `qty`, so a line with qty 3 is charged once. Multiply `price` by `qty`.

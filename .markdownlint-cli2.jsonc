@@ -1,0 +1,19 @@
+{
+  "config": {
+    // Prose is one line per paragraph.
+    "MD013": false,
+    // Skills write placeholders as <name>, and the README centers its header with HTML.
+    "MD033": false,
+    // The README opens with that centered header, not a heading.
+    "MD041": false,
+    // GitHub links bare URLs, and reply examples show them the way agents print them.
+    "MD034": false,
+    // Skills caption tables and show replies in bold, and set example quotes side by side.
+    "MD036": false,
+    "MD028": false
+  },
+  "globs": ["**/*.md"],
+  // Eval prompts, fixtures, and graders mimic real-world text, so they stay as written.
+  "ignores": ["skills/*/evals/**"],
+  "gitignore": true
+}

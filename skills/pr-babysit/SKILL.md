@@ -28,11 +28,13 @@ Fix failures and review comments as you normally would, minding these:
 - **Bots.** Check a bot's claim against the code before acting; if it's wrong, reply briefly with why.
 - **Commits.** Stage only the files you changed (`git add <paths>`): tests and builds leave artifacts like `__pycache__/` that a broad add pushes into the PR for good. Never force-push a shared branch.
 - **Replies.** Reply on each thread you addressed with what changed and the short SHA:
+
   ```bash
   gh api graphql -f query='mutation($id: ID!, $body: String!) {
     addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $id, body: $body}) { comment { url } }
   }' -f id=<thread id from the snapshot> -f body='<reply>'
   ```
+
   Leave threads unresolved: resolving is how the reviewer says they're satisfied.
 - **Re-review.** Once every thread from a human reviewer has a reply, `gh pr edit <n> --add-reviewer <login>`; hold off while one of their questions waits on the user.
 - **Merging.** Only if the user asked. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.

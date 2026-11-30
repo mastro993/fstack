@@ -43,14 +43,14 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 <details>
 <summary><b>Claude Code</b></summary>
 
-```
+```text
 /plugin install fstack --marketplace mastro993/fstack
 ```
 
 <details>
 <summary>On Claude Code older than 2.1.275</summary>
 
-```
+```text
 /plugin marketplace add mastro993/fstack
 /plugin install fstack@fedemas
 ```

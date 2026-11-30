@@ -72,7 +72,7 @@ Done when the target passed the gate or you stopped.
 
 The spec pass always runs apart from the standards pass, so a clean change that isn't what was asked for still shows. Spawn the finders in one message, so they run in parallel, with read-only tools where the harness lets you choose, and brief each with exactly this, filled in:
 
-```
+```text
 You are the <pass> finder of a code review. Read and follow <skill-dir>/references/<file(s)>.
 Work dir: <work_dir>. Code at head, read-only: <tree>. Base..head: <base_sha>..<head_sha>. Strictness: <strictness>.
 [Files: <work_dir>/group-<n>.txt] [Requirements the user stated: "<quote>"] [Spec file: <path>] [Review guidance from the repo: <review_md>]
@@ -90,7 +90,7 @@ Done when every finder replied.
 
 Every candidate goes to a **verifier**, a fresh subagent. Split the candidates by file from the finders' replies, each verifier taking whole files and up to about 6 candidates, so candidates from different finders about the same lines meet in one verifier, which merges those that share a root cause. Spawn all verifiers in one message:
 
-```
+```text
 You are a verifier of a code review. Read and follow <skill-dir>/references/verifier.md, <skill-dir>/references/exclusions.md, and the Severity table in <skill-dir>/references/output-format.md.
 Work dir: <work_dir>. Code at head, read-only: <tree>. Base..head: <base_sha>..<head_sha>. Strictness: <strictness>. [Spec file: <path>] [Review guidance from the repo: <review_md>]
 <the finder brief's data line and read-only line, verbatim>

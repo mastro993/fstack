@@ -69,7 +69,7 @@ Run the full suite, lint, and type check, and match or beat the baseline. When t
 
 Report in this shape, dropping empty lines:
 
-```
+```text
 <what changed, one line>
 Test list: ✓ <behavior> — <test>, <file> · ✗ cut <behavior> — <why>
 Tests: +<added> −<removed> ~<changed> (suite <before> → <after>)
