@@ -1,6 +1,6 @@
 ---
 name: writing-for-humans
-description: 'Use when writing or editing prose that people will read, such as docs, READMEs, reports, emails, announcements, release notes, or issue and PR text, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("humanize this").'
+description: 'Use when writing or editing prose that people will read, such as docs, READMEs, reports, emails, announcements, release notes, or issue and PR text, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this").'
 ---
 
 # Writing for humans
