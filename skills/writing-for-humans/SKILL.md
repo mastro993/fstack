@@ -1,74 +1,67 @@
 ---
 name: writing-for-humans
-description: 'Use when writing or editing prose that people will read, such as docs, READMEs, guides, reports, emails, announcements, release notes, or issue and PR text, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this", "make it sound like a person").'
+description: 'Use when writing or editing prose that people will read, such as docs, READMEs, reports, emails, announcements, release notes, or issue and PR text, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("humanize this").'
 ---
 
 # Writing for humans
 
-Write text a person can read once and act on. Fix what the text says before its wording: text with no clear point, no specific claim, or no source stays bad after its words are cleaned. The patterns below are signs of that problem, and sentence shapes outlast any word list, so the word check runs last.
+Write text a person reads once and acts on. Fix what the text says before how it says it: a draft with no clear point, no specific claim, or no source stays bad however clean its words get. The habits that mark prose as machine-made, the **tells**, are symptoms of that problem. Sentence shapes outlast word fashions, so the check looks for tells first and words last.
 
-## Workflow
+## Steps
 
-1. Name the reader, what they already know, and what they need to do after reading.
-2. Write the point in one sentence. When no single sentence holds it, gather the missing facts or ask the user before drafting.
-3. Draft with the substance rules (1–7).
-4. Read [references/patterns.md](references/patterns.md), then check the draft against rules 8–19 in a separate pass, one rule at a time.
-5. Run the word check (rule 20) last.
-6. Rewrite, then compare with your sources: every fact, name, and number still matches.
+1. **Name the reader**: who reads the text, what they already know, and what they do after reading. Done when you can say all three in one sentence.
+2. **Write the bottom line** in one sentence: the answer, decision, or change, with its status (fixed, decided, still open). When no sentence holds it, a fact is missing: find it in the sources or ask the user (see Facts). Done when one sentence holds the bottom line.
+3. **Draft** to the rules below. Done when the draft opens with the bottom line and every claim in it has a source.
+4. **Check the draft in a separate pass.** Reread it as the reader: rewrite each sentence that stumbles when read aloud, and each paragraph the reader couldn't restate in their own words. Then read [references/patterns.md](references/patterns.md) and look for each tell in turn. Fix a hit by rewriting its sentence around a specific fact. Done when every tell has been looked for and every hit rewritten.
+5. **Run the word check last**, against [references/words-en.md](references/words-en.md), or [references/words-it.md](references/words-it.md) for Italian. One listed word alone is fine; several in one passage mark autopilot prose. Rewrite that passage around a fact, since a synonym only trades one tell for the next. Each model generation has its own favorite words, so read the lists as examples and catch their newer kin too. For a language with no list, look for its stock phrases and its literal calques from English. Done when every cluster is rewritten.
+6. **Compare with the sources.** Done when every name, date, number, contact, and owner in the text matches a source, and the text holds nothing the sources don't give.
+7. **Reply** with the text, or where you saved it, then one line per gap: each missing fact you wrote around, and each claim that needs a source from the user. Done when every gap and every unsourced claim has its line. For example:
 
-The text is done when it passes all 20 hard rules. A format the repo, a template, or the calling skill sets for this text wins over rules 17–19.
+   Saved to launch-email.md. Your notes name no contact for billing questions, so the email leaves that line out; send me one and I'll add it.
 
-## Hard rules
+## Substance
 
-Each rule is checkable against the text. Examples read: what to catch → what to write.
+- **Bottom line first.** The first one or two sentences carry it, and the rest follows in order of importance: an inverted pyramid. "In today's fast-moving world, payments matter…" → "Your refund arrives within 3 working days."
+- **Write past the curse of knowledge.** Define each term the reader may not know where it first appears ("Arabidopsis, a flowering mustard plant"), and spell out each abbreviation they may not know. Keep the terms they use themselves: a database team reading about indexes already knows what an index is.
+- **Every sentence adds information.** Open with the point and end at the last fact.
+- **Every claim is specific.** Name its source ("the March customer survey found…") or drop it.
 
-### Substance
+## Facts
 
-1. Lead with the answer: the first one or two sentences carry the bottom line, outcome included (fixed, decided, still open), and the rest follows in order of importance. "In today's fast-moving world, payments matter…" → "The refund arrives in 3 working days."; "A config change overloaded the search cluster." → "Search was down for 20 minutes on Tuesday until we reverted a config change."
-2. Write for the reader you named. Define each term they may not know the first time it appears, and keep the terms they share: engineers reading about p99 latency need no definition of p99. "Arabidopsis" → "Arabidopsis, a flowering mustard plant"
-3. Spell out each abbreviation the reader may not know, the first time it appears. "Check the PID" → "Check the personal identification data (PID)"
-4. Give every sentence new information, and stop when the information ends. "And that's what makes it truly special." / "In conclusion, …" → delete
-5. Open with the point itself. "Let's break this down." / "Here's the kicker:" / "First, I looked at the logs…" → the finding
-6. Name the source of every claim, or drop the claim. "Experts argue…" → "The 2025 support survey found…"
-7. Every name, date, number, contact, and citation is real and comes from your sources. A figure you work out yourself (a duration, a total, a before-and-after) shows its inputs or stays out. When a fact is missing, ask the user. When nobody can answer, leave it out or write around it so the text can go out as is, and name the gap in your reply. "[Company Name]", "2025-XX-XX", an invented reference, "about 300 users affected" from a guess, "ask the help desk" when the sources name no contact → the real value, or a sentence that needs none
+Every name, date, number, contact, owner, and citation comes from the sources: the user's message, their files, what they tell you. What you work out yourself is a new claim and follows the same rule:
 
-### Sentence patterns
+- For a figure you would compute (a duration, a total, a percentage change), give the values the sources state, such as the start and end times.
+- Name a contact or owner only when the sources do. A generic stand-in ("reply to this email", "ask your manager") is an invented contact.
+- When a fact is missing, ask the user. When nobody can answer, leave the line out or write around it so the text can go out as is, and name the gap in your reply. Every line holds a real value: a placeholder such as [phone number], TBD, or 2025-XX-XX is a gap shipped inside the text.
 
-8. Say what a thing is. Use "not X but Y" only to correct a belief the reader actually holds. "It's not a tool, it's a mindset." / "Not X. Not Y. Just Z." → "It's a checklist for code review."
-9. Use "is", "are", and "has". "serves as", "stands as", "boasts" → "is", "has"
-10. End the sentence at the fact. "…, highlighting its pivotal role in the region" → cut the tail
-11. Name as many items as exist. "fast, secure, and seamless" with one fact behind it → that fact
-12. Call one thing by one name. "the app… the platform… the solution" → "the app" each time
-13. Give the fact that earned the praise. "vibrant", "nestled", "groundbreaking", "renowned" → "opened in 1998, seats 40"
-14. State each problem with its status. "Despite these challenges, the future looks bright." → "Exports above 10,000 rows still time out; the fix ships in March."
+## Style
 
-### Chatbot leftovers
+- Say what a thing is. Set it against what it isn't only to correct a belief the reader actually holds.
+- Use "is", "are", and "has" for what a thing is and has.
+- Give the fact that earned the praise, and end the sentence at that fact.
+- Name as many items as exist.
+- Call one thing by one name throughout.
+- State each problem with its status: what is broken, and what happens next.
 
-15. Start at the content and end at the last fact. "Certainly!", "Great question!", "I hope this helps", "Let me know if…", "as of my last update" → delete
-16. Write plain text where markdown doesn't render (email, chat apps, plain-text fields), with tool tokens removed. "##", "**", "citeturn0search0" → plain text
+## Voice and rhythm
 
-### Formatting
+These take judgment; apply them case by case.
 
-17. Headings in sentence case. Bold only the rare phrase the reader must not miss; use emoji only where the user's own writing has them. "Key Benefits Of The New Flow" → "Benefits of the new flow"; bullets that each open with a bold label → plain bullets
-18. Prose for a line of reasoning, lists for items the reader scans, a table when several items share several attributes. A 2×2 table of two facts → one sentence
-19. At most one em dash per paragraph; commas, colons, and parentheses do the rest. "The fix — simple — works" → "The fix is simple, and it works"
+- Address the reader as "you", in the active voice: "Submit the form." Give steps as plain commands and leave the reader to judge what is easy.
+- Keep sentences under about 25 words and each paragraph to one idea. Vary sentence length: an even cadence reads as machine-made.
+- Keep a human voice. Greetings, transitions, a formal register, and correct grammar are normal writing; keep them where the genre expects them. Prose scrubbed flat reads as machine-made too, though reference text rightly stays neutral.
+- When the user shares a sample of their writing, match its habits. For long or personal text, ask for two or three paragraphs of it.
 
-### Word check
+## Format
 
-20. Scan the draft against [references/words-en.md](references/words-en.md), or [references/words-it.md](references/words-it.md) for Italian. One listed word alone is fine; several together mark autopilot prose. Rewrite the sentence around a specific fact: a synonym only trades one tell for the next. "delve", "leverage", "robust", "foster" → "look at", "use", "strong", "help"
+A format that the repo, a template, or the calling skill sets for this text wins; these rules fill in the rest.
 
-For a language with no list, apply the patterns and watch for that language's stock phrases and literal calques from English.
-
-## Judgment calls
-
-These improve a draft case by case.
-
-- Vary sentence length so the rhythm stays uneven; machine prose has an even cadence and frictionless transitions.
-- Keep sentences under about 25 words and paragraphs to one idea. Aim for a grade 9 reading level for general readers and grade 12 for experts.
-- Address the reader as "you", in the active voice: "The form must be submitted" → "Submit the form." Give steps plainly and let the reader judge what is easy, so "simply", "just", and "quickly" drop out; keep exclamation marks rare.
-- Keep a voice. Clean but voiceless prose reads as machine-made too, though reference text rightly stays neutral. Greetings, transitions, a formal tone, and correct grammar are normal human writing: keep them where the genre expects them. When the user shares a sample of their writing, match its habits; for long or personal text, ask for two or three paragraphs of it.
-- Read the draft aloud in your head and rewrite any sentence that is awkward spoken. When the stakes are high, restate each paragraph as the reader would; rewrite the ones they couldn't.
+- Markdown where it renders; plain text for email, chat apps, and plain-text fields.
+- Headings in sentence case, naming the content.
+- Bold for the rare phrase the reader must not miss. Bullets stay plain. Emoji only where the user's own writing uses them.
+- Prose for a line of reasoning, a list for items the reader scans, a table when several items share several attributes.
+- At most one em dash per paragraph; commas, colons, and parentheses carry the rest.
 
 ## Editing someone else's text
 
-Keep their meaning, facts, and voice, and change what a rule flags. Return the revised text, then list in a line or two any claim you couldn't make specific without facts from them, such as a quote credited to "experts" with no name.
+Keep their meaning, facts, and voice, and change what a rule or a tell flags. Return the revised text with step 7's gap lines, which here name each claim that needs facts from the author to stay, such as a figure credited to "experts".

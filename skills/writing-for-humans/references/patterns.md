@@ -1,58 +1,59 @@
-# Patterns to catch
+# Tells
 
-Sentence shapes outlast word fashions. Patterns are grouped by trend: check the lasting and rising ones first. A number in parentheses names the hard rule that already gives the fix; the others carry their own. Fix a hit by rewriting the sentence around a specific fact.
+Look for each tell in the draft, one group at a time. Each line reads: tell, example, usual fix. A tell's fix is a rewrite around a specific fact; when the fact behind a sentence is missing, the sentence goes.
 
-## Lasting
+## Sentences
 
-- Negative parallelism: "It's not X, it's Y", "Not X. Not Y. Just Z." (8)
-- Padded triple: three adjectives with one fact behind them (11)
-- Em dashes, several per paragraph (19)
-- Title Case Headings (17)
-- Magic adverbs: "quietly", "deeply", "fundamentally" → cut, or give the fact they gesture at
-- "Tapestry" and "landscape" nouns (20)
-- Closing by tying back to the question, or with "In conclusion" (4)
-- Vague attribution: "Experts argue", "Studies show" (6)
-- False suspense: "Here's the kicker:" (5)
-- Switching between "I" and "we" → pick one
+- Negative parallelism: "It's not a tool, it's a mindset.", "Not X. Not Y. Just Z." → say what it is. A contrast stays only where it corrects a belief the reader holds.
+- Rhetorical question answered at once: "The result? Faster builds." → "Builds are faster."
+- Inflated verbs: "serves as", "stands as", "represents", "boasts" → "is", "has".
+- Significance tail: "…, highlighting its pivotal role in the region." → end at the fact.
+- Short tail after a comma: "…, and that matters." → end at the fact.
+- Padded triple: "fast, secure, and seamless" with one fact behind it → that fact.
+- "From X to Y" with no range between them: "from planning to delivery" → the actual steps.
+- The same opening on sentence after sentence → vary or merge them.
 
-## Rising
+## Structure
 
+- Preamble that announces what follows: "Here's what you need to know:" → start with it.
+- Teacher voice and false suspense: "Let's break this down.", "Here's the kicker:" → the point.
+- Narrating your own process: "First, I looked at the logs…" → the finding.
+- Counting before listing: "There are three reasons.", "The first… The second…" in prose → the reasons.
+- Evidence piled up before the point → point first, evidence after.
+- Defending a point nobody disputes → cut the defense.
+- Summaries at every level, "In conclusion" → one summary at most, at the top.
+- Closing that ties back to the question, piles up clauses, or sounds wise and says nothing ("And that's what makes it special.") → end at the last fact.
+- Reusing an earlier phrase as a payoff → cut the callback.
+- One point restated several ways, or a repeated paragraph → keep the clearest one.
 - Short punchy fragments as their own paragraphs → join them into sentences.
+- Challenges paragraph ending in optimism: "Despite these challenges, the future looks bright." → each problem with its status.
+- A rapid run of historical analogies → one, or none.
+
+## Tone
+
+- Vague attribution: "Experts argue", "Studies show", "a classic", "famously" → name the source, or drop the claim.
+- Sales language: vibrant, nestled, groundbreaking, renowned, game-changing → the fact behind it ("opened in 1998, seats 40").
 - Inflated stakes: "This changes everything." → what changes, for whom.
 - Coined labels: "the X paradox", "the X trap" → describe the thing.
-- Summaries at every level → one summary at most, at the top.
-- "The first… The second…" in prose → give the items.
-
-## New
-
-- Narrating your own reasoning, or a preamble that announces what follows (5)
-- Evidence piled up before the point → point first, evidence after.
-- Counting before listing: "There are three reasons." → give the reasons.
-- Defending a point nobody disputes → cut the defense.
-- Reusing an earlier phrase as a payoff → cut the callback.
-- Lines that sound wise and say nothing (4)
-- Forced metaphors → the literal claim.
-- Conclusions that pile up clauses → end at the last fact.
-- Short tail after a comma: "…, and that matters." → cut it.
-- Synonym cycling (12)
-- "A classic", "famously" with no evidence (6)
-- Marketing tone (13)
-- Headings built on Why / What / Where ("Why it matters") → name the content.
+- Forced metaphors, "Think of it as…", "Imagine a world where…" → the literal claim.
+- Calling a step easy: "simply", "just", "quickly", "it's easy", exclamation marks → the plain step.
+- Polished self-awareness: "I'll be honest:", "Let's be real:" → cut it.
 - "Where it actually lives", "what X actually does" framing → state it.
+- Switching between "I" and "we" → pick one.
 
-## Fading
+## Chat leftovers
 
-- Rhetorical question answered at once: "The result? Faster builds." → "Builds are faster."
-- The same opening on sentence after sentence → vary or merge them.
-- A bold label at the start of every bullet (17)
-- "Think of it as…", "Imagine a world where…" → the literal claim.
+- Openers and sign-offs: "Certainly!", "Great question!", "I hope this helps", "Let me know if you have any questions" → cut them.
+- Knowledge hedges: "as of my last update", "I don't have access to real-time data" → the dated fact, or cut.
+- Tool residue: citation markers, bare reference numbers, bracketed placeholders → plain text with real values.
+
+## Formatting
+
+- Title Case Headings → sentence case.
+- Headings built on Why / What / How ("Why it matters") → name the content.
+- A bold label opening every bullet → plain bullets.
+- Raw `##` or `**` where markdown doesn't render → plain text.
+- Emoji in headings or bullets, where the user's own writing has none → remove them.
+- Several em dashes in one paragraph → commas, colons, parentheses.
 - Arrows and other hard-to-type characters in prose → words.
-- A rapid run of historical analogies → one, or none.
-- Polished, risk-free self-awareness ("I'll be honest:") → cut it.
-- "From X to Y" with no real range between them → list the actual items.
-- "Serves as" (9)
-- One point restated several ways, or a repeated paragraph → keep the clearest one.
-- "It's worth noting" fillers (20)
-- "Let's break this down" teacher voice (5)
-- "-ing" tails about significance (10)
-- "Despite its challenges…" (14)
+- A table holding two or three values → a sentence.
