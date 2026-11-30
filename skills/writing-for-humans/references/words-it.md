@@ -1,0 +1,8 @@
+# Italian word list
+
+The patterns apply in Italian too: "non solo… ma anche" and "non è X, è Y" are negative parallelism (rule 8), and headings take sentence case, as Italian always does. Flag these words when several appear together; one alone is fine. Replace with the plain word in parentheses or, better, the fact.
+
+- Overused by models: approfondire (esaminare, vedere), fondamentale / cruciale / essenziale (importante, or cut), sottolineare / evidenziare (mostrare, or cut), valorizzare, potenziare (migliorare), favorire / promuovere (aiutare), panorama (settore, mercato), ecosistema, sinergia, tassello, sfida (problema), percorso, viaggio (outside travel), robusto (solido), innovativo, all'avanguardia, a 360 gradi, vero e proprio, variegato, poliedrico, intrecciarsi, tessuto (outside fabric).
+- Filler transitions: "È importante notare che", "Vale la pena sottolineare", "In un mondo in cui", "In conclusione", "In sintesi", "Inoltre" opening sentence after sentence.
+- Calques from English: implementare (attuare, introdurre; fine for software), supportare (sostenere, aiutare), realizzare for "realize" (rendersi conto), eventualmente for "eventually" (alla fine), processare (elaborare), performante (veloce, efficiente), focalizzarsi su (concentrarsi su), indirizzare un problema (affrontare), assumere for "assume" (supporre), applicare per un lavoro (candidarsi), fare senso (avere senso), giocare un ruolo (contare).
+- Bureaucratic Italian: al fine di (per), in merito a (su), effettuare (fare), provvedere a (fare), procedere alla verifica (verificare), in data odierna (oggi), qualora (se), suddetto, codesto.
