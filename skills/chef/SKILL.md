@@ -60,6 +60,8 @@ Each entry names when it applies, then what to do.
 
 **Always pause** before merging (only on the user's explicit ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 
+**No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, give your real judgment. Decline, push back, or say it doesn't earn its place when that's true. A recommendation is a judgment, not an agreement.
+
 ## Subagents
 
 You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context.
