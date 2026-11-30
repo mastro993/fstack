@@ -12,7 +12,7 @@ Load the create-issues skill and follow it. The contract is the spec, with its A
 
 ## New session
 
-Start a new session with the harness's own means (a new thread, session, or background agent). Without one, give the user a prompt to paste. The prompt names the spec, the ADRs, and the first slice or issue, and says to implement from them as decided, test-first with the test-driven-development skill, turning each acceptance check into a test.
+Start a new session with the harness's own means (a new thread, session, or background agent). Without one, give the user a prompt to paste. The prompt names the spec, the ADRs, and the first slice or issue, and says to implement from them as decided, test-first with the tdd skill, turning each acceptance check into a test.
 
 A new session sees only what is on disk in its checkout: start it in this checkout, or in one that has the commit.
 

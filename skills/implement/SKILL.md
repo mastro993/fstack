@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs the project's own test, typecheck, lint, and build tooling. Hands behavior changes to the test-driven-development skill from the same plugin when the user or a calling skill asks for it.
+compatibility: Needs the project's own test, typecheck, lint, and build tooling. Hands behavior changes to the tdd skill from the same plugin when the user or a calling skill asks for it.
 ---
 
 # Implement
@@ -43,7 +43,7 @@ Done when you can state the end state in a few lines: its types, where parsing h
 
 Reach the end state in single-purpose steps, behavior and structure apart, in this order: delete what nothing uses, lay the shared shape (types, schema, the boundary parse, test fakes), build on it, and delete what it replaced last. After each step, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files).
 
-- **Behavior changes** go test-first: a failing test through the public interface with the expected value taken from the requirement, then the code. Follow the test-driven-development skill when the user or a calling skill asks for it.
+- **Behavior changes** go test-first: a failing test through the public interface with the expected value taken from the requirement, then the code. Follow the tdd skill when the user or a calling skill asks for it.
 - **Refactors** keep every observable result. A test that breaks while behavior holds was pinned to internals: rewrite it through the public interface and report it.
 - **Propagate** every reference to what changed: types, call sites, docs, README tables, examples, rationale.
 
