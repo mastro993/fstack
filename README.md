@@ -7,7 +7,7 @@
 **A short stack of agent skills for everyday software engineering work.**
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)](https://www.fedemas.dev/fstack)
-[![Version](https://img.shields.io/badge/version-0.20.0-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-0.20.1-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-93D3BB?style=flat-square)](LICENSE)
 
 </div>
@@ -158,18 +158,15 @@ It asks which skills and agents you want, and installs into the current project 
 npx skills add mastro993/fstack --skill pr-babysit --skill resolve-merge-conflicts --agent cursor -g -y
 ```
 
-The skills hand work to each other, so install each one together with every skill it needs, directly or through another skill:
+Most skills work alone. A few load others, so install each of these together with what it needs:
 
 | Skill | Needs |
 | --- | --- |
-| feature-design | domain-driven-design, ux-brainstorm, tdd, pr-open, pr-babysit, resolve-merge-conflicts |
-| ux-brainstorm | domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
-| design-system | ux-brainstorm, domain-driven-design, pr-open, pr-babysit, resolve-merge-conflicts |
 | implement-issue | implement, tdd |
-| create-issues | pr-open, pr-babysit, resolve-merge-conflicts |
 | implement | tdd |
-| pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
-| pr-babysit | resolve-merge-conflicts |
+| pr-ship | pr-open, pr-babysit |
+
+Skills that end by offering a next step, such as opening issues or watching a pull request, hand it to whichever installed skill fits, or do it themselves.
 
 </details>
 

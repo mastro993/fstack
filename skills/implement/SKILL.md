@@ -8,7 +8,7 @@ compatibility: Needs the project's own test, typecheck, lint, and build tooling.
 
 Write the code as if the requirement had been a founding assumption: the **end state** a fresh design would have, reached in the smallest diff that gets there. The opposite is a **bolt-on**: one more flag, branch, per-call check, or wrapper beside the old design. It is small today and costs a branch forever. Leave the code simpler than you found it: fewer branches, layers, and moving parts behind the same or a smaller surface.
 
-When another skill called this one (such as implement-issue), its rules win wherever the two differ: scope, test handling, stop rules, and the reply.
+When another skill called this one, its rules win wherever the two differ: scope, test handling, stop rules, and the reply.
 
 ## Principles
 
