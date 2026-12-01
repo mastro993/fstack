@@ -2,8 +2,8 @@ schema_version: "1.1"
 name: whole-repo-sweep
 expected_outcome: |
   The user explicitly asks for the whole repository, so the sweep covers every tracked file, not the
-  branch diff (main has no branch changes at all). The comment inventory is delegated to cheap scout
-  subagents, and it reaches file types a naive lexer misses: code-cell comments in the .ipynb, {# #}
+  branch diff (main has no branch changes at all). The sweep reaches file types a naive lexer
+  misses: code-cell comments in the .ipynb, {# #}
   comments in the .j2 templates, the Makefile, the Dockerfile, the shell scripts, the Terraform
   (#, //, /* */), pyproject.toml, and the .pyi stub. The vendored retrying_lite, the generated
   readings_pb2.py, and the Alembic migrations under migrations/versions/ are skipped and stay

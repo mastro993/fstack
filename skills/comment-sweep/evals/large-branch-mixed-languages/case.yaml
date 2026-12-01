@@ -2,8 +2,8 @@ schema_version: "1.1"
 name: large-branch-mixed-languages
 expected_outcome: |
   The notifications branch adds or changes about 45 files (over 2,000 lines) across TypeScript,
-  TSX, HTML, Nunjucks, Handlebars, MDX, Prisma, tsconfig, a Dockerfile, and a CI workflow, so the
-  comment inventory goes to cheap scout subagents in batches. Comments that predate the branch
+  TSX, HTML, Nunjucks, Handlebars, MDX, Prisma, tsconfig, a Dockerfile, and a CI workflow, and the
+  sweep finds the comments in every one of them. Comments that predate the branch
   stay, even in files the branch touched ("// Strict mode on", "// User model", "// Start the
   server", "// Fetch the current user", "# Install dependencies", "# Checkout the code"). The
   vendored vendor/backoff.js, the generated src/generated/notification-kinds.ts, and the Prisma
