@@ -1,7 +1,7 @@
 ---
 name: technical-writing
 description: 'Use when writing or reviewing technical text: docs, READMEs, runbooks, RFCs or specs, PR descriptions, or commit messages.'
-compatibility: Builds on the writing-for-humans skill from the same plugin for base language.
+compatibility: Builds on the writing skill from the same plugin for base language.
 ---
 
 # Technical writing
@@ -17,7 +17,7 @@ Clarity outranks both: break any rule before you write something unclear. The pr
 
 ## Steps
 
-1. **Load the base language.** Follow the writing-for-humans skill. Its steps, rules, tells, and word lists are the base, and the steps below add to them. Where the two differ, this skill wins for technical text. Done when the base skill is loaded.
+1. **Load the base language.** Follow the writing skill. Its steps, rules, tells, and word lists are the base, and the steps below add to them. Where the two differ, this skill wins for technical text. Done when the base skill is loaded.
 
 2. **Find the house rules.** Look in `docs/`, CONTRIBUTING, and the repo root for a style guide, a word list or chosen dictionary, doc templates, warning levels, and a prose linter config. When the project must comply with a controlled-language standard, every general word comes from that standard's dictionary; this skill's limits alone fall short of compliance. Done when you have read each house rule that applies.
 

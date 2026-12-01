@@ -34,7 +34,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | Building | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [tdd](skills/tdd/SKILL.md) |
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) |
 | Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
-| Writing | [writing-for-humans](skills/writing-for-humans/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
+| Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
 
 **ux-stress-test** runs only when you call it by name, such as `/fstack:ux-stress-test`. The agent won't start it on its own.
 

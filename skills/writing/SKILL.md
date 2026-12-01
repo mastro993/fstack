@@ -1,9 +1,9 @@
 ---
-name: writing-for-humans
+name: writing
 description: 'Use when writing or editing prose that people will read, such as emails, messages, announcements, reports, release notes, or posts, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this").'
 ---
 
-# Writing for humans
+# Writing
 
 Write text a person reads once and acts on. Fix what the text says before how it says it: a draft with no clear point, no specific claim, or no source stays bad however clean its words get. The habits that mark prose as machine-made, the **tells**, are symptoms of that problem. Sentence shapes outlast word fashions, so the check looks for tells first and words last.
 
