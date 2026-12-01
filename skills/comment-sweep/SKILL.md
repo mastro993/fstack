@@ -25,7 +25,7 @@ Comments rot: no compiler checks them, and generated code adds them by the dozen
 
 4. **Verify.** Read the full diff. Then run once, only what the repo already has set up: the doc-requiring linter when you deleted or trimmed docs, the tool that reads a suppression you removed, and the tests when a docstring with examples changed. A tool that needs installing first is reported as not run, with its command. A failure on lines the sweep didn't touch predates it: name it and move on. Done when every changed line is a judged comment edit, strings, kept directives, out-of-scope comments, and skipped files are byte-identical, and each check that applies has run or is reported as not run.
 
-5. **Report** as shown below, then offer the code-side work: reshape targets, encodings for guards, ADRs, and issues for untracked TODOs. Make only what the user picks, each as its own change apart from the sweep, deleting the comment in the same change that makes it unnecessary.
+5. **Report** what the list below names, then offer the code-side work: reshape targets, encodings for guards, ADRs, and issues for untracked TODOs. Make only what the user picks, each as its own change apart from the sweep, deleting the comment in the same change that makes it unnecessary.
 
 ## Verdicts
 
@@ -41,17 +41,8 @@ Comments rot: no compiler checks them, and generated code adds them by the dozen
 
 ## Report
 
-Give each section that has entries, in this order:
-
-**Scope:** branch `feat/retry` since `a1b2c3d`, 9 files, 40 comments: 27 deleted, 5 trimmed, 8 kept.
-
-- **Deleted:** 18 narration, 6 history, 3 done TODOs; guard "keep in sync with lexer" at `src/parser.ts:40`, obsolete since `d4e5f6a` merged the two tables.
-- **Kept:** 4 directives, 2 contracts; why at `src/upload.ts:12`, the storage API rejects parts under 5 MB.
-- **Trimmed:** 5 doc comments cut to their contract.
-- **Mismatches:** `src/cache.ts:88` says entries expire after an hour; the code uses 10 minutes.
-- **Reshape targets:** `src/http.ts:30`, `timeout`: rename to `timeoutMs`.
-- **Untracked TODOs:** `src/sync.ts:51`, "retry on 429".
-- **ADR candidates:** `src/queue.ts:5`, why jobs go through the database instead of a broker.
-- **Unverified:** `src/boot.ts:9`, "order matters"; callers and `git log -L` don't show why.
-- **Skipped:** `package-lock.json`, `dist/`.
-- **Verification:** `npx eslint src` passed.
+- The scope, and how many comments were deleted, trimmed, and kept.
+- Deleted and kept counts per verdict, plus each guard deleted or kept and each why kept, with its location and the evidence behind it.
+- Each mismatch, reshape target, untracked TODO, ADR candidate, and unverified comment, with its location.
+- Skipped files.
+- Each check run and its result, and the command for each check not run.
