@@ -1,11 +1,13 @@
 ---
 name: writing-for-humans
-description: 'Use when writing or editing prose that people will read, such as docs, READMEs, reports, emails, announcements, release notes, or issue and PR text, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this").'
+description: 'Use when writing or editing prose that people will read, such as emails, messages, announcements, reports, release notes, or posts, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this").'
 ---
 
 # Writing for humans
 
 Write text a person reads once and acts on. Fix what the text says before how it says it: a draft with no clear point, no specific claim, or no source stays bad however clean its words get. The habits that mark prose as machine-made, the **tells**, are symptoms of that problem. Sentence shapes outlast word fashions, so the check looks for tells first and words last.
+
+These are the base rules for any text. A calling skill can add rules for its kind of text, and where they differ from these, its rules win.
 
 ## Steps
 
