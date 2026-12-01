@@ -10,7 +10,7 @@ Hard rules:
 - The location comes before the action: "In the console, go to **Settings**."
 - The first step of each procedure states its context, even when the procedure before it had the same one.
 - A procedure of a single step is one sentence in a bulleted list.
-- Each step is a complete imperative sentence that starts with a capital letter and ends with a period.
+- Each step is a complete imperative sentence that starts with a capital letter and ends with a period. A step that introduces a code block or a list ends with a colon: "To clear the cache, run the following command:".
 - Each procedure lives on one page. Every other page that needs it links to it.
 
 Defaults:
