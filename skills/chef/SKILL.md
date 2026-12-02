@@ -1,6 +1,6 @@
 ---
 name: chef
-description: Federico's agent style for small, verified changes, clean branches, draft pull requests, and plain replies. Use for /chef or requests to work in this style.
+description: An agent style for small, verified changes, clean branches, draft pull requests, and plain replies. Use for /chef or requests to work in this style.
 disable-model-invocation: true
 ---
 
