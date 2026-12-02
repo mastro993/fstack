@@ -1,6 +1,7 @@
 ---
 name: logbook
-description: Use when the user leaves an agent working unattended or on a long run and wants its decisions on record, such as "work on this overnight and log your choices", or asks to check or show a logbook.
+description: Use when the user wants a long or unattended run's decisions kept on record and checked, or wants a logbook checked.
+disable-model-invocation: true
 compatibility: Needs git and python3. Uses a fresh subagent as the verifier when the harness has them, else asks the user for a fresh session.
 ---
 
@@ -14,7 +15,7 @@ Steps 1–2 keep the logbook while you work; steps 3–4 check it before the use
 
 ## Steps
 
-1. **Open.** The logbook name defaults to the current branch; `list` shows existing logbooks, and continuing earlier work means joining its logbook. When several sessions or subagents work on one effort, they share one name: pass `--logbook <name>` on every call, and hand each session or subagent the logbook name, the script path, and its own `--session` label (the default label is the worktree folder, so sessions sharing a worktree need their own). Make the first entry how you read the task. Done when the name and labels are settled and that first entry is in.
+1. **Open.** The logbook name defaults to the current branch; `list` shows existing logbooks, and continuing earlier work means joining its logbook. When several sessions or subagents work on one effort, they share one name: pass `--logbook <name>` on every call, and hand each session or subagent the path of this file, the logbook name, the script path, and its own `--session` label (the default label is the worktree folder, so sessions sharing a worktree need their own). Make the first entry how you read the task. Done when the name and labels are settled and that first entry is in.
 
 2. **Keep** the logbook **in ink** through the whole run. A wrong entry gets a new entry that replaces it; earlier entries stay as written.
 
@@ -43,7 +44,7 @@ Steps 1–2 keep the logbook while you work; steps 3–4 check it before the use
    Reply with what verifier.md asks for, and nothing else.
    ```
 
-   The transcript is the session file your harness saves, usually the newest one in its history folder for this repository. Your summary, reasons, and opinions stay out of the brief: a verifier that knows your reasoning shares your blind spots. It reads the transcript only after judging each entry from its evidence. Without subagents, present the logbook as unchecked and tell the user the check isn't independent yet: open a fresh session and ask it to check logbook `<name>`. When this session didn't keep the logbook, follow `references/verifier.md` yourself. Done when the verifier has replied, or the user has been told the logbook is unchecked.
+   The transcript is the session file your harness saves, usually the newest one in its history folder for this repository. Your summary, reasons, and opinions stay out of the brief: a verifier that knows your reasoning shares your blind spots. It reads the transcript only after judging each entry from its evidence. Without subagents, present the logbook as unchecked and tell the user the check isn't independent yet: open a fresh session, start this skill there by name, and ask it to check logbook `<name>`. When this session didn't keep the logbook, follow `references/verifier.md` yourself. Done when the verifier has replied, or the user has been told the logbook is unchecked.
 
 4. **Present.** Run `show` and lead the reply with its output, verbatim. Then the anchor, so any later rewrite is caught. Any summary you add cites entry IDs, and any claim with no check entry is labeled "not run". When someone else reviews the work, paste the digest into the pull request description, and offer to push the logbook (`git push origin refs/logbook/<name>`): a reviewer fetches it with `git fetch origin 'refs/logbook/*:refs/logbook/*'` and runs `show` and `check --anchor` against it. Done when the digest, the anchor, and the re-check command are in the reply.
 
