@@ -41,7 +41,7 @@ jobs:
             before=$(git show "HEAD^1:$manifest" | jq -r .version)
             after=$(jq -r .version "$manifest")
             if [ "$before" != "$after" ]; then
-              echo "::error file=$manifest::Version changed from $before to $after. Put it back: the Version workflow bumps it after merge when skills/ changes, and 'gh workflow run version.yml -f part=<major|minor|patch>' bumps it by hand."
+              echo "::error file=$manifest::Version changed from $before to $after. Put it back, then after merge run 'gh workflow run version.yml -f part=<major|minor|patch>'."
               status=1
             fi
           done
