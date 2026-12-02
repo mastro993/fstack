@@ -15,6 +15,7 @@
     "workflow"
   ],
   "skills": [
+    "./skills/chef",
     "./skills/code-review",
     "./skills/comment-sweep",
     "./skills/create-issues",

@@ -35,8 +35,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) |
 | Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-
-**ux-stress-test**, **why**, and **retrospective** run only when you call them by name, such as `/fstack:why`. The agent won't start them on its own.
+| Orchestration | [chef](skills/chef/SKILL.md) |
 
 ## 📦 Install
 
@@ -165,6 +164,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | implement-issue | implement, tdd |
 | implement | tdd |
 | pr-ship | pr-open, pr-babysit |
+| chef | every other fstack skill |
 
 Skills that end by offering a next step, such as opening issues or watching a pull request, hand it to whichever installed skill fits, or do it themselves.
 
