@@ -24,3 +24,15 @@ jobs:
           )
           echo "$versions"
           [ "$(echo "$versions" | wc -l)" -eq 1 ]
+
+  skills-listed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check .claude-plugin/plugin.json lists every skill folder, and nothing else
+        run: |
+          diff \
+            <(jq -r '.skills[]' .claude-plugin/plugin.json | sort) \
+            <(find skills -mindepth 1 -maxdepth 1 -type d | sed 's|^|./|' | sort)
