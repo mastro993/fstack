@@ -1,0 +1,27 @@
+name: Skills
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  typed-only-in-codex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check every typed-only skill also turns off implicit invocation in Codex
+        run: |
+          status=0
+          for skill in $(grep -lx 'disable-model-invocation: true' skills/*/SKILL.md); do
+            policy="$(dirname "$skill")/agents/openai.yaml"
+            if ! grep -qE '^\s+allow_implicit_invocation: false\s*$' "$policy" 2>/dev/null; then
+              echo "::error file=$skill::Typed-only skill needs 'policy.allow_implicit_invocation: false' in $policy"
+              status=1
+            fi
+          done
+          exit $status
