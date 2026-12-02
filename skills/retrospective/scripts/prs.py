@@ -35,7 +35,7 @@ def section(pr, inline):
     for c in pr.get("comments") or []:
         lines += ["", f"COMMENT {login(c.get('author'))} {c['createdAt'][:10]}:", text(c["body"])]
     for c in inline:
-        lines += ["", f"INLINE {login(c.get('user'))} {c['path']}:{c.get('line')} {c['created_at'][:10]}:", text(c["body"])]
+        lines += ["", f"INLINE {login(c.get('user'))} {c['path']}:{c.get('line') or c.get('original_line')} {c['created_at'][:10]}:", text(c["body"])]
     return "\n".join(lines) + "\n\n"
 
 

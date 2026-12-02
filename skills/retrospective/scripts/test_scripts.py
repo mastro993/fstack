@@ -162,8 +162,10 @@ class PullRequestsTest(unittest.TestCase):
                      {"author": {"login": "desk-lead"}, "state": "APPROVED", "submittedAt": AT, "body": ""}],
             comments=[{"author": {"login": "review-bot"}, "createdAt": AT, "body": "Fixed in 7777777."}],
             inline=[{"user": {"login": "review-bot"}, "path": "src/fetch.py", "line": 12, "created_at": AT,
-                     "body": "This loops forever on a 500."}])])
-        self.assertEqual(counts, "1 PRs, 2 reviews, 1 comments, 1 inline comments")
+                     "body": "This loops forever on a 500."},
+                    {"user": {"login": "review-bot"}, "path": "src/fetch.py", "line": None, "original_line": 30,
+                     "created_at": AT, "body": "Outdated: the timeout is too short."}])])
+        self.assertEqual(counts, "1 PRs, 2 reviews, 1 comments, 2 inline comments")
         self.assertEqual(files[0].strip().split("\n"), [
             "## PR #7 [MERGED] fix: change 7",
             "https://git.example.com/o/r/pull/7",
@@ -179,6 +181,9 @@ class PullRequestsTest(unittest.TestCase):
             "",
             "INLINE review-bot src/fetch.py:12 2026-11-20:",
             "This loops forever on a 500.",
+            "",
+            "INLINE review-bot src/fetch.py:30 2026-11-20:",
+            "Outdated: the timeout is too short.",
         ])
 
     def test_files_split_between_prs_near_the_size_limit(self):
