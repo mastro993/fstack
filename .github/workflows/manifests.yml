@@ -25,6 +25,28 @@ jobs:
           echo "$versions"
           [ "$(echo "$versions" | wc -l)" -eq 1 ]
 
+  version-untouched:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The pull request's merge commit; its first parent is the base branch.
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the pull request leaves the version to the Version workflow
+        run: |
+          status=0
+          for manifest in .claude-plugin/plugin.json plugin.json gemini-extension.json; do
+            before=$(git show "HEAD^1:$manifest" | jq -r .version)
+            after=$(jq -r .version "$manifest")
+            if [ "$before" != "$after" ]; then
+              echo "::error file=$manifest::Version changed from $before to $after. Put it back: the Version workflow bumps it after merge when skills/ changes, and 'gh workflow run version.yml -f part=<major|minor|patch>' bumps it by hand."
+              status=1
+            fi
+          done
+          exit $status
+
   skills-listed:
     runs-on: ubuntu-latest
     steps:
