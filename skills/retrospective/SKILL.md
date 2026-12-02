@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: 'Use when the user wants a retrospective on their recent work with agents, such as "what did we do these past weeks?", "what do I keep correcting?", "which skills misbehave?", or "what should become a lint rule or a skill?".'
+description: Use when the user wants a retrospective of their recent agent work, and the guardrails that would stop its mistakes from coming back.
 disable-model-invocation: true
 compatibility: Needs git and python3. Works best with the gh CLI or the tracker's CLI, where pull requests and reviews live. Uses reader subagents when the harness has them, else reads the batches one at a time.
 ---
