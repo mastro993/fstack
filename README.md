@@ -37,8 +37,6 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
 | Orchestration | [chef](skills/chef/SKILL.md) |
 
-**chef**, **ux-stress-test**, **why**, and **retrospective** run only when you call them by name, such as `/fstack:chef fix the flaky checkout test`. The agent won't start them on its own. chef picks the right fstack skill for each part of your task and works by the principles in its `references/` folder.
-
 ## 📦 Install
 
 <details>
