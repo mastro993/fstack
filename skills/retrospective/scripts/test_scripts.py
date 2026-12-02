@@ -110,7 +110,8 @@ class SessionsTest(unittest.TestCase):
         self.assertEqual([r["cwd"] for r in index], ["/work/api"])
 
 
-# gh for repo o/r: `pr list` prints $GH_DATA's "prs", `pr view <n>` that PR's "commits", and
+# gh for repo o/r, signed in as "me": `pr list` prints $GH_DATA's "prs" by the searched author
+# (`author:@me` means "me"), `pr view <n>` that PR's "commits", and
 # `api --paginate --slurp .../pulls/<n>/comments` its "inline" comments as one slurped page.
 FAKE_GH = """#!/usr/bin/env python3
 import json, os, sys
@@ -119,7 +120,9 @@ args = sys.argv[1:]
 if args[:2] == ["repo", "view"]:
     print(json.dumps({"nameWithOwner": "o/r"}))
 elif args[:2] == ["pr", "list"]:
-    print(json.dumps([{k: v for k, v in p.items() if k not in ("commits", "inline")} for p in data["prs"]]))
+    author = args[args.index("--search") + 1].split()[0].removeprefix("author:").replace("@me", "me")
+    print(json.dumps([{k: v for k, v in p.items() if k not in ("commits", "inline", "by")}
+                      for p in data["prs"] if p["by"] == author]))
 elif args[:2] == ["pr", "view"]:
     print(json.dumps({"commits": next(p["commits"] for p in data["prs"] if p["number"] == int(args[2]))}))
 else:
@@ -134,7 +137,7 @@ def pr(number, **extra):
     return {"number": number, "title": f"fix: change {number}", "state": "MERGED",
             "url": f"https://git.example.com/o/r/pull/{number}", "reviews": [], "comments": [],
             "commits": [{"oid": f"{number}" * 8, "messageHeadline": f"fix the bug in change {number}"}],
-            "inline": [], **extra}
+            "inline": [], "by": "me", **extra}
 
 
 class PullRequestsTest(unittest.TestCase):
@@ -184,6 +187,15 @@ class PullRequestsTest(unittest.TestCase):
         files, _ = self.run_script(big, "--max-kb", "1")
         self.assertEqual([f.count("## PR #") for f in files], [1, 1, 1])
         self.assertTrue(files[0].startswith("## PR #1 "))
+
+    def test_only_the_users_own_prs_by_default(self):
+        prs = [pr(1), pr(2, by="drive-by-dev"), pr(3)]
+        files, counts = self.run_script(prs)
+        self.assertEqual(counts.split(",")[0], "2 PRs")
+        self.assertNotIn("## PR #2 ", files[0])
+        files, counts = self.run_script(prs, "--author", "drive-by-dev")
+        self.assertEqual(counts.split(",")[0], "1 PRs")
+        self.assertIn("## PR #2 ", files[0])
 
 
 if __name__ == "__main__":
