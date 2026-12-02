@@ -35,7 +35,7 @@ Done when every run has a verdict on every assertion and a rank, and a grep of t
 Per run, sum `message.usage` once per unique assistant message id across its transcript and its nested subagents' (found by `agentId:` in its Agent results); wall time is last minus first timestamp. Print one table per case, then an overall one:
 
 | Version | Pass rate | Mean blind rank | Wall time | Tokens |
-|---|---|---|---|---|
+| ------- | --------- | --------------- | --------- | ------ |
 
 Token deltas within ±10% and wall-time deltas within ±25% are noise. Before calling anything a regression, read the graders' rank reasons (a rank can reward a duty in `expected_outcome` the skill dropped on purpose) and the run's own report for an environment block: an auto-mode denial (`npx`, `uvx`, a ready PR, a merge, a background server), a concurrency fallback, or the user's CLAUDE.md overriding the skill.
 
