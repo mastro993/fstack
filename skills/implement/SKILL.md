@@ -50,14 +50,4 @@ Done when every finding is fixed, declined with a reason, or listed as a follow-
 
 ## Report
 
-Reply in this shape, dropping empty lines:
-
-**Discount codes expire at the end of their last day** — branch `fix-coupon-expiry`, 3 commits
-
-Verified: `npm test` 221 passed, 1 failed (baseline: 216 passed, the same failure in `mailer.test.js`); `tsc`, `eslint`, and `npm run build` clean
-
-Review: fixed codes expiring an hour early across a daylight-saving change; declined "cache the code lookup", since each checkout reads a code once
-
-Decisions: an expired code answers "expired", not "invalid", so checkout can say why
-
-Follow-ups: `applyDiscount` and `invoiceTotal` round prices two different ways
+Report what changed, with the branch and its commits; the checks against the baseline; each review finding and what became of it; the decisions you made; and the follow-ups.
