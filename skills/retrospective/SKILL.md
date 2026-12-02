@@ -17,13 +17,13 @@ Findings come in six **kinds**: **wins** (what went well, worth keeping or codif
 
 2. **Collect** every source into files in a scratch folder outside the repository, and record how many of each source you read and which ones you couldn't.
    - **Sessions**: `python3 <skill-dir>/scripts/sessions.py --out <scratch>/digests --days <N> --match <repo-folder>` (no `--match` for every project) writes one digest per session and prints an index; save the index. For an agent whose history lives elsewhere, pass `--root <dir>` or read that history directly. Set aside **automated** sessions, the many that share one opening message and have 1–2 turns: they are eval or benchmark runs, not the user's words.
-   - **Pull requests** in the window: `gh pr list --state all --search "updated:>=<date>" --json number,title,author,state,mergedAt,url,reviews,comments`, and each one's inline threads with `gh api repos/{owner}/{repo}/pulls/<n>/comments`. Of the PRs in the index's `prs` column, keep those on the real remote; the rest are stubs from eval runs.
-   - **Commits** in the window on every branch, above all fix and revert commits, and the history of the files they touched from before the window.
+   - **Pull requests** in the window: from inside the repository, `python3 <skill-dir>/scripts/prs.py --since <date> --out <scratch>/prs` writes each PR's commits, reviews, comments, and inline review comments into files of about 60 KB and prints the counts. Of the PRs in the index's `prs` column, keep those on the real remote; the rest are stubs from eval runs.
+   - **Commits** in the window, above all fix and revert commits, and the history of the files they touched from before the window. A repository that squash-merges keeps its fix commits inside each PR, where the PR files list them; read the default branch for the rest.
    - **Guardrails** already in place: `AGENTS.md` and `CLAUDE.md` at repo and user level, the agent's memory files, lint config, hooks and settings, CI workflows, and the source `SKILL.md` of every skill in the index (the repo it is developed in, not an installed copy).
 
    Done when every source is read or listed as unreadable with its reason.
 
-3. **Read** in batches: whole digests up to about 60 KB per batch, plus one batch for the pull request and commit files. With subagents, spawn one reader per batch in one message, briefed with exactly this:
+3. **Read** in batches: whole digests up to about 60 KB per batch, plus one batch per pull request file, the commits going with the first. With subagents, spawn one reader per batch in one message, briefed with exactly this:
 
    ```text
    You are a reader for a retrospective. Read and follow <skill-dir>/references/reading.md.

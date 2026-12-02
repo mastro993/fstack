@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Tests for sessions.py on small hand-written transcripts: python3 test_scripts.py"""
+"""Tests for sessions.py on hand-written transcripts and prs.py with a stand-in for gh: python3 test_scripts.py"""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -107,6 +108,82 @@ class SessionsTest(unittest.TestCase):
     def test_match_keeps_only_sessions_in_matching_folders(self):
         index, _ = self.run_script({"a/s1.jsonl": CLAUDE, "b/rollout-a.jsonl": CODEX}, "--match", "/work/api")
         self.assertEqual([r["cwd"] for r in index], ["/work/api"])
+
+
+# gh for repo o/r: `pr list` prints $GH_DATA's "prs", `pr view <n>` that PR's "commits", and
+# `api --paginate --slurp .../pulls/<n>/comments` its "inline" comments as one slurped page.
+FAKE_GH = """#!/usr/bin/env python3
+import json, os, sys
+data = json.load(open(os.environ["GH_DATA"]))
+args = sys.argv[1:]
+if args[:2] == ["repo", "view"]:
+    print(json.dumps({"nameWithOwner": "o/r"}))
+elif args[:2] == ["pr", "list"]:
+    print(json.dumps([{k: v for k, v in p.items() if k not in ("commits", "inline")} for p in data["prs"]]))
+elif args[:2] == ["pr", "view"]:
+    print(json.dumps({"commits": next(p["commits"] for p in data["prs"] if p["number"] == int(args[2]))}))
+else:
+    n = int(args[-1].split("/")[-2])
+    print(json.dumps([next(p["inline"] for p in data["prs"] if p["number"] == n)]))
+"""
+
+AT = "2026-11-20T00:00:00Z"
+
+
+def pr(number, **extra):
+    return {"number": number, "title": f"fix: change {number}", "state": "MERGED",
+            "url": f"https://git.example.com/o/r/pull/{number}", "reviews": [], "comments": [],
+            "commits": [{"oid": f"{number}" * 8, "messageHeadline": f"fix the bug in change {number}"}],
+            "inline": [], **extra}
+
+
+class PullRequestsTest(unittest.TestCase):
+    def run_script(self, prs, *args):
+        root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, root, True)
+        (root / "gh").write_text(FAKE_GH)
+        (root / "gh").chmod(0o755)
+        (root / "data.json").write_text(json.dumps({"prs": prs}))
+        env = dict(os.environ, PATH=f"{root}{os.pathsep}{os.environ['PATH']}", GH_DATA=str(root / "data.json"))
+        out = subprocess.run([sys.executable, str(HERE / "prs.py"), "--since", "2026-11-18", "--out", str(root / "out"),
+                              *args], env=env, capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        *files, counts = out.stdout.strip().split("\n")
+        return [Path(f).read_text() for f in files], counts
+
+    def test_each_pr_carries_its_commits_reviews_and_threads(self):
+        files, counts = self.run_script([pr(
+            7,
+            reviews=[{"author": None, "state": "COMMENTED", "submittedAt": AT,
+                      "body": "The retry has no cap.<!-- bot metadata -->"},
+                     {"author": {"login": "desk-lead"}, "state": "APPROVED", "submittedAt": AT, "body": ""}],
+            comments=[{"author": {"login": "review-bot"}, "createdAt": AT, "body": "Fixed in 7777777."}],
+            inline=[{"user": {"login": "review-bot"}, "path": "src/fetch.py", "line": 12, "created_at": AT,
+                     "body": "This loops forever on a 500."}])])
+        self.assertEqual(counts, "1 PRs, 2 reviews, 1 comments, 1 inline comments")
+        self.assertEqual(files[0].strip().split("\n"), [
+            "## PR #7 [MERGED] fix: change 7",
+            "https://git.example.com/o/r/pull/7",
+            "",
+            "commits:",
+            "- 7777777 fix the bug in change 7",
+            "",
+            "REVIEW ghost COMMENTED 2026-11-20:",
+            "The retry has no cap.",
+            "",
+            "COMMENT review-bot 2026-11-20:",
+            "Fixed in 7777777.",
+            "",
+            "INLINE review-bot src/fetch.py:12 2026-11-20:",
+            "This loops forever on a 500.",
+        ])
+
+    def test_files_split_between_prs_near_the_size_limit(self):
+        big = [pr(n, comments=[{"author": {"login": "desk-lead"}, "createdAt": AT, "body": "x" * 600}])
+               for n in (3, 1, 2)]
+        files, _ = self.run_script(big, "--max-kb", "1")
+        self.assertEqual([f.count("## PR #") for f in files], [1, 1, 1])
+        self.assertTrue(files[0].startswith("## PR #1 "))
 
 
 if __name__ == "__main__":
