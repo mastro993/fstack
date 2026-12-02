@@ -1,0 +1,2 @@
+- Before creating or editing anything under `skills/`, load the writing-for-agents skill.
+- Write or rewrite a skill through a fresh subagent briefed with the spec, the behaviors to keep, and the repo conventions. Keep skills lean.
