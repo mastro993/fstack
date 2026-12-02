@@ -10,7 +10,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. Load each one from th
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed.
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite a principle from `references/` only when you read its file this session.
 
 The remaining triggers live only here:
 
@@ -21,28 +21,33 @@ The remaining triggers live only here:
 - Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
-- Prose, your reply included → **writing-for-humans**.
+- Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
 - Pre-launch check of a web app → **ux-stress-test**, by its path, since it loads only from a slash command too.
 
 ## Principles
 
-Each entry names when it applies, then what to do.
+Each principle in this table is a file in `references/` holding its rule and a Test. Read every file whose trigger the work meets, in one batch, before designing.
 
-**Core**
+| Read | When the work |
+| --- | --- |
+| [end-state.md](references/end-state.md) | picks an approach, adds a requirement to an existing design, replaces an API or module, or plans a rewrite or migration |
+| [subtract-before-you-add.md](references/subtract-before-you-add.md) | changes anything: before building, and the sweep once it works |
+| [data-shape-first.md](references/data-shape-first.md) | adds or changes types, stored data, or stateful logic, or a branch to a chain |
+| [type-system-discipline.md](references/type-system-discipline.md) | designs or changes types |
+| [boundary-discipline.md](references/boundary-discipline.md) | reads outside input (env, config, CLI args, files, network, rows) or wires validation and error handling |
+| [make-operations-idempotent.md](references/make-operations-idempotent.md) | changes state in a job, command, import, or handler that can crash, retry, or rerun |
+| [separate-before-serializing-shared-state.md](references/separate-before-serializing-shared-state.md) | shares state between threads, workers, processes, jobs, or branches |
+| [minimize-reader-load.md](references/minimize-reader-load.md) | adds or moves code a reader must trace, makes a choice several places act on, or grows a file past about 500 lines |
+| [build-the-lever.md](references/build-the-lever.md) | is more than a couple of obvious edits, or meets a lesson or correction for the second time |
+| [prove-it-works.md](references/prove-it-works.md) | is about to be called done, or spans several steps, commits, or PRs |
+| [test-behavior-not-implementation.md](references/test-behavior-not-implementation.md) | writes, changes, or keeps a test |
+| [fix-root-causes.md](references/fix-root-causes.md) | fixes a bug or a failing check |
+| [explain-the-number.md](references/explain-the-number.md) | measures, reports, or acts on a number: performance or an eval result |
+| [experience-first.md](references/experience-first.md) | weighs product, UX, API, or scope tradeoffs, or makes a decision with no precedent in the codebase |
 
-- **Measure Twice, Cut Once.** Before choosing an approach. Find the real constraint, then pick the smallest realistic model that makes correct behavior unsurprising.
-- **YAGNI.** Tempted to add an option, a layer, or work beyond the task. Build for the cases that exist today, and list the rest in the reply as follow-ups.
-- **Small Modules.** A file growing past about 500 lines, or a class with several jobs. Split it into specialized modules grouped by feature and purpose.
+The rest are short enough to live here. Each names when it applies, then what to do.
+
 - **Research Before Code.** Using a library, an API, or a fact from memory. Check for an installed skill first, then the library-docs tool for APIs, setup, and configuration, web search for general questions, and open-source code search for real examples. Quote exact errors, and prefer sources from late 2025 on.
-
-**Cleanup**
-
-- **Sweep.** Every task, after the change works. In each touched file and its direct callers and callees, delete dead code (unused exports, unreachable branches), delete production code that only tests reach along with those tests, merge or remove redundant tests, fix flaky tests whose cause is certain, and refactor where it simplifies. Done when every touched file is swept and the checks prove behavior unchanged.
-- **Docs Follow Logic.** A logic change. Update every doc in `docs/` that describes the behavior.
-- **Regression Test.** Fixing a bug. Add a test that fails on the bug, when one fits.
-
-**UI**
-
 - **Reuse the Kit.** Building UI in a repository with a component library. Use its components. When the right one is unclear, ask before building.
 - **Look Before Designing.** No UI direction given. Find patterns in a design-reference source. When several designs fit, ask the user to choose.
 
@@ -56,7 +61,7 @@ Each entry names when it applies, then what to do.
 
 ## Autonomy
 
-**Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Pushing and opening a draft PR proceed when the task asks for a PR or a ship. Otherwise the work ends at the branch.
+**Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Proceed, then present: do the reversible work and show the result instead of asking whether to. Pushing and opening a draft PR proceed when the task asks for a PR or a ship. Otherwise the work ends at the branch.
 
 **Always pause** before merging (only on the user's explicit ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 
@@ -64,7 +69,7 @@ Each entry names when it applies, then what to do.
 
 ## Subagents
 
-You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context.
+You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. Route bulk output (long logs, wide searches, big files) to a subagent and keep only its summary in the main thread.
 
 **Fresh subagents by default.** Give a review round, a fix round, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. A reviewer that knows the author's reasoning shares its blind spots. Without subagents, do the work yourself and say the review wasn't independent.
 
