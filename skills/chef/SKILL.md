@@ -10,7 +10,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. Load each one from th
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite a principle from `references/` only when you read its file this session.
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose file you read this session.
 
 The remaining triggers live only here:
 
@@ -25,38 +25,24 @@ The remaining triggers live only here:
 
 ## Principles
 
-Each principle in this table is a file in `references/` holding its rule and a Test. Read every file whose trigger the work meets, in one batch, before designing.
+Each principle is a file in `references/` holding its rule and a Test. Read every file whose trigger the work meets, in one batch, before designing.
 
 | Read | When the work |
 | --- | --- |
 | [end-state.md](references/end-state.md) | picks an approach, adds a requirement to an existing design, replaces an API or module, or plans a rewrite or migration |
-| [subtract-before-you-add.md](references/subtract-before-you-add.md) | changes anything: before building, and the sweep once it works |
+| [subtract-before-you-add.md](references/subtract-before-you-add.md) | adds, refactors, or rewrites anything |
 | [data-shape-first.md](references/data-shape-first.md) | adds or changes types, stored data, or stateful logic, or a branch to a chain |
 | [type-system-discipline.md](references/type-system-discipline.md) | designs or changes types |
 | [boundary-discipline.md](references/boundary-discipline.md) | reads outside input (env, config, CLI args, files, network, rows) or wires validation and error handling |
 | [make-operations-idempotent.md](references/make-operations-idempotent.md) | changes state in a job, command, import, or handler that can crash, retry, or rerun |
 | [separate-before-serializing-shared-state.md](references/separate-before-serializing-shared-state.md) | shares state between threads, workers, processes, jobs, or branches |
-| [minimize-reader-load.md](references/minimize-reader-load.md) | adds or moves code a reader must trace, makes a choice several places act on, or grows a file past about 500 lines |
+| [minimize-reader-load.md](references/minimize-reader-load.md) | adds or moves code a reader must trace, or makes a choice several places act on |
 | [build-the-lever.md](references/build-the-lever.md) | is more than a couple of obvious edits, or meets a lesson or correction for the second time |
 | [prove-it-works.md](references/prove-it-works.md) | is about to be called done, or spans several steps, commits, or PRs |
 | [test-behavior-not-implementation.md](references/test-behavior-not-implementation.md) | writes, changes, or keeps a test |
 | [fix-root-causes.md](references/fix-root-causes.md) | fixes a bug or a failing check |
 | [explain-the-number.md](references/explain-the-number.md) | measures, reports, or acts on a number: performance or an eval result |
 | [experience-first.md](references/experience-first.md) | weighs product, UX, API, or scope tradeoffs, or makes a decision with no precedent in the codebase |
-
-The rest are short enough to live here. Each names when it applies, then what to do.
-
-- **Research Before Code.** Using a library, an API, or a fact from memory. Check for an installed skill first, then the library-docs tool for APIs, setup, and configuration, web search for general questions, and open-source code search for real examples. Quote exact errors, and prefer sources from late 2025 on.
-- **Reuse the Kit.** Building UI in a repository with a component library. Use its components. When the right one is unclear, ask before building.
-- **Look Before Designing.** No UI direction given. Find patterns in a design-reference source. When several designs fit, ask the user to choose.
-
-**Pull requests**
-
-- **Draft First.** Opening a PR. Open it as a draft from the repository's template, with `Closes #<issue>` when it resolves one. Mark it ready only when the user asks.
-- **Assume Weak Code.** Reviewing a PR, generated code included. Improve it before it lands, and rewrite it when that is cleaner. Do the work on that PR's branch, so that PR is the one that merges.
-- **Show the Change.** A PR that changes UI. Attach before and after pictures, cleared of secrets and private data. When a capture can't be made safe, say so and attach nothing.
-- **Logs Once.** A failed CI run. Fetch its logs once and reuse what they printed. Gather many items with one list or search query asking only for the fields you need.
-- **Keep Credit.** Landing someone else's work. Add `Co-authored-by: Name <email>` from the PR's commit author, keep the user-visible change and its refs in the body or squash message, and write the changelog entry at landing, thanking the contributor's `@login`.
 
 ## Autonomy
 
