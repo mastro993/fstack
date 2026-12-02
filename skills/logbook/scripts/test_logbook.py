@@ -82,6 +82,28 @@ class RecordTest(unittest.TestCase):
         sh("git", "update-ref", "refs/logbook/main", forged, head, cwd=self.repo)
         self.assertIn("- 11-30 23:50 shop", self.record("show").stdout)
 
+    def test_labels_and_text_survive_as_written(self):
+        self.record("decide", "--what", "Two\n\nparagraphs", "--why", "w", "--session", "verifier (GPT-5)")
+        digest = self.record("show").stdout
+        self.assertIn("1 sessions (verifier (GPT-5))", digest)
+        self.assertIn("Two\n\nparagraphs", json.loads(self.record("show", "--json").stdout)["entries"][0]["what"])
+
+    def test_a_commit_the_script_did_not_write_is_reported(self):
+        self.record("decide", "--what", "a", "--why", "w")
+        head = sh("git", "rev-parse", "refs/logbook/main", cwd=self.repo)
+        junk = subprocess.run(["git", "commit-tree", sh("git", "mktree", cwd=self.repo), "-p", head], input="not json",
+                              cwd=self.repo, capture_output=True, text=True, check=True).stdout.strip()
+        sh("git", "update-ref", "refs/logbook/main", junk, head, cwd=self.repo)
+        out = self.record("check", ok=False)
+        self.assertEqual(out.returncode, 1)
+        self.assertIn(f"entry {junk[:8]} was not written by the logbook script", out.stdout)
+
+    def test_append_failures_other_than_a_race_say_what_failed(self):
+        self.record("decide", "--logbook", "epic", "--what", "a", "--why", "w")
+        out = self.record("decide", "--logbook", "epic/sub", "--what", "b", "--why", "w", ok=False)
+        self.assertIn("git update-ref failed", out.stderr)
+        self.assertNotIn("busy", out.stderr)
+
     def test_run_records_failure_and_keeps_exit_code(self):
         out = self.record("run", "--what", "suite", "--", "sh", "-c", "echo boom; exit 3", ok=False)
         self.assertEqual(out.returncode, 3)
@@ -92,6 +114,7 @@ class RecordTest(unittest.TestCase):
     def test_evidence_must_exist_when_cited(self):
         self.assertIn("no such commit", self.record("decide", "--what", "x", "--why", "y", "--evidence", "commit:deadbeef", ok=False).stderr)
         self.assertIn("has no lines 9", self.record("decide", "--what", "x", "--why", "y", "--evidence", "file:mail.js:9", ok=False).stderr)
+        self.assertIn("has no lines 2-1", self.record("decide", "--what", "x", "--why", "y", "--evidence", "file:mail.js:2-1", ok=False).stderr)
         self.assertIn("not found", self.record("verdict", "abc", "confirmed", "--why", "z", ok=False).stderr)
 
     def test_concurrent_sessions_all_land(self):

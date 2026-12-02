@@ -46,11 +46,15 @@ def logbook_ref(name):
 
 
 def entries(ref):
-    log = git("log", "--reverse", "--format=%H%x00%B%x1e", ref, "--", check=False) or ""
+    log = git("log", "--reverse", "--format=%H%x00%cI%x00%B%x1e", ref, "--", check=False) or ""
     result = []
     for chunk in filter(None, (c.strip() for c in log.split("\x1e"))):
-        sha, message = chunk.split("\x00", 1)
-        result.append({"id": sha[:8], "sha": sha, **json.loads(message.split("\n\n", 1)[1])})
+        sha, committed, message = chunk.split("\x00", 2)
+        try:
+            entry = json.loads(message.split("\n\n", 1)[1])
+        except (IndexError, ValueError):  # a commit the script didn't write; check reports it
+            entry = {"kind": "unreadable", "session": "?", "time": committed, "evidence": []}
+        result.append({"id": sha[:8], "sha": sha, **entry})
     return result
 
 
@@ -78,7 +82,7 @@ def resolve(ref, items):
                 text = f.read().splitlines()[start - 1:end]
         except (ValueError, OSError) as e:
             sys.exit(f"{ref}: {e}")
-        if start < 1 or len(text) != end - start + 1:
+        if start < 1 or end < start or len(text) != end - start + 1:
             sys.exit(f"{ref}: {path} has no lines {lines}")
         return {"ref": ref, "path": path, "line": start, "snippet": "\n".join(text)[:400]}
     if kind == "entry":
@@ -88,13 +92,17 @@ def resolve(ref, items):
 
 def append(ref, entry):
     tree = git("mktree", input="")
-    summary = f"{entry['kind']}: {entry.get('what') or entry.get('on')}"[:72]
+    summary = " ".join(f"{entry['kind']}: {entry.get('what') or entry.get('on')}".split())[:72]
     message = summary + "\n\n" + json.dumps(entry, indent=1, ensure_ascii=False) + "\n"
     for _ in range(50):
         old = git("rev-parse", "--verify", "-q", ref, check=False)
         new = git("commit-tree", tree, *(["-p", old] if old else []), input=message)
-        if git("update-ref", "--create-reflog", "-m", summary, ref, new, old or "0" * 40, check=False) is not None:
+        out = subprocess.run(["git", "update-ref", "--create-reflog", "-m", summary, ref, new, old or "0" * 40],
+                             capture_output=True, text=True)
+        if out.returncode == 0:
             return new[:8]
+        if not any(race in out.stderr for race in ("but expected", "already exists", "File exists")):
+            sys.exit(f"git update-ref failed: {out.stderr.strip()}")
         time.sleep(random.uniform(0.01, 0.1))  # another session appended first; chain onto its entry
     sys.exit("logbook busy: another session kept appending; try again")
 
@@ -112,9 +120,9 @@ def reflog(ref):
     return (git("reflog", "show", "--format=%H", ref, "--", check=False) or "").split()
 
 
-def history(ref, anchor=None):
+def history(ref, items, anchor=None):
     """Problems with the logbook itself: any of these means it was changed after the fact."""
-    found = []
+    found = [f"history: entry {e['id']} was not written by the logbook script" for e in items if e["kind"] == "unreadable"]
     log = reflog(ref)
     for newer, older in zip(log, log[1:]):
         if not is_ancestor(older, newer):
@@ -202,7 +210,7 @@ def show(ref, items, found, as_json):
     sessions = sorted({e["session"] for e in items})
     print(f"## Logbook {ref[len(PREFIX):]}")
     print(f"{kinds.count('decision')} decisions, {kinds.count('pivot')} pivots, {kinds.count('check')} checks · "
-          f"{len(sessions)} sessions ({', '.join(sessions)}) · {items[0]['time'][:16]} → {items[-1]['time'][:16]}".replace("T", " "))
+          f"{len(sessions)} sessions ({', '.join(sessions)}) · {items[0]['time'][:16].replace('T', ' ')} → {items[-1]['time'][:16].replace('T', ' ')}")
     status = ("REWRITTEN" if any(p.startswith("history: rewritten") for p in found)
               else "append-only" if reflog(ref) else "unchecked in this clone (no reflog)")
     print(f"Head `{git('rev-parse', ref)[:12]}` · history {status} · "
@@ -302,11 +310,11 @@ def main():
         entry.update(what=args.what)
         print(append(ref, entry))
     elif args.cmd == "show":
-        show(ref, items, history(ref), args.json)
+        show(ref, items, history(ref, items), args.json)
     elif args.cmd == "check":
         if not items:
             sys.exit(f"no logbook {ref[len(PREFIX):]}")
-        found, notes = history(ref, args.anchor), drift(items)
+        found, notes = history(ref, items, args.anchor), drift(items)
         if not reflog(ref):
             notes.insert(0, "no reflog for this logbook in this clone (fetched?), so only --anchor can catch a rewrite")
         print("\n".join(found) if found else f"ok: {len(items)} entries, history append-only")
