@@ -10,7 +10,7 @@ compatibility: Needs git, and the project's own test, typecheck, lint, and build
 
 ## Steps
 
-1. **Scope.** The default is the lines the branch adds or changes since its merge-base with the default branch, or with the base the user names, counting staged, unstaged, and untracked work. Read the default branch's name from the remote, or with no remote, take the local `main` or `master`.
+1. **Scope.** The default is the lines the branch adds or changes since its merge-base with the default branch, or with the base the user names, counting staged, unstaged, and untracked work. Read the default branch's name from the remote; when that command fails, take the local `main` or `master`.
 
    ```sh
    git symbolic-ref --short refs/remotes/origin/HEAD   # the default branch
@@ -32,7 +32,7 @@ compatibility: Needs git, and the project's own test, typecheck, lint, and build
 
 ## Behavior stays
 
-Apply what leaves every observable result alone. Report, with the proposed fix, anything that changes what a caller, user, or operator sees: a catch whose try body can throw (dropping `catch { return {} }` around a config load turns a missing file into an error), a missing boundary check, and every bug you find. The user asked for cleanup, so a bug is reported, not fixed. A test only ever gets stronger in this pass.
+Apply what leaves every observable result alone. Report, with the proposed fix, anything that changes what a caller, user, or operator sees: a catch whose try body can throw (dropping `catch { return {} }` around a config load turns a missing file into an error), a missing boundary check, and every bug you find. The user asked for cleanup, so a bug is reported, not fixed. A test that asserts behavior only ever gets stronger in this pass.
 
 **Trust boundaries** keep their guards. A boundary is where outside input enters: user input, the network, another process, an external API, FFI, files, stored or published data. Code within one module sits inside it. Some guards stay wherever they sit: authorization, transactions, idempotency, retries and timeouts, concurrency control, compatibility for a current caller, and logging operations relies on. Agent code is under-guarded as often as over-guarded, so report each boundary missing its check alongside the inner checks you remove.
 
