@@ -22,7 +22,6 @@ The remaining triggers live only here:
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
 - Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
-- Pre-launch check of a web app → **ux-stress-test**, by its path, since it loads only from a slash command too.
 
 ## Principles
 
