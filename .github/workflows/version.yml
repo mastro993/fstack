@@ -1,15 +1,18 @@
 # Pull requests leave the version alone; this bumps it after each merge.
+# Run it by hand on main for a major bump.
 name: Version
 on:
   push:
     branches: [main]
     paths: ['skills/**']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   bump:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       # The main ruleset only lets deploy keys push without a pull request.
@@ -26,18 +29,23 @@ jobs:
           ref: main
           fetch-depth: 0
           ssh-key: ${{ secrets.VERSION_DEPLOY_KEY }}
-      - name: Bump the version for the merged skill changes and push it to main
+      - name: Bump the version and push it to main
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            set -- major
+          else
+            set -- "$BEFORE" "$AFTER"
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Another merge can land first; start again from the new main.
           for _ in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            version=$(.github/scripts/bump-version.sh "$BEFORE" "$AFTER")
+            version=$(.github/scripts/bump-version.sh "$@")
             [ -n "$version" ] || exit 0
             git commit -am "chore: release $version"
             git push origin HEAD:main && exit 0
