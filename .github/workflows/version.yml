@@ -1,0 +1,45 @@
+# Pull requests leave the version alone; this bumps it after each merge.
+name: Version
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**']
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      # The main ruleset only lets deploy keys push without a pull request.
+      - name: Check the deploy key is set
+        env:
+          KEY: ${{ secrets.VERSION_DEPLOY_KEY }}
+        run: |
+          [ -n "$KEY" ] || {
+            echo "::error::Save the private half of a deploy key with write access as the VERSION_DEPLOY_KEY secret"
+            exit 1
+          }
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.VERSION_DEPLOY_KEY }}
+      - name: Bump the version for the merged skill changes and push it to main
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Another merge can land first; start again from the new main.
+          for _ in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            version=$(.github/scripts/bump-version.sh "$BEFORE" "$AFTER")
+            [ -n "$version" ] || exit 0
+            git commit -am "chore: release $version"
+            git push origin HEAD:main && exit 0
+          done
+          exit 1
