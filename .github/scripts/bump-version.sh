@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # Bumps the plugin version in every manifest and the README badge, and prints
 # the new version.
-#   bump-version.sh major            major bump
-#   bump-version.sh BEFORE AFTER     bump for the skill changes between two
+#   bump-version.sh major|minor|patch  bump that part
+#   bump-version.sh BEFORE AFTER       bump for the skill changes between two
 #     commits: minor when a skill is added or removed, patch when a skill
 #     changes, nothing when only evals or files outside skills/ change.
 set -euo pipefail
 
 skill_folders() { git ls-tree -d --name-only "$1:skills"; }
 
-if [ "$1" = major ]; then
-  part='major'
+if [ "$#" -eq 1 ]; then
+  case $1 in
+    major | minor | patch) part=$1 ;;
+    *) echo "Unknown part: $1" >&2; exit 1 ;;
+  esac
 elif [ "$(skill_folders "$1")" != "$(skill_folders "$2")" ]; then
   part='minor'
 elif git diff --quiet "$1" "$2" -- skills ':(exclude,glob)skills/*/evals/**'; then

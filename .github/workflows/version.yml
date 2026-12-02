@@ -1,11 +1,18 @@
 # Pull requests leave the version alone; this bumps it after each merge.
-# Run it by hand on main for a major bump.
+# Run it by hand on main to bump a chosen part, such as a major release or a
+# fix outside skills/: gh workflow run version.yml -f part=major
 name: Version
 on:
   push:
     branches: [main]
     paths: ['skills/**']
   workflow_dispatch:
+    inputs:
+      part:
+        description: Part of the version to bump
+        type: choice
+        options: [major, minor, patch]
+        required: true
 
 permissions:
   contents: read
@@ -33,9 +40,10 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          PART: ${{ inputs.part }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            set -- major
+            set -- "$PART"
           else
             set -- "$BEFORE" "$AFTER"
           fi
