@@ -1,0 +1,20 @@
+name: Hooks
+on:
+  pull_request:
+    paths: [.claude/hooks/**]
+  push:
+    branches: [main]
+    paths: [.claude/hooks/**]
+
+permissions:
+  contents: read
+
+jobs:
+  outside-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test the hook that blocks outside names
+        run: bash .claude/hooks/test-no-external-names.sh
