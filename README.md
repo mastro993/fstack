@@ -161,11 +161,11 @@ Most skills work alone. A few load others, so install each of these together wit
 
 | Skill | Needs |
 | --- | --- |
-| implement-issue | implement, tdd, code-review, workspace, verify |
-| implement | tdd, code-review, workspace, verify |
+| implement-issue | implement, tdd, code-review, workspace |
+| implement | tdd, code-review, workspace |
 | pr-ship | pr-open, pr-babysit, resolve-merge-conflicts, verify |
 | pr-babysit | resolve-merge-conflicts, verify |
-| receiving-code-review | implement, tdd, code-review, workspace, verify |
+| receiving-code-review | implement, tdd, code-review, workspace |
 | resolve-merge-conflicts | verify |
 | pr-open | technical-writing |
 | technical-writing | writing |

@@ -1,14 +1,14 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, workspace, and verify skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
+compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
 
-Take a code change from request to a reviewed commit on its branch: ground, build test-first, verify, commit, have a fresh reviewer check the work and fix what it finds, then check it on the real app.
+Take a code change from request to a reviewed commit on its branch: ground, build test-first, verify, commit, then have a fresh reviewer check the work and fix what it finds.
 
-When another skill called this one, its rules win wherever the two differ: scope, tests, commits, review, verification, stop rules, and the reply.
+When another skill called this one, its rules win wherever the two differ: scope, tests, commits, review, stop rules, and the reply.
 
 ## 1. Ground
 
@@ -36,7 +36,7 @@ Done when every behavior in the request has a passing test, or the passing runna
 
 ## 3. Verify and commit
 
-Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When a changed job or script has no user surface and no check exercises it, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
+Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
 
 Done when every check matches or beats the baseline and `git status` shows none of your changes left uncommitted.
 
@@ -50,19 +50,8 @@ Act on each finding:
 - **One you disagree with**: decline it, with the reason.
 - **Outside the request**: add it to Follow-ups.
 
-Done when every finding is fixed, declined with a reason, or listed as a follow-up.
-
-## 5. Verify on the real app
-
-When the change alters something a user touches (a UI, a CLI command, an API), follow the verify skill on `<base>..HEAD`, with the user's request quoted as "done". Its verdict and evidence go into this skill's report, in place of verify's own reply.
-
-- **Not verified**: a bug in the change. Fix it like a confirmed review finding, starting with its failing test and red commit, and commit the fix. Rerun the checks as in step 3, and verify again.
-- **Inconclusive**: report the criterion with its prerequisite.
-
-A change with no user surface skips this step, and the report says so.
-
-Done when every criterion is verified or reported inconclusive with its prerequisite, or the change has no user surface. Stop at the committed branch: pushing, opening a pull request, and merging are the user's call.
+Done when every finding is fixed, declined with a reason, or listed as a follow-up. Stop at the committed branch: pushing, opening a pull request, and merging are the user's call.
 
 ## Report
 
-Report what changed, with the branch and its commits; the checks against the baseline; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; verify's verdict, with each criterion's result and evidence, or that the change has no user surface; the decisions you made; and the follow-ups.
+Report what changed, with the branch and its commits; the checks against the baseline; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
