@@ -14,7 +14,7 @@ When another skill called this one, its rules win wherever the two differ: scope
 
 Read the code the change touches and its callers.
 
-On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead.
+On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead, handing it the branch name a calling skill gave.
 
 The **baseline** records every check already failing. Take the workspace skill's when it ran, or a calling skill's when the caller recorded one; otherwise run it as the workspace skill's Baseline step says.
 
