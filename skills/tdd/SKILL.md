@@ -12,7 +12,7 @@ Wear **two hats**, one at a time: red → green adds behavior, refactor changes 
 
 ## Steps
 
-1. **Ground.** Find the commands for the fast suite and the full suite, and run both once: the **baseline**. Note each test already red or flaky, so you never mistake it for your own red. Read the tests that cover the code you'll change, wherever the repo keeps them: their location, naming, and helpers are the pattern yours follow. Done when the baseline is recorded and you know where your tests go.
+1. **Ground.** Find the commands for the fast suite and the full suite, and run both once: the **baseline**. When a calling skill already recorded the baseline, take it rather than running the suites again. Note each test already red or flaky, so you never mistake it for your own red. Read the tests that cover the code you'll change, wherever the repo keeps them: their location, naming, and helpers are the pattern yours follow. Done when the baseline is recorded and you know where your tests go.
 
 2. **Write the test list**: behaviors a caller would notice, leaving implementation design to green and refactor. Order them by **ZOMBIES**:
 
