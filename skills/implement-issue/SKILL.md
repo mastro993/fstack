@@ -1,7 +1,7 @@
 ---
 name: implement-issue
 description: Use when the user asks to implement, fix, or resume issues or tickets on any tracker, one or several, or a parent issue (an epic or tracking issue) through its sub-issues, such as "implement #42", "pick up PROJ-118", "carry on with #42", "implement #12, #15 and #19", "work through the sub-issues of #40", or "start the next batch", or when another skill hands off issues to build.
-compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement and workspace skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
+compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement, workspace, and handoff skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
 ---
 
 # Implement issue
@@ -28,7 +28,7 @@ Every single-issue run ends with exactly one status, as the reply's last line: `
 
 A later session resumes from the branch, not from this conversation. Each checklist item lands as its own commit whose subject names the criterion, so `git log` is the progress record; each decision rides in the body of the next commit as `Decision: <what> — <why>`.
 
-**Resuming.** Look for this issue's branch: a local or remote branch with the issue reference in its name, or the head branch of an open pull request linked to the issue (trackers.md's Existing PR row). If there is one, check it out and read `git log <default>..HEAD` with the commit bodies; trust it over any memory of the work. Decisions recorded there are settled. Run the baseline as the workspace skill's Baseline step says, rerun each committed item's test, and continue from the first automated criterion without a passing committed test.
+**Resuming.** Look for this issue's branch: a local or remote branch with the issue reference in its name, or the head branch of an open pull request linked to the issue (trackers.md's Existing PR row). If there is one, check it out and resume it as the handoff skill's Resume steps say, then continue from the first automated criterion without a passing committed test; an item whose committed test now fails is that criterion, not a stop.
 
 ## 1. Find, read, and gate
 
