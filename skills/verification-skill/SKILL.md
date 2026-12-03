@@ -1,6 +1,6 @@
 ---
 name: verification-skill
-description: Use when the user wants a project skill that launches and drives their app the way a user does, created for the first time or kept honest as the app changes.
+description: Create or maintain a project skill that launches your app, drives it the way a user does, and proves changes work.
 disable-model-invocation: true
 compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Follows the writing-for-agents skill when writing the verification skill. Uses read-only reader subagents when the harness has them, else reads features one at a time.
 ---
