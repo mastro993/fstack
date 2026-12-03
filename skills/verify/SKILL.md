@@ -1,10 +1,10 @@
 ---
-name: prove
+name: verify
 description: 'Use when the user asks to verify, prove, or check that a change, fix, or claim works on the real app, such as "verify this works", "prove the fix", or "check the change on the real app"; when they doubt a change claimed done, such as "does this actually work?"; or when another skill hands off a change to verify before calling it done.'
 compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Starts a fresh checker subagent when the harness has one.
 ---
 
-# Prove
+# Verify
 
 Check a change or a claim on the running app and return a **verdict**: verified, not verified, or inconclusive. Every verdict rests on **evidence** a reader can open: the commands run, their output, screenshots, stored values. The check runs on the **surface** the user touches (a UI, a CLI, an API), and the **checker** who runs it is someone other than the change's author.
 
@@ -43,7 +43,7 @@ Production, real users' data, the user's live config, and the user's own account
 
 ## Reply
 
-Lead with the overall verdict in plain words; a not verified or inconclusive result goes first, never softened or buried below the passes. Then each criterion with its result and evidence, the rerun command, whether the verdict is independent, the assumed "done", what wasn't checked and why, the journeys the feature map lacks, and the next step: fix and prove again, bring a stale verification skill up to date, or set one up. Without a verification skill, the next step says that a verification skill for the app (a project skill that launches it in a fake world and drives it) would make this check repeatable in one step, and offers to create one.
+Lead with the overall verdict in plain words; a not verified or inconclusive result goes first, never softened or buried below the passes. Then each criterion with its result and evidence, the rerun command, whether the verdict is independent, the assumed "done", what wasn't checked and why, the journeys the feature map lacks, and the next step: fix and verify again, bring a stale verification skill up to date, or set one up. Without a verification skill, the next step says that a verification skill for the app (a project skill that launches it in a fake world and drives it) would make this check repeatable in one step, and offers to create one.
 
 **Not verified.** 1 of 3 criteria fails: `<app> export --since 2026-01-01` still lists rows from 2025.
 
@@ -53,10 +53,10 @@ Change `a1b2c3d..e4f5a6b` on `fix/export-since`, checked by a fresh subagent tha
 - **Verified**: a row dated exactly 2026-01-01 is exported. The seed holds one such row, it appears in `<evidence>/export-boundary/stdout.txt`, and the same check fails at base.
 - **Inconclusive**: emailing the export reaches only the live mail provider; it needs a sandbox mail account.
 
-**Rerun:** `bash <evidence>/prove.sh`
+**Rerun:** `bash <evidence>/verify.sh`
 
 **Assumed "done":** taken from the PR description, which names no behavior for an empty result.
 
 **Not checked:** exports over 10,000 rows, since the seed holds 40. The feature map has no journey for `export --since`; this run composed one.
 
-**Next:** fix the date boundary in the export filter, then prove it again. The `export` journey in `verify-<app>` is stale (`--out` is now `--output`); want me to bring it up to date?
+**Next:** fix the date boundary in the export filter, then verify it again. The `export` journey in `verify-<app>` is stale (`--out` is now `--output`); want me to bring it up to date?

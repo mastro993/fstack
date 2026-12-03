@@ -19,7 +19,7 @@ The remaining triggers live only here:
 - Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, and the absolute path of each fstack skill it should follow.
 - Rough idea → **feature-design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. Agreed work → **create-issues**.
 - Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
-- Before calling a change done that a user touches (a UI, a CLI, an API) → **prove** on the real app.
+- Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
 - Prose, the plain talk in your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
