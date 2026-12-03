@@ -43,10 +43,10 @@ Set work aside with a WIP commit on your own branch, amended or reset later, or 
 
 Lead with the workspace, then each part of its setup. For example:
 
-**Workspace** `/home/dev/src/shop.worktrees/fix-cart-rounding` on `fix/cart-rounding`, base `3f9c2a1` (`origin/main`).
+**Workspace** `/home/dev/src/shop.worktrees/fix-search-ranking` on `fix/search-ranking`, base `3f9c2a1` (`origin/main`).
 
 - **Setup**: `pnpm install --frozen-lockfile`, then `pnpm db:migrate`.
 - **Ignored files**: `.env.test` created from `.env.test.example`, as the README says; `.env` copied from the main checkout at your say-so; `certs/dev.key` waiting for you.
-- **Shared resources**: the dev server on port 3101 through `PORT`; database `shop_fix_cart_rounding` through `DATABASE_URL`; the cache container on port 6379 is shared and can't be separated.
-- **Baseline**: tests fail (`cart.test.ts › rounds half to even`: expected 10.02, got 10.03), typecheck passes, lint passes, build passes.
+- **Shared resources**: the dev server on port 3101 through `PORT`; database `shop_fix_search_ranking` through `DATABASE_URL`; the cache container on port 6379 is shared and can't be separated.
+- **Baseline**: tests fail (`search.test.ts › ranks exact matches first`: expected `["tent", "tents"]`, got `["tents", "tent"]`), typecheck passes, lint passes, build passes.
 - **Waiting on you**: `certs/dev.key`, and whether to go ahead on the red baseline.
