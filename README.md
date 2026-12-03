@@ -161,9 +161,13 @@ Most skills work alone. A few load others, so install each of these together wit
 
 | Skill | Needs |
 | --- | --- |
-| implement-issue | implement, tdd, code-review |
-| implement | tdd, code-review |
-| pr-ship | pr-open, pr-babysit |
+| implement-issue | implement, tdd, code-review, workspace |
+| implement | tdd, code-review, workspace |
+| pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
+| pr-babysit | resolve-merge-conflicts |
+| receiving-code-review | implement, tdd, code-review, workspace |
+| pr-open | technical-writing |
+| technical-writing | writing |
 | feature-design | domain-driven-design, ux-brainstorm |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
