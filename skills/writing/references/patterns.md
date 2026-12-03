@@ -2,7 +2,7 @@
 
 Look for each tell in the draft, one group at a time. Each line reads: tell, example, usual fix. A tell's fix is a rewrite around a specific fact; when the fact behind a sentence is missing, the sentence goes.
 
-Other skills and reviews cite a tell by its ID, such as `T8` for a padded triple. An ID stays with its tell for good. A new tell takes the next unused number wherever it sits in the file, and a removed tell's number stays retired.
+Other skills cite a tell by its ID, such as `T8` for a padded triple; text for people names the tell in words. An ID stays with its tell for good. A new tell takes the next unused number wherever it sits in the file, and a removed tell's number stays retired.
 
 ## Sentences
 

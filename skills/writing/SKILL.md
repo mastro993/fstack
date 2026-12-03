@@ -26,7 +26,7 @@ These are the base rules for all text you write: drafts the user asks for, and y
 - **Bottom line first.** The first one or two sentences carry it, and the rest follows in order of importance: an inverted pyramid. "In today's fast-moving world, payments matter…" → "Your refund arrives within 3 working days."
 - **Write past the curse of knowledge.** Define each term the reader may not know where it first appears ("Arabidopsis, a flowering mustard plant"), and spell out each abbreviation they may not know. Keep the terms they use themselves: a database team reading about indexes already knows what an index is.
 - **Every sentence adds information.** Open with the point and end at the last fact.
-- **Every claim is specific.** Name its source ("the March customer survey found…") or drop it. Give the number in place of an adverb ("loads much faster" → "loads in 0.8 s instead of 3 s"). Name the real file, command, symbol, or person in place of a description ("the export helper" → `exportInvoices()`).
+- **Every claim is specific.** Name its source ("the March customer survey found…") or drop it. Give the number in place of an adverb ("loads much faster" → "loads in 0.8 s instead of 3 s"). Name the real file, command, symbol, or person in place of a description ("the export helper" → `exportInvoices()`), exactly as the sources or your own run give it.
 
 ## Facts
 
