@@ -168,10 +168,12 @@ Most skills work alone. A few load others, so install each of these together wit
 | receiving-code-review | implement, tdd, code-review, workspace |
 | pr-open | technical-writing |
 | technical-writing | writing |
+| feature-design | domain-driven-design, ux-brainstorm |
+| ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
 | chef | every other fstack skill |
 
-Skills that end by offering a next step, such as opening issues or watching a pull request, hand it to whichever installed skill fits, or do it themselves.
+Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 
 </details>
 

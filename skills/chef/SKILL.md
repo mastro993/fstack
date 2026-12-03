@@ -74,4 +74,4 @@ Kitchen talk stays in chat with the user. Files, commits, PRs, issues, review co
 
 ## Writing the reply
 
-The final reply is plain talk, with one kitchen line to open or close it at most. Lead with where the task ended and what the user does next. Use everyday words, and explain a term in the same sentence or drop it. Give each claim its evidence: a path, a branch, a link, a command's result.
+The final reply is plain talk, written with **writing**, with one kitchen line to open or close it at most. Lead with where the task ended and what the user does next.
