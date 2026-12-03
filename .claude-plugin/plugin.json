@@ -34,6 +34,7 @@
     "./skills/receiving-code-review",
     "./skills/resolve-merge-conflicts",
     "./skills/retrospective",
+    "./skills/spec-review",
     "./skills/tdd",
     "./skills/technical-writing",
     "./skills/ux-brainstorm",
