@@ -142,6 +142,23 @@ class WorktreesTest(unittest.TestCase):
         self.assertEqual((rows["in-review"]["advice"], rows["in-review"]["why"]), ("ask", "pull request #9 still open"))
         self.assertEqual(rows["shop"]["pr"], "none")
 
+    def test_ignored_files_found_only_in_a_worktree_wait_for_the_user(self):
+        (self.repo / ".env").write_text("API_KEY=shared\n")
+        copied = self.worktree("copied", commits=1, push=True, merge="merge")
+        (copied / ".env").write_text("API_KEY=shared\n")
+        (copied / "node_modules").mkdir()
+        (copied / "node_modules" / "pkg.js").write_text("rebuilt by setup\n")
+        unique = self.worktree("unique", commits=1, push=True, merge="merge")
+        (unique / ".env").write_text("API_KEY=only-here\n")
+
+        rows, _ = self.listing()
+        self.assertEqual(rows["copied"]["advice"], "remove")
+        self.assertEqual((rows["unique"]["advice"], rows["unique"]["why"]),
+                         ("ask", "1 ignored file(s) found only here, such as .env"))
+        out = self.run_script("remove", str(unique), ok=False)
+        self.assertIn("ignored files found only here (.env); --force deletes them", out.stdout)
+        self.assertTrue((unique / ".env").exists())
+
     def test_remove_takes_only_what_git_lists_and_loses_nothing(self):
         merged = self.worktree("merged", commits=1, push=True, merge="merge")
         dirty = self.worktree("dirty", commits=1, push=True, merge="merge")

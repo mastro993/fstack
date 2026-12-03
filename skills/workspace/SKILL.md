@@ -1,7 +1,7 @@
 ---
 name: workspace
 description: Use when starting a code change that needs a clean branch or worktree off the default branch with the checks run first, when giving each parallel agent its own worktree, or when cleaning up old worktrees or getting disk space back from them.
-compatibility: Needs git and python3. Uses gh for pull request state when it's installed.
+compatibility: Needs git 2.36 or newer and python3. Uses gh for pull request state when it's installed.
 ---
 
 # Workspace

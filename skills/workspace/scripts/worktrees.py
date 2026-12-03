@@ -7,13 +7,14 @@ never from paths typed by hand.
   worktrees.py list [--base REF] [--json]
       Free disk, then one row per worktree: size, last activity, merge state against REF
       (default: the remote's default branch; "pr" when a merged pull request's head is HEAD),
-      uncommitted changes, commits on no remote, pull request state (when gh works here), and
-      the advice: keep, ask, remove, or prune.
+      uncommitted changes, ignored files found only there, commits on no remote, pull request
+      state (when gh works here), and the advice: keep, ask, remove, or prune.
   worktrees.py remove [--base REF] [--force] PATH...
       Removes each listed worktree with `git worktree remove`, keeping its branch, and prints free
       disk before and after. Refuses the main worktree, the current one, a locked one, and a path
-      git doesn't list. Without --force it also refuses one with uncommitted changes or commits
-      that are in neither REF nor on a remote.
+      git doesn't list. Without --force it also refuses one with uncommitted changes, with ignored
+      files found only there (git deletes them with the folder), or with commits that are in
+      neither REF nor on a remote.
   worktrees.py ignored --from PATH
       Ignored files in the checkout at PATH (such as .env) that the current worktree lacks,
       then ignored folders there (usually rebuilt by setup).
@@ -120,7 +121,7 @@ def pull_requests():
     return prs
 
 
-def inspect(record, index, here, base, prs, now):
+def inspect(record, index, here, base, prs, now, main):
     path = record["worktree"]
     branch = record.get("branch", "").removeprefix("refs/heads/") or None
     row = {"path": path, "branch": branch, "head": (record.get("HEAD") or "")[:8], "main": index == 0,
@@ -132,6 +133,7 @@ def inspect(record, index, here, base, prs, now):
     status = git("status", "--porcelain", cwd=path, check=False)
     row.update(size_kb=size_kb(path), last_active=last_active(path),
                uncommitted=len(status.splitlines()) if status else 0,
+               ignored_only_here=[] if index == 0 else only_here(path, main),
                unpushed=int(git("rev-list", "--count", "HEAD", "--not", "--remotes", cwd=path, check=False) or 0),
                merged=merge_state(path, base, pr),
                pr=f"#{pr['number']} {pr['state'].lower()}" if pr else ("none" if prs is not None else "unknown"))
@@ -144,6 +146,8 @@ def inspect(record, index, here, base, prs, now):
         advice, why = "keep", f"locked: {row['locked']}"
     elif row["uncommitted"]:
         advice, why = "ask", f"{row['uncommitted']} uncommitted change(s)"
+    elif row["ignored_only_here"]:
+        advice, why = "ask", f"{len(row['ignored_only_here'])} ignored file(s) found only here, such as {row['ignored_only_here'][0]}"
     elif row["merged"] == "no":
         advice, why = "ask", (f"{row['unpushed']} commit(s) on no remote" if row["unpushed"] else f"commits not in {base}")
     elif pr and pr["state"] == "OPEN":
@@ -151,6 +155,26 @@ def inspect(record, index, here, base, prs, now):
     elif now - row["last_active"] < RECENT:
         advice, why = "ask", "HEAD moved in the last day"
     return {**row, "advice": advice, "why": why}
+
+
+def ignored_files(path):
+    """Ignored files (not whole ignored folders, which setup rebuilds) in the worktree at path."""
+    listed = git("ls-files", "--others", "--ignored", "--exclude-standard", "--directory", cwd=path, check=False) or ""
+    return [p for p in listed.splitlines() if not p.endswith("/")]
+
+
+def only_here(path, main):
+    """Ignored files at path with no identical copy in the main worktree: removing path loses them."""
+    lost = []
+    for rel in ignored_files(path):
+        try:
+            with open(os.path.join(path, rel), "rb") as mine, open(os.path.join(main, rel), "rb") as theirs:
+                if mine.read() == theirs.read():
+                    continue
+        except OSError:
+            pass
+        lost.append(rel)
+    return lost
 
 
 def free_disk(path):
@@ -163,8 +187,8 @@ def gb(n):
 
 def survey(base):
     here = os.path.realpath(git("rev-parse", "--show-toplevel"))
-    prs, now = pull_requests(), time.time()
-    return [inspect(r, i, here, base, prs, now) for i, r in enumerate(records())]
+    prs, now, trees = pull_requests(), time.time(), records()
+    return [inspect(r, i, here, base, prs, now, trees[0]["worktree"]) for i, r in enumerate(trees)]
 
 
 def ago(seconds):
@@ -208,6 +232,8 @@ def cmd_remove(args):
         if row and not reason and not args.force and not row["prunable"]:
             if row["uncommitted"]:
                 reason = f"{row['uncommitted']} uncommitted change(s); --force discards them"
+            elif row["ignored_only_here"]:
+                reason = f"ignored files found only here ({', '.join(row['ignored_only_here'])}); --force deletes them"
             elif row["merged"] == "no" and not row["branch"]:
                 reason = "detached commits on no branch; --force loses them"
             elif row["merged"] == "no" and row["unpushed"]:
