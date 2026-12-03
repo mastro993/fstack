@@ -161,9 +161,11 @@ Most skills work alone. A few load others, so install each of these together wit
 
 | Skill | Needs |
 | --- | --- |
-| implement-issue | implement, tdd, code-review |
-| implement | tdd, code-review |
+| implement-issue | implement, tdd, code-review, workspace |
+| implement | tdd, code-review, workspace |
 | pr-ship | pr-open, pr-babysit |
+| pr-open | technical-writing |
+| technical-writing | writing |
 | verification-skill | writing-for-agents (installed separately) |
 | chef | every other fstack skill |
 

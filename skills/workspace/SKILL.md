@@ -29,7 +29,7 @@ To list, prune, or clean up old worktrees, get disk space back from them, or rem
 
    Done when setup ran without errors, each missing ignored file is created, waiting on the user, or judged unneeded, and each shared resource is listed with how it's separated.
 
-4. **Baseline.** Before any change, run the project's checks once in this workspace: its test suite, plus its typecheck, lint, and build when it has them (the CI config shows which). Record each check's result, naming what fails. A failure caused by setup (a missing env file, a port already taken) is a setup problem: fix the setup and run again. Report a red baseline as found, with the failing checks and the lines that show them, leave it unfixed, and ask whether to go ahead; with no one to answer, go ahead and carry the red baseline into the report. A skill that called this one takes this baseline as its own. Done when every check has a result recorded from this workspace.
+4. **Baseline.** Before any change, run the project's checks once in this workspace: its test suite, plus its typecheck, lint, format, and build checks when it has them (the CI config shows which). Work with the checks the project has: report a kind it lacks as not run, and never install or borrow one from outside the project for the occasion. Record each check's result, naming what fails. A failure caused by setup (a missing env file, a port already taken) is a setup problem: fix the setup and run again. Report a red baseline as found, with the failing checks and the lines that show them, leave it unfixed, and ask whether to go ahead; with no one to answer, go ahead and carry the red baseline into the report. Done when each check the project has has a result recorded from this workspace, and each kind it lacks is recorded as not run.
 
 ## Parallel agents
 
@@ -41,7 +41,7 @@ Set work aside with a WIP commit on your own branch, amended or reset later, or 
 
 ## Reply
 
-Lead with the workspace, then each part of its setup. For example:
+When another skill called this one, hand the workspace, base, setup notes, and baseline back to that skill, whose rules win for the reply. Otherwise lead with the workspace, then each part of its setup. For example:
 
 **Workspace** `/home/dev/src/shop.worktrees/fix-search-ranking` on `fix/search-ranking`, base `3f9c2a1` (`origin/main`).
 

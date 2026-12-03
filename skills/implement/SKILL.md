@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd and code-review skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
+compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
@@ -14,9 +14,9 @@ When another skill called this one, its rules win wherever the two differ: scope
 
 Read the code the change touches and its callers.
 
-On the default branch with a clean tree, create a branch named the way the repo names them. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, set up an isolated workspace instead: a worktree of its own off the up-to-date default branch, set up, with the checks below run in it.
+On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead.
 
-Run the project's existing checks once (its test, typecheck, lint, and build scripts or CI steps): this is the **baseline**, and it records every check already failing. Report a kind of check the project lacks as not run, and work with the checks it has; never install one for the occasion.
+The **baseline** records every check already failing. Take the workspace skill's when it ran, or a calling skill's when the caller recorded one; otherwise run it as the workspace skill's Baseline step says.
 
 When the change would break something outside the repo relies on (a public API, a CLI, a schema or file format another program reads), ask before building: the options, the cost of each, your recommendation first. With no one to answer, keep outside callers working and say so.
 
