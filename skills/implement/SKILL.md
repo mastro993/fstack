@@ -12,11 +12,15 @@ When another skill called this one, its rules win wherever the two differ: scope
 
 ## 1. Ground
 
-Read the code the change touches and its callers. Run the project's existing checks once (its test, typecheck, lint, and build scripts or CI steps): this is the **baseline**, and it records every check already failing. Report a kind of check the project lacks as not run, and work with the checks it has; never install one for the occasion.
+Read the code the change touches and its callers.
+
+On the default branch with a clean tree, create a branch named the way the repo names them. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, set up an isolated workspace instead: a worktree of its own off the up-to-date default branch, set up, with the checks below run in it.
+
+Run the project's existing checks once (its test, typecheck, lint, and build scripts or CI steps): this is the **baseline**, and it records every check already failing. Report a kind of check the project lacks as not run, and work with the checks it has; never install one for the occasion.
 
 When the change would break something outside the repo relies on (a public API, a CLI, a schema or file format another program reads), ask before building: the options, the cost of each, your recommendation first. With no one to answer, keep outside callers working and say so.
 
-On the default branch, create a branch named the way the repo names them. Note the SHA of HEAD: the **base** the review starts from.
+Note the SHA of HEAD: the **base** the review starts from.
 
 Done when you know every caller of what changes, the baseline and base are recorded, and you are on a working branch.
 

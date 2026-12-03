@@ -40,6 +40,7 @@
     "./skills/verification-skill",
     "./skills/verify",
     "./skills/why",
+    "./skills/workspace",
     "./skills/writing"
   ],
   "icon": "./.claude-plugin/logo.png"
