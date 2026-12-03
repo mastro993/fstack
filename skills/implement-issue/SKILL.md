@@ -1,7 +1,7 @@
 ---
 name: implement-issue
 description: Use when the user asks to implement, fix, or resume issues or tickets on any tracker, one or several, or a parent issue (an epic or tracking issue) through its sub-issues, such as "implement #42", "pick up PROJ-118", "carry on with #42", "implement #12, #15 and #19", "work through the sub-issues of #40", or "start the next batch", or when another skill hands off issues to build.
-compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement and workspace skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
+compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement and workspace skills from the same plugin. Uses a question tool (AskUserQuestion or the harness's equivalent) when the harness has one, and threads or subagents to run several issues.
 ---
 
 # Implement issue
@@ -20,7 +20,7 @@ Every single-issue run ends with exactly one status, as the reply's last line: `
 
 | Status | When |
 | --- | --- |
-| `DONE` | Every automated checklist item has its passing test committed on the branch, and full verification matches or beats the baseline. Concerns and manual checks are listed in the reply. |
+| `DONE` | Every automated checklist item has its passing test committed on the branch, and the final checks match or beat the baseline. Concerns and manual checks are listed in the reply. |
 | `NEEDS_CONTEXT` | A person must answer or decide: missing criteria, open questions, the issue and the code disagree, a breaking or out-of-scope change. |
 | `BLOCKED` | Something outside the conversation must change first: an unmerged dependency, the same failure after two attempts, tooling you can't run. |
 
@@ -76,10 +76,12 @@ Add the issue's definition-of-done items. Done when every criterion has its chec
 
 **Claim the issue** before the first commit, so others see it's taken: assign it to the account your tracker tool is signed in as (the agent's own account where it has one, else the user's), as trackers.md's Assign row shows. Already the user's or yours, it's claimed. Claiming sets the assignee only: leave the issue's status to the tracker's integration unless the user or repo asks you to move it. If the tracker refuses the assignment, say so in the reply and carry on.
 
-Follow the implement skill to build the checklist, test-first (red, green, refactor), with the branch it creates starting from the up-to-date default branch and named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key); the checklist is its test list. Each automated item: write the test, watch it fail for the reason the criterion names, make it pass, refactor on green.
+Follow the implement skill to build the checklist, with the branch it creates starting from the up-to-date default branch and named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key). This skill's rules win over implement's:
 
-After each change, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files); the full suite runs at item boundaries and in step 5. When an item is green, commit only the files you changed, the commit subject naming the criterion.
-
+- **Tests.** The checklist is the test list, built in its order.
+- **Commits.** Each item lands as its own commit once it and the full suite are green, with only the files you changed and a subject naming the criterion; decisions ride in commit bodies (Progress lives on the branch).
+- **Review.** The requirements are the issue: its link with its acceptance criteria quoted, plus the path of the spec file it links when it has one, so the review's spec pass runs.
+- **Stops and reply.** This skill's stop rules and statuses, and its hand-back in place of implement's report.
 - **Copy the pattern.** Add an abstraction (a base class, a helper module, a dependency) only when nothing existing fits, and record why as a Decision.
 - **Exactly the issue.** Subtraction (deleting code the change leaves unused, in the change's path) is part of the work; record each deletion as a Decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
 - **Keep the checks honest.** Never skip, disable, delete, or loosen a test, lint rule, or type check to get green: no `.skip`, no `eslint-disable`, `@ts-ignore`, `# type: ignore`, or `#[allow]`, no lowered thresholds or coverage, no expected value changed to match the output, no `--no-verify`. An existing test the issue makes wrong is updated as that item's red step and listed under Deviations; anything else red is a bug in your change.
@@ -97,25 +99,25 @@ A precise stop beats a branch built on a guess. When one fires, leave the branch
 
 An attempt is one hypothesis, changed and run; rerunning the same thing is not a second attempt. A small ambiguity the code settles is not a stop: decide it and record it as a Decision.
 
-## 5. Verify
+## 5. Check against the issue
 
-1. **Full verification.** Rerun every baseline check on the final tree; a run from earlier in the session doesn't count. Match or beat the baseline, and name any check still red.
-2. **Spec review.** Read the diff from the default branch (`git diff <default>...HEAD`), not your memory of it, against each checklist item: **met** (its test seen passing), **not met**, or **manual**. Then look for **extra** (in the diff, not in the issue, beyond step 4's subtraction) and **misread** (built, but not what the criterion means). Not met or misread goes back to step 4; extra comes out.
-3. **Quality review**, a separate pass after the spec review. Give a reviewer subagent the issue link, the base SHA and the diff command, and the repo's conventions files; ask for correctness bugs, missed edge cases, departures from the repo's patterns, dead code or leftover debugging, weak tests, and docs describing changed behavior that weren't updated, each with file:line and a confidence from 0 to 100, reporting only 80 and up and nothing that predates the branch. Tell it your commit messages and reasons are claims, not evidence, and that you just ran the full verification, so it reads the diff and the code around it instead of rerunning the suite. Without subagents, make the pass yourself, re-reading the diff cold. Fix confirmed findings within scope, commit, and rerun full verification; the rest become follow-ups.
+Implement's final checks and review cover the code; this step checks the contract. Read the diff from the default branch (`git diff <default>...HEAD`), not your memory of it, against each checklist item: **met** (its test seen passing), **not met**, or **manual**. Then look for **extra** (in the diff, not in the issue, beyond step 4's subtraction) and **misread** (built, but not what the criterion means). Not met or misread goes back to step 4. Extra comes out in a commit, with implement's final checks rerun on the result.
 
-Done when full verification is at or above the baseline, every item is met or manual, and the review's in-scope findings are fixed and committed.
+Done when every item is met or manual, implement's final checks are at or above the baseline, and every review finding is fixed, declined with a reason, or a follow-up.
 
 ## 6. Hand back
 
-Reply in this shape, with Deviations and Concerns lines when there are any and empty parts dropped, and end the run there:
+Reply in this shape, with Review, Deviations, and Concerns lines when there are any (the Review line says so when no subagent could run the review) and empty parts dropped, and end the run there:
 
-**#27 Search results show the shelf location** — branch `27-shelf-location`, 2 commits
+**#27 Search results show the shelf location** — branch `27-shelf-location`, 3 commits
 
 - [x] Each result shows its shelf code, like `B-12` — `result shows shelf code` in `test/search.test.js`
 - [x] A book with no shelf says `Not shelved` — `unshelved book says so` in `test/search.test.js`
 - [ ] The lobby kiosk still fits each result on one line — manual: look at it on the kiosk (visual judgment)
 
-Verified: `npm test` 58 passed (baseline: clean)
+Verified: `npm test` 59 passed (baseline: clean)
+
+Review: 1 finding fixed (an empty shelf code showed a blank instead of `Not shelved`), 1 follow-up
 
 Decisions: the shelf code comes from the copy, not the title — one title has copies on several shelves
 
