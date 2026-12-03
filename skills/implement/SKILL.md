@@ -22,17 +22,17 @@ Done when you know every caller of what changes, the baseline and base are recor
 
 ## 2. Build
 
-Follow the tdd skill for every behavior change: a feature, a fix, a changed rule. Refactors keep every observable result; a test that breaks while behavior holds was pinned to internals, so rewrite it through the public interface and report it.
+Follow the tdd skill for every behavior change: a feature, a fix, a changed rule. This skill commits, so a fix gets tdd's red commit before the fix is built. Refactors keep every observable result; a test that breaks while behavior holds was pinned to internals, so rewrite it through the public interface and report it.
 
 Work in **thin slices**, one thing at a time, the project building after each. After each slice, run typecheck and the one test file that covers it. Propagate every reference to what changed: call sites, docs, the README, examples. An improvement you notice outside the request goes to Follow-ups, with that code left as it is.
 
 When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis.
 
-Done when every behavior in the request has a passing test, every reference is propagated, and the full suite has run on the result.
+Done when every behavior in the request has a passing test, or the passing runnable check tdd chose in its place, every reference is propagated, and the full suite has run on the result.
 
 ## 3. Verify and commit
 
-Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the files you changed to the current branch.
+Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
 
 Done when every check matches or beats the baseline and `git status` shows none of your changes left uncommitted.
 
@@ -42,7 +42,7 @@ Start a fresh subagent that didn't write the code, and brief it to follow the co
 
 Act on each finding:
 
-- **Confirmed and in scope**: fix it, a bug fix starting with its failing test. Commit the fixes on top and rerun the checks as in step 3.
+- **Confirmed and in scope**: fix it, a bug fix starting with its failing test and red commit. Commit the fixes on top and rerun the checks as in step 3.
 - **One you disagree with**: decline it, with the reason.
 - **Outside the request**: add it to Follow-ups.
 
@@ -50,4 +50,4 @@ Done when every finding is fixed, declined with a reason, or listed as a follow-
 
 ## Report
 
-Report what changed, with the branch and its commits; the checks against the baseline; each review finding and what became of it; the decisions you made; and the follow-ups.
+Report what changed, with the branch and its commits; the checks against the baseline; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
