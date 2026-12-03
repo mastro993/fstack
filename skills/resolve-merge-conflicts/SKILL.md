@@ -1,7 +1,7 @@
 ---
 name: resolve-merge-conflicts
 description: Use when a merge, rebase, cherry-pick, or revert stops on conflicts, when a pull request is blocked by conflicts with its base, or when the user asks to resolve conflicts or bring a branch up to date with its base.
-compatibility: Needs git 2.45+ (for `git log --merge` during a rebase or cherry-pick). Works best with the gh CLI and the issue tracker's CLI or MCP, where the reasons behind each side live.
+compatibility: Needs git 2.45+ (for `git log --merge` during a rebase or cherry-pick). Works best with the gh CLI and the issue tracker's CLI or MCP, where the reasons behind each side live. Follows the verify skill from the same plugin.
 ---
 
 # Resolve merge conflicts
@@ -75,13 +75,7 @@ During a rebase, run the fast checks (typecheck or build, and the tests of the f
 
 Done when every check passes, or fails identically on the base.
 
-## 6. Verify the app
-
-When the conflicting code changes what a user sees or does and the project runs locally (dev server, CLI, simulator), start it with the harness's run or preview tool or the documented start command. Exercise both sides' behavior: the landing side's feature, and the base change it was combined with.
-
-Done when you've seen both behaviors work, or can name what you couldn't run and why (secrets, services, hardware).
-
-## 7. Finish
+## 6. Finish
 
 - **Merge**: `git commit --no-edit`, adding a body line for each non-mechanical hunk: what was combined or dropped, and why.
 - **Rebase**: `GIT_EDITOR=true git rebase --continue` keeps each commit's message. Repeat steps 2–5 at every stop until git reports the rebase done, so every commit is replayed with its resolution. `git rebase --skip` would drop the commit's other changes along with its conflict.
@@ -89,17 +83,29 @@ Done when you've seen both behaviors work, or can name what you couldn't run and
 
 Confirm that nothing was lost. After a rebase, `git log --oneline <base>..HEAD` should list as many commits as before, less any that git dropped as already upstream (it names them). After a merge, `git log -1 --format=%P` should show two parents.
 
+Done when no operation is in progress and the resolution is committed, not yet pushed.
+
+## 7. Verify the app
+
+When the conflicting code changes what a user sees or does, follow the verify skill with the starting SHA from step 1 as base, HEAD as head, and criteria covering both sides' behavior: the landing side's feature, and the base change it was combined with. Its verdict and evidence go into this skill's report, in place of verify's own reply.
+
+A not verified criterion is a resolution bug: fix it (amend the unpushed merge commit, or add a commit), rerun the checks as in step 5, and verify again.
+
+Done when every criterion is verified or inconclusive with its prerequisite named, or the conflicting code changes nothing a user sees or does.
+
+## 8. Push
+
 When the conflict was a PR's, push: `git push` after a merge, `git push --force-with-lease` after a rebase. A local merge or rebase the user asked for stays local.
 
-Done when no operation is in progress and the result is either pushed or deliberately left local.
+Done when the result is either pushed or deliberately left local.
 
-## 8. Report
+## 9. Report
 
 For each non-mechanical conflict, give the file, each side's intent with its source (as links), and the resolution: combined, or the side taken and what the other loses. Cover all mechanical conflicts in one line. Then list:
 
 - the semantic conflicts found;
 - the checks run, with their results;
-- what you exercised in the app;
+- verify's verdict, with each criterion's result and evidence, or that the conflicting code changes nothing a user sees or does;
 - anything you couldn't recover or verify;
 - bugs you noticed that are out of scope;
 - after a rebase, the starting SHA.
