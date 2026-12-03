@@ -7,13 +7,4 @@ Before you measure, and before you trust, report, or act on a number (a speedup,
 - List what else the number could be measuring (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
 - Keep the run count, the spread, and the limiter with the number.
 
-For a performance number, also check:
-
-- Both sides run the same inputs, machine, build, settings, and background load.
-- Each side repeats enough runs to show its spread, and the effect is larger than that spread.
-- Warm-up runs are discarded, and caches start in the same state on both sides.
-- A profile of the run names the limiting resource: CPU, memory, disk, network, or a lock.
-
-For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
-
 **Test:** the reported number carries its run count, spread, and limiter, and each other thing it could be measuring has evidence against it.
