@@ -30,7 +30,7 @@ List the criteria paths: every file the doc links, the repo's ADR folder and glo
 
 ## 2. Review
 
-Spawn one reviewer, with read-only tools where the harness lets you choose. When the harness lets you pick model and effort, take the reviewer and verifier from another model family than the one that wrote the doc, since a judge favours its own family; on Claude, `claude-sonnet-5-5` with effort set to high, and `claude-opus-5-5` at high when the doc touches security, concurrency, or stored data. Brief it with exactly this, filled in:
+Spawn one reviewer, with read-only tools where the harness lets you choose. When the harness lets you pick model and effort, take the reviewer and verifier from another model family than the one that wrote the doc, since a judge favours its own family. When only Claude models are on offer, take `claude-sonnet-5-5` with effort set to high, and `claude-opus-5-5` at high when the doc touches security, concurrency, or stored data. Brief it with exactly this, filled in:
 
 ```text
 You are the reviewer of a spec review. Read and follow <skill-dir>/references/reviewer.md.
@@ -64,7 +64,7 @@ Done when the verifier replied.
 
 ## 4. Report
 
-Read `verdicts.json` and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. Done when every confirmed verdict and question is in the reply.
+When step 3 was skipped, the reply is the one line `No findings in <doc>.` Otherwise read `verdicts.json` and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. Done when every confirmed verdict and question is in the reply.
 
 ## Reply
 
