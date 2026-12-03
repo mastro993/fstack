@@ -6,7 +6,7 @@ The feature map lives in the verification skill's `features/` folder: a `README.
 
 The index carries what every journey shares, then lists the features:
 
-- **Baseline preconditions**: how to reach a known state: the address, a separate data folder per run, the seed data, what Doctor must report, and that only instances this run started get driven.
+- **Baseline preconditions**: the fake world every journey starts from: the address, the run's own storage, the synthetic seed data, the stand-ins for outside services, what Doctor must report, and that only instances this run started get driven.
 - **Driving conventions**: every journey starts from the baseline; stable handles; commands taken literally; which harness command drives which surface; seed data restored after a change, evidence kept.
 - **Proof and skip reporting**: what each kind of evidence holds (a UI: an accessibility snapshot and a screenshot with the app visible; a CLI: the command, stdout, stderr, and exit code; a stored change: a second, read-only view of the stored value), with the feature ID and entry point recorded beside every artifact. An entry point the run couldn't reach is reported as unreachable, with the attempted command and the unmet precondition, apart from the entry points it verified.
 - **Features**: one line per feature file, linking it and saying what it covers.
