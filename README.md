@@ -163,7 +163,9 @@ Most skills work alone. A few load others, so install each of these together wit
 | --- | --- |
 | implement-issue | implement, tdd, code-review, workspace |
 | implement | tdd, code-review, workspace |
-| pr-ship | pr-open, pr-babysit |
+| pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
+| pr-babysit | resolve-merge-conflicts |
+| receiving-code-review | implement, tdd, code-review, workspace |
 | pr-open | technical-writing |
 | technical-writing | writing |
 | verification-skill | writing-for-agents (installed separately) |
