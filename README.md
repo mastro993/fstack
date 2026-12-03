@@ -167,7 +167,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | verification-skill | writing-for-agents (installed separately) |
 | chef | every other fstack skill |
 
-Skills that end by offering a next step, such as opening issues or watching a pull request, hand it to whichever installed skill fits, or do it themselves.
+Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to, and do the step themselves when that skill isn't installed.
 
 </details>
 

@@ -1,7 +1,7 @@
 ---
 name: feature-design
 description: Use when the user has a rough idea for a feature, product change, or new capability and wants to brainstorm, shape, design, or spec it before building, such as "I'm thinking of adding…", "how should we approach…", "help me design…", or "write a spec for…".
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the domain-driven-design, ux-brainstorm, create-issues, implement, and implement-issue skills from the same plugin.
 ---
 
 # Feature design
@@ -74,9 +74,9 @@ Each question:
 - an example with realistic data ("Ana offers her Friday shift; Ben sees…"), often enough by itself;
 - a diagram for flows, states, or how parts relate (Mermaid when the harness renders it, otherwise ASCII);
 - side-by-side mockups in the question tool's option previews, when it has them;
-- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, brainstorm that screen's UX with prototypes the user picks from, then carry its pick back here.
+- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, follow the ux-brainstorm skill to prototype that screen, with the numbered decisions so far as its decisions, until the user picks a variant; then carry the pick back here as a numbered decision.
 
-**Sharpen the glossary.** Settle the shared language as words come up: what to call each concept and what each term means, one meaning per term. Those questions join this round.
+**Sharpen the glossary.** As domain words come up, follow the domain-driven-design skill's language part to settle what each concept is called and what each term means. It runs inside this workflow, so its questions join this round.
 
 After each round, record the answers as numbered decisions. When the third round is answered, or no remaining question would change the spec, turn every question still open into an assumption, using the option you would have recommended.
 
@@ -84,7 +84,7 @@ Done when every ranked question has a numbered decision or an assumption.
 
 ## 4. Design
 
-Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first: module, service, or bounded-context boundaries, how the parts integrate, and aggregate size, recorded in a context map and ADRs that the spec links. Shape each one from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
+Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first, by following the domain-driven-design skill's architecture part on this grounding; it writes the context map and ADRs, and the spec links them. Shape each technical decision from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
 
 Done when each technical decision names the numbered decision or constraint that calls for it.
 
