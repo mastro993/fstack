@@ -49,7 +49,7 @@ Done when every reviewer replied.
 
 ## 3. Verify
 
-When every candidates file is empty, skip to step 4. Otherwise spawn one verifier, chosen like the reviewer, and brief it with exactly this:
+When every candidates file is empty, skip to step 4. Otherwise spawn one verifier, chosen and tooled like the reviewer (a shell included for a claim), and brief it with exactly this:
 
 ```text
 You are the verifier of a spec review. Read and follow <skill-dir>/references/verifier.md.
