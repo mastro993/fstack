@@ -1,6 +1,7 @@
 ---
 name: diagnose
-description: Use when a bug, crash, or failing test or check has a cause nobody has pinned down, when a process runs slow or leaks memory, when a profile, trace, or heap dump someone captured needs explaining, or when another skill hands over a bug its fixes failed to cure.
+description: Find the root cause of a bug, crash, failing check, slowdown, or leak, with a reproduction and the runtime evidence that proves it.
+disable-model-invocation: true
 compatibility: Needs git and a way to drive the app's surface. Follows the how, why, measure, spec-review, and verify skills from the same plugin, and offers the implement skill for the fix.
 ---
 
@@ -12,7 +13,7 @@ When the harness lets you pick model and effort for a subagent that runs this sk
 
 ## Read-only
 
-Record `git status` before the first probe; the user's tree ends the same. Probes, triggers, and added logging live in a scratch folder (`mktemp -d`) or a throwaway worktree, and nothing gets committed. To drive the running app, take the project's verification skill (`.agents/skills/verify-*/`, found as step 2 of `../verify/SKILL.md` says) for its Launch, Doctor, and Drive, inside its fake world; without one, build a fake world as `../verify/SKILL.md` describes. Reproducing is not verifying: the pass or fail verdict on a fix stays with the verify skill, which only the user or chef starts. Production, real users' data, and the user's accounts stay untouched, unless the user explicitly hands over a live process to inspect.
+Record `git status` before the first probe; the user's tree ends the same. Probes, triggers, and added logging live in a scratch folder (`mktemp -d`) or a throwaway worktree, and nothing gets committed. To drive the running app, take the project's verification skill (`.agents/skills/verify-*/`, found as step 2 of `../verify/SKILL.md` says) for its Launch, Doctor, and Drive, inside its fake world; without one, build a fake world as `../verify/SKILL.md` describes. Reproducing is not verifying: the pass or fail verdict on a fix stays with the verify skill. Production, real users' data, and the user's accounts stay untouched, unless the user explicitly hands over a live process to inspect.
 
 ## Steps
 

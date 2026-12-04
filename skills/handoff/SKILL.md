@@ -1,7 +1,7 @@
 ---
 name: handoff
 description: 'Use when pausing work or handing it off so another session, agent, or person can continue it, such as "pause here" or "hand this off", or when resuming paused work or a branch a previous session left, such as "pick up where the last session stopped" or "resume this branch".'
-compatibility: Needs git. Uses the workspace skill's Baseline step, and the logbook skill when the work has a logbook.
+compatibility: Needs git. Uses the workspace skill's Baseline step, the verify skill for claims about the running app, and the logbook skill when the work has a logbook.
 ---
 
 # Handoff
@@ -54,7 +54,7 @@ Left out: .env.local (ignored)
 
 2. **Unpack.** When the tip is a `wip:` commit and `git branch -r --contains <sha>` is empty, run `git reset HEAD~1`: its edits come back uncommitted and the note leaves history. A logbook that cited it will show that commit as dropped in `check`, which is expected. When the commit was pushed, or the user wants the note kept for a reviewer, leave it in place and say so: rewriting pushed history is the user's call. Done when the tip `wip:` commit is unpacked or kept with the reason stated, or there was none.
 
-3. **Re-check.** What the trail says about the code (what's done, what passes, what the app does) is a claim until re-checked. Run the project's checks as `../workspace/SKILL.md` step 4 (Baseline) says, and rerun each command under Verified. Mark each inherited claim **holds**, **contradicted** (with the output line that shows it), or **can't be checked here**. With no note, the claims are what the commit messages say is done or passing. A claim about the running app (a page, an endpoint, a CLI's real output) goes on the **real-app** list: only the user or chef starts the verify skill, so list it and offer verify in the reply. Done when every inherited claim carries a mark or sits on the real-app list.
+3. **Re-check.** What the trail says about the code (what's done, what passes, what the app does) is a claim until re-checked. Run the project's checks as `../workspace/SKILL.md` step 4 (Baseline) says, and rerun each command under Verified. Mark each inherited claim **holds**, **contradicted** (with the output line that shows it), or **can't be checked here**. With no note, the claims are what the commit messages say is done or passing. A claim about the running app (a page, an endpoint, a CLI's real output) gets its mark by following `../verify/SKILL.md`: verified holds, not verified is contradicted, inconclusive can't be checked here. Done when every inherited claim carries a mark.
 
 4. **Continue.** When no claim is contradicted, carry on from the note's Next step, or the calling skill's starting point, with the skill the note names for the work, else the implement skill for code. When a claim is contradicted, the evidence wins over the note: report the contradiction and stop, with resolving it as the first next step, even with no one to answer. Done when the work is moving from Next, or the reply reports the contradiction.
 
@@ -75,6 +75,6 @@ A resume leads with where it picked up, then each inherited claim with its mark,
 
 - **Holds**: `pnpm typecheck` passes again here.
 - **Contradicted**: `pnpm test src/orders/rows.test.ts` passed on `a1b2c3d`, fails here: `rows.test.ts:17 expected 3 rows, got 2`.
-- **Needs a real-app check**: the Export button downloads the file. I can run the verify skill on it if you want.
+- **Holds**: the Export button downloads the file; the verify skill's verdict is verified, with a screenshot in its evidence folder.
 
 **Stopped** before building on the row iterator: fixing `rows.test.ts:17` is the first next step.
