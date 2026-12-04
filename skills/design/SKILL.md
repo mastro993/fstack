@@ -33,7 +33,7 @@ For a technical question the code has no precedent for, where the answer depends
 
 ## Inside another workflow
 
-Called by another skill (such as feature-design's step 4), run steps 1 to 4 with the caller's grounding as step 1's start, prototypes when needed, and step 7's ADRs; the caller owns its spec, links the ADRs from it, and runs its own review. When a precedent settles a decision in step 3, hand it back with what settles it at `file:line` instead of going on to step 5. Hand back each technical decision with its reasons and its ADR path.
+Called by another skill (such as feature-design's step 4), run steps 1 to 4 with the caller's grounding as step 1's start, prototypes when needed, and step 7's ADRs; the caller owns its spec, links the ADRs from it, and runs its own review. When a precedent settles a decision in step 3, hand it back with what settles it at `file:line` instead of going on to step 5. Hand back each technical decision with its reasons and its ADR path. That hand-back is the whole reply: the caller's go already counts, and the caller decides what comes next.
 
 ## Reply
 
