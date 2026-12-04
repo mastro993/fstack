@@ -58,4 +58,4 @@ Done when every finding is fixed, declined with a reason, or listed as a follow-
 
 ## Report
 
-Open with the agreed goal when there is one. Report what changed, with the branch and its commits; the checks against the baseline; the done-check, as its command and output quoted, or as verify's verdict on the observation; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
+Open with the agreed goal when there is one. Report what changed, with the branch and its commits; the checks against the baseline; the done-check quoted: its command and output, or verify's verdict on the observation; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
