@@ -41,7 +41,7 @@ Done when the user gives the **go**: their answer to the plan, or an explicit "j
 
 ## 3. Run a batch
 
-Start every runner of the batch at once, each with this brief and nothing more; its own run does the reading:
+Start every runner of the batch at once, each with this brief and nothing more (a rerun adds what step 3's check found); its own run does the reading:
 
 ```text
 Use the implement-issue skill on <issue link>, this issue alone.
@@ -57,9 +57,9 @@ Work in your own worktree; leave other issues' branches alone.
 - Its branch exists, and `git log <default>..<branch>` has commits whose subjects name the issue's criteria.
 - Its tests ran on the branch's tip: the branch's logbook (`show`) has a passing `run` at the tip commit with no uncommitted changes. Without one, rerun on the branch the narrowest check covering the criteria (the test file its report names).
 
-A `DONE` that fails the check goes, once, to a fresh runner briefed with the original brief and every decision added since, plus the first runner's report and branch. A second miss is a **gap**: report it with what the check found.
+A `DONE` that fails the check goes, once, to a fresh runner briefed with the original brief and every decision added since, plus the first runner's report and branch. A second miss is **unverified**: report it with what the check found.
 
-Done when every runner has ended with its STATUS and every `DONE` is checked or reported as a gap.
+Done when every runner has ended with its STATUS and every `DONE` is checked or reported as unverified.
 
 ## 4. Gate
 
@@ -74,7 +74,7 @@ Next: batch 2 (#19) once #15 is answered, both branches are merged into main, an
 
 The gate opens when every issue of the batch has its work merged into the default branch, checked on the code host (a merged PR or commits carrying its reference), and the user says go. Until then, name what's missing and wait.
 
-- An issue that ended `NEEDS_CONTEXT` or `BLOCKED`, or a gap, keeps the gate shut; rerun its runner once the user answers or the blocker clears.
+- An issue that ended `NEEDS_CONTEXT`, `BLOCKED`, or unverified keeps the gate shut; rerun its runner once the user answers, the blocker clears, or the user gives a decision after looking at the branch.
 - Review feedback or more work on an issue goes to its runner: its thread, or a fresh runner with the request as a decision.
 - If the user drops an issue, name the later issues it blocks; they wait for the user's call.
 
