@@ -154,7 +154,7 @@ npx skills add mastro993/fstack
 It asks which skills and agents you want, and installs into the current project unless you add `-g`. To skip the questions, name them:
 
 ```sh
-npx skills add mastro993/fstack --skill pr-babysit --skill resolve-merge-conflicts --agent cursor -g -y
+npx skills add mastro993/fstack --skill pr-open --skill technical-writing --skill writing --agent cursor -g -y
 ```
 
 Most skills work alone. A few load others, so install each of these together with what it needs:
@@ -164,9 +164,9 @@ Most skills work alone. A few load others, so install each of these together wit
 | implement-issue | implement, tdd, code-review, verify, workspace, handoff, logbook |
 | implement | tdd, code-review, verify, workspace |
 | handoff | workspace, verify, logbook |
-| status | logbook, handoff, pr-babysit, implement-issue, workspace, writing, verify |
-| pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
-| pr-babysit | resolve-merge-conflicts |
+| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement-issue, implement, tdd, code-review, workspace, writing, verify |
+| pr-ship | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
+| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | receiving-code-review | implement, tdd, code-review, verify, workspace |
 | pr-open | technical-writing |
 | technical-writing | writing |
