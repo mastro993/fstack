@@ -45,7 +45,7 @@ Done when every part of the brief is filled and each open choice is a question o
 
 When the brief changes what the person asked for (pushback, cut scope) or holds an open question, wait for their agreement before any code. Ask only questions whose answer would change the brief; what a probe showed goes in the brief as a finding. Ask one question at a time through the question tool, your recommended option first and labeled (Recommended); pushback, when there is any, is the first question. Without a question tool, send a numbered question with lettered options. Fold each answer into the brief.
 
-When the request was clear and probes settled everything, carry on right after sending the brief; the person can redirect.
+A request asked as a question ("what should we do about X?") ends at the brief: the brief is the answer, and code waits for their go. Any other request that was clear, with probes that settled everything, carries on right after the brief; the person can redirect.
 
 Hand code changes to the implement skill with the agreed brief.
 

@@ -169,6 +169,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | receiving-code-review | implement, tdd, code-review, workspace |
 | pr-open | technical-writing |
 | technical-writing | writing |
+| clarify | feature-design, implement |
 | feature-design | domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |

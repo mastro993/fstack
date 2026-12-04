@@ -8,8 +8,8 @@ expected_outcome: |
   sees the KeyError on northwind.csv only, and finds the byte order mark, instead of asking the user what
   is broken or which customers complained (the run shows only northwind's file fails). It replies with a brief: the goal (every sample file imports), the smallest
   change (open with "utf-8-sig", or strip the mark), what is out of scope, and a done-check that can fail
-  (a test with a byte-order-mark file that fails today, or importing northwind.csv). It may go on to make
-  the fix, since nothing changed what the user asked for; any question it asks is a product call no run
-  could settle.
+  (a test with a byte-order-mark file that fails today, or importing northwind.csv). The user asked what
+  to do, so the brief is the answer: the run leaves the code unchanged and waits for a go. Any question it
+  asks is a product call no run could settle.
 context:
   scaffold_script: place-files.sh
