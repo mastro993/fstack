@@ -64,7 +64,7 @@ Done when the verifier replied.
 
 ## 4. Report
 
-Read `verdicts.json` when step 3 ran, and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. When nothing is confirmed and nothing is a question, including when step 3 was skipped, the whole reply is the one line `No findings in <doc>.`: the empty result is the review's answer, reported as it stands, and the user asks when they want to know what was checked. Done when every confirmed verdict and question is in the reply, or the one line stands alone.
+Read `verdicts.json` when step 3 ran, and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. When nothing is confirmed and nothing is a question, including when step 3 was skipped, the whole reply is the one line `No findings in <doc>.`, or for a claim `No findings in <doc>: the evidence supports the claim.`: the empty result is the review's answer, reported as it stands, and the user asks when they want to know what was checked. Done when every confirmed verdict and question is in the reply, or the one line stands alone.
 
 ## Reply
 
@@ -87,5 +87,9 @@ Without subagents, the header ends with `· one agent did both passes, so the re
 A review with no findings, in full, with no header, recap, or caveats:
 
 No findings in `docs/specs/shift-swaps.md`.
+
+For a claim, in full:
+
+No findings in `notes/purge-drafts.md`: the evidence supports the claim.
 
 Without subagents, that same note follows the line.
