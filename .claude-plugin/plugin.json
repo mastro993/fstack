@@ -16,6 +16,7 @@
   ],
   "skills": [
     "./skills/chef",
+    "./skills/clarify",
     "./skills/code-review",
     "./skills/comment-sweep",
     "./skills/create-issues",
