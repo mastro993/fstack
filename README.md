@@ -29,7 +29,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 
 | Area | Skills |
 | --- | --- |
-| Planning | [feature-design](skills/feature-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
+| Planning | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | UX | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | Building | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) · [handoff](skills/handoff/SKILL.md) |
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
@@ -169,6 +169,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | receiving-code-review | implement, tdd, code-review, workspace |
 | pr-open | technical-writing |
 | technical-writing | writing |
+| clarify | feature-design, implement |
 | feature-design | domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
