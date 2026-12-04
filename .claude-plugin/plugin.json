@@ -39,6 +39,7 @@
     "./skills/resolve-merge-conflicts",
     "./skills/retrospective",
     "./skills/spec-review",
+    "./skills/status",
     "./skills/tdd",
     "./skills/technical-writing",
     "./skills/ux-brainstorm",
