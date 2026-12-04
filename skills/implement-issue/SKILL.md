@@ -16,7 +16,7 @@ The **tracker** holds the issue (GitHub, GitLab, Jira, Linear, Azure Boards, …
 
 Whatever you tell the user about what the code does cites its evidence: a file:line, or a command you ran and its output. A suspicion you haven't checked is either checked first or labelled as one; a confident wrong claim costs the reader more than silence.
 
-Every single-issue run ends with exactly one status, as the reply's last line: `STATUS: <status> — <short reason>`.
+Every single-issue run ends with exactly one status, as the reply's last line: `STATUS: <status>, <short reason>`.
 
 | Status | When |
 | --- | --- |
@@ -109,18 +109,18 @@ Done when full verification is at or above the baseline, every item is met or ma
 
 Reply in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped, and end the run there:
 
-**#27 Search results show the shelf location** — branch `27-shelf-location`, 2 commits
+**#27 Search results show the shelf location**, branch `27-shelf-location`, 2 commits
 
-- [x] Each result shows its shelf code, like `B-12` — `result shows shelf code` in `test/search.test.js`
-- [x] A book with no shelf says `Not shelved` — `unshelved book says so` in `test/search.test.js`
-- [ ] The lobby kiosk still fits each result on one line — manual: look at it on the kiosk (visual judgment)
+- [x] Each result shows its shelf code, like `B-12`: `result shows shelf code` in `test/search.test.js`
+- [x] A book with no shelf says `Not shelved`: `unshelved book says so` in `test/search.test.js`
+- [ ] The lobby kiosk still fits each result on one line. Manual: look at it on the kiosk (visual judgment)
 
 Verified: `npm test` 58 passed (baseline: clean)
 
-Decisions: the shelf code comes from the copy, not the title — one title has copies on several shelves (`3f2a9c1e`)
+Decisions: the shelf code comes from the copy, not the title, since one title has copies on several shelves (`3f2a9c1e`)
 
 Follow-ups: the empty search state has no hint text
 
-STATUS: DONE — every automated criterion passes; the kiosk check is yours
+STATUS: DONE, every automated criterion passes; the kiosk check is yours
 
 Manual items stay unticked until the person who did them says so: you didn't do them, and a ticked box tells the reader someone did.

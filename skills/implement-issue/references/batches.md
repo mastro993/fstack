@@ -30,8 +30,8 @@ Show the plan as markdown the harness renders, shaped like this example:
 
 **Plan for #8 Loan reminders** (threads)
 
-- **Batch 1**: #12 Due-date email, #15 Reminder settings page — separate modules, neither blocks the other
-- **Batch 2**: #19 Weekly digest — after #12
+- **Batch 1**: #12 Due-date email, #15 Reminder settings page. Separate modules, neither blocks the other
+- **Batch 2**: #19 Weekly digest, after #12
 
 Done: #10 · Waiting outside the goal: #21 (blocked by #30)
 
@@ -60,8 +60,8 @@ Report in the plan's markdown, then end your turn:
 
 **Batch 1 of 2 for #8 Loan reminders**
 
-- #12 Due-date email — `DONE` — branch `12-due-date-email`
-- #15 Reminder settings page — `NEEDS_CONTEXT` — should snoozing be per loan or per member?
+- #12 Due-date email: `DONE`, branch `12-due-date-email`
+- #15 Reminder settings page: `NEEDS_CONTEXT`, should snoozing be per loan or per member?
 
 Next: batch 2 (#19) once #15 is answered, both branches are merged into main, and you say go.
 
