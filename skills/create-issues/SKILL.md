@@ -31,7 +31,7 @@ The tier is a first estimate. A trigger can move S work to M; nothing splits XS 
 The only valid reasons to split, each named on the issue it creates:
 
 - **Size** above S: vertical slices, happy path first, then variants, error paths, and business rules (SPIDR: spike, paths, interfaces, data, rules).
-- **Refactor first**: the change needs a behavior-preserving refactor to fit; it is its own issue, before the feature.
+- **Refactor first**: the change needs a behavior-preserving refactor to fit; it is its own issue, before the feature, and deletes what goes away before it reshapes what stays.
 - **Variants**: the contract defines variants with their own acceptance criteria (data types, flows, platforms); one issue each, after the base path.
 - **Release ordering** (backend before client, data migration, breaking change): expand, migrate consumers, then contract.
 - **Unknowns**, L only: a time-boxed spike whose output is a decision or ADR, not merged production code.
@@ -39,7 +39,7 @@ The only valid reasons to split, each named on the issue it creates:
 
 These are never issues of their own: a layer with no verifiable outcome ("create the store", "build the UI"), "write tests" or "update docs" (every issue's definition of done carries them), anything that leaves main broken or unreleasable once merged alone, anything too small to validate by itself.
 
-**Bugs** are one issue: a failing test that reproduces the bug, plus the fix. Split only when a mitigation (kill switch, guard) must ship before the root-cause fix, a non-trivial refactor comes first, data needs repair or migration, or observability must come first to understand the problem.
+**Bugs** are one issue: first a test that reproduces the bug and fails, then the fix. Split only when a mitigation (kill switch, guard) must ship before the root-cause fix, a non-trivial refactor comes first, data needs repair or migration, or observability must come first to understand the problem.
 
 ## 1. Read the contract
 
@@ -60,8 +60,8 @@ Done when you hold a tier, the reason for it, and each fired trigger (or "none: 
 ## 3. Draft the plan
 
 - **XS, S**: one issue; no parent, no dependency graph.
-- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it; the rest enrich it.
-- **L**: as M, in phases (spike, preparatory refactor, tracer bullet, enrichment, hardening, flag cleanup), with the dependency graph and which issues can run in parallel. Spikes come first; the parent says the plan is re-evaluated once they close.
+- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it, so the riskiest integration shows up first; the rest enrich it.
+- **L**: as M, in phases (spike, preparatory refactor, tracer bullet, enrichment, hardening, flag cleanup), with the dependency graph and which issues can run in parallel. Spikes come first, the riskiest unknown first of all; the parent says the plan is re-evaluated once they close.
 
 When the contract proposes slices, keep each one a trigger justifies, merge the rest, and say in the plan what you merged and why. Write each issue to the template below, for someone who never saw this conversation.
 
@@ -69,7 +69,7 @@ When the contract proposes slices, keep each one a trigger justifies, merge the 
 
 Check the plan, fix it, and check again until all hold:
 
-1. **Coverage**: a traceability matrix maps every requirement to exactly one issue, with no gaps and no duplicates.
+1. **Coverage**: a traceability matrix maps every requirement to exactly one issue, with no gaps and no duplicates, and every issue names the checks that prove it done: tests, plus a real-app scenario or a number where one applies.
 2. Every issue merges alone with CI green and main releasable.
 3. Blockers are explicit. Issues are marked parallel only when they touch disjoint files or modules, since parallel agents may pick them up at once.
 4. The issue count is within the tier's range; if not, re-plan or move the tier.
@@ -77,7 +77,7 @@ Check the plan, fix it, and check again until all hold:
 
 ## 5. Confirm
 
-Show the tier and why, the issues (title, trigger, blocked by, parallel with), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first, and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
+Show the tier and why, the issues (title, trigger, blocked by, parallel with, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first, and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
 
 ## 6. Land the linked files
 
@@ -120,10 +120,15 @@ Blocked by: #n · Parallel with: #m · Feature flag: `name` (or none)
 
 ## Definition of done
 - [ ] Tests for every acceptance criterion
+- [ ] Real app: <scenario on the running product>: <what it shows when it passes>
+- [ ] Performance: <metric> on <workload>, baseline on <default branch>, fails above <number>
 - [ ] Docs updated where behavior changed
 - [ ] Flag state: …
 
 Tier: M · Trigger: <the trigger behind this split>
 ```
 
-Title each issue with the outcome ("Members can renew from the reminder email"), not the activity. XS issues keep only Context, Acceptance criteria, and Definition of done.
+Title each issue with the outcome ("Customers can reorder from a past receipt"), not the activity. XS issues keep only Context, Acceptance criteria, and Definition of done. The definition of done names the checks that prove the issue done, and keeps only the lines that apply; an issue with no user-facing surface and no number keeps tests only.
+
+- **Real app**, when the issue changes something a user touches (a UI, CLI, or API): one concrete scenario on the running product and the result that passes, such as "add a product to an empty cart: the cart badge shows 1 and the total matches the product's price". The implementer or the verify skill runs it.
+- **Performance**, when the contract sets a speed, size, or memory target: the metric, the baseline, and the number that fails, such as "search p95 on the 10,000-product seed: baseline on main, fails above 300 ms". The baseline is measured on the default branch before anything changes. The measure skill runs it.
