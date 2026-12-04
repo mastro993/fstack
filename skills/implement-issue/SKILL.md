@@ -1,7 +1,7 @@
 ---
 name: implement-issue
 description: Use when the user asks to implement, fix, or resume issues or tickets on any tracker, one or several, or a parent issue (an epic or tracking issue) through its sub-issues, such as "implement #42", "pick up PROJ-118", "carry on with #42", "implement #12, #15 and #19", "work through the sub-issues of #40", or "start the next batch", or when another skill hands off issues to build.
-compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement, workspace, and handoff skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
+compatibility: Needs git, python3, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement, workspace, handoff, and logbook skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
 ---
 
 # Implement issue
@@ -26,7 +26,7 @@ Every single-issue run ends with exactly one status, as the reply's last line: `
 
 ## Progress lives on the branch
 
-A later session resumes from the branch, not from this conversation. Each checklist item lands as its own commit whose subject names the criterion, so `git log` is the progress record; each decision rides in the body of the next commit as `Decision: <what> — <why>`.
+A later session resumes from the branch, not from this conversation. Each checklist item lands as its own commit whose subject names the criterion, so `git log` is the progress record. Decisions go in the branch's **logbook**: once the branch exists, keep it as `../logbook/SKILL.md` steps 1–2 say, with `--phase` naming the checklist item (`item 2`) or `verify`. This file's questions and stop rules still decide when the run stops, step 5's reviews stand in for its verifier, and step 6's reply for its Present step.
 
 **Resuming.** Look for this issue's branch: a local or remote branch with the issue reference in its name, or the head branch of an open pull request linked to the issue (trackers.md's Existing PR row). If there is one, check it out and resume it as the handoff skill's Resume steps say, then continue from the first automated criterion without a passing committed test; an item whose committed test now fails is that criterion, not a stop.
 
@@ -80,8 +80,8 @@ Follow the implement skill to build the checklist, test-first (red, green, refac
 
 After each change, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files); the full suite runs at item boundaries and in step 5. When an item is green, commit only the files you changed, the commit subject naming the criterion.
 
-- **Copy the pattern.** Add an abstraction (a base class, a helper module, a dependency) only when nothing existing fits, and record why as a Decision.
-- **Exactly the issue.** Subtraction (deleting code the change leaves unused, in the change's path) is part of the work; record each deletion as a Decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
+- **Copy the pattern.** Add an abstraction (a base class, a helper module, a dependency) only when nothing existing fits, and record why as a logbook decision.
+- **Exactly the issue.** Subtraction (deleting code the change leaves unused, in the change's path) is part of the work; record each deletion as a logbook decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
 - **Keep the checks honest.** Never skip, disable, delete, or loosen a test, lint rule, or type check to get green: no `.skip`, no `eslint-disable`, `@ts-ignore`, `# type: ignore`, or `#[allow]`, no lowered thresholds or coverage, no expected value changed to match the output, no `--no-verify`. An existing test the issue makes wrong is updated as that item's red step and listed under Deviations; anything else red is a bug in your change.
 
 ## Stop rules
@@ -95,19 +95,19 @@ A precise stop beats a branch built on a guess. When one fires, leave the branch
 | The same failure after two different attempts | the exact error, each attempt and why it failed, your best hypothesis | `BLOCKED` |
 | A dependency isn't merged | the issue, and its open PR or branch if it has one | `BLOCKED` |
 
-An attempt is one hypothesis, changed and run; rerunning the same thing is not a second attempt. A small ambiguity the code settles is not a stop: decide it and record it as a Decision.
+An attempt is one hypothesis, changed and run; rerunning the same thing is not a second attempt. A small ambiguity the code settles is not a stop: decide it and record it in the logbook.
 
 ## 5. Verify
 
-1. **Full verification.** Rerun every baseline check on the final tree; a run from earlier in the session doesn't count. Match or beat the baseline, and name any check still red.
+1. **Full verification.** Rerun every baseline check on the final tree through the logbook's `run`; a run from earlier in the session doesn't count. Match or beat the baseline, and name any check still red.
 2. **Spec review.** Read the diff from the default branch (`git diff <default>...HEAD`), not your memory of it, against each checklist item: **met** (its test seen passing), **not met**, or **manual**. Then look for **extra** (in the diff, not in the issue, beyond step 4's subtraction) and **misread** (built, but not what the criterion means). Not met or misread goes back to step 4; extra comes out.
-3. **Quality review**, a separate pass after the spec review. Give a reviewer subagent the issue link, the base SHA and the diff command, and the repo's conventions files; ask for correctness bugs, missed edge cases, departures from the repo's patterns, dead code or leftover debugging, weak tests, and docs describing changed behavior that weren't updated, each with file:line and a confidence from 0 to 100, reporting only 80 and up and nothing that predates the branch. Tell it your commit messages and reasons are claims, not evidence, and that you just ran the full verification, so it reads the diff and the code around it instead of rerunning the suite. Without subagents, make the pass yourself, re-reading the diff cold. Fix confirmed findings within scope, commit, and rerun full verification; the rest become follow-ups.
+3. **Quality review**, a separate pass after the spec review. Give a reviewer subagent the issue link, the base SHA and the diff command, and the repo's conventions files; ask for correctness bugs, missed edge cases, departures from the repo's patterns, dead code or leftover debugging, weak tests, and docs describing changed behavior that weren't updated, each with file:line and a confidence from 0 to 100, reporting only 80 and up and nothing that predates the branch. Tell it your commit messages and logbook entries are claims, not evidence, and that you just ran the full verification, so it reads the diff and the code around it instead of rerunning the suite. Without subagents, make the pass yourself, re-reading the diff cold. Fix confirmed findings within scope, commit, and rerun full verification; the rest become follow-ups.
 
 Done when full verification is at or above the baseline, every item is met or manual, and the review's in-scope findings are fixed and committed.
 
 ## 6. Hand back
 
-Reply in this shape, with Deviations and Concerns lines when there are any and empty parts dropped, and end the run there:
+Reply in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped, and end the run there:
 
 **#27 Search results show the shelf location** — branch `27-shelf-location`, 2 commits
 
@@ -117,7 +117,7 @@ Reply in this shape, with Deviations and Concerns lines when there are any and e
 
 Verified: `npm test` 58 passed (baseline: clean)
 
-Decisions: the shelf code comes from the copy, not the title — one title has copies on several shelves
+Decisions: the shelf code comes from the copy, not the title — one title has copies on several shelves (`3f2a9c1e`)
 
 Follow-ups: the empty search state has no hint text
 
