@@ -19,7 +19,7 @@ When the harness lets you pick model and effort for a subagent that runs this sk
 
 3. **Sketch and pick.** When a **precedent** in the code settles the question, or only one shape survives the constraints, that shape is the decision: cite what settles it at `file:line` and go to step 5, with no prototypes and no ADR. Otherwise sketch two or three shapes that differ in types, signatures, or module boundaries (a shape that differs only in names is the same shape), and compare each against every constraint. When the comparison turns on how the shapes behave when run, prototype first, as below. Pick the shape where each piece of state has one owner and each task has one way to do it, judged by `../chef/references/end-state.md` and `../chef/references/subtract-before-you-add.md`. Done when a table sets every shape against every constraint and the pick says why it won and why not each other shape.
 
-4. **Boundaries.** When the pick draws or moves a module boundary, or changes an aggregate (records that one rule must change together), follow the architecture part of `../domain-driven-design/SKILL.md` as its "Inside another workflow" section says, with this trace as its grounding; it writes the context map and its ADRs. Done when every boundary the pick touches has domain-driven-design's answer, or the pick touches none.
+4. **Boundaries.** When the pick adds a module, service, or context, draws or moves a boundary, or changes an aggregate (records that one rule must change together), follow the architecture part of `../domain-driven-design/SKILL.md` as its "Inside another workflow" section says, with this trace as its grounding; it writes the context map and its ADRs. Done when every module, context, or boundary the pick adds or touches has domain-driven-design's answer, or the pick touches none.
 
 5. **Write** the design to `design.md` in the scratch folder: the question, the constraints, the data shape, the shapes with the comparison table, the pick with why and why not, and the prototype observations. Done when every part that applies is in the file.
 
@@ -33,7 +33,7 @@ For a technical question the code has no precedent for, where the answer depends
 
 ## Inside another workflow
 
-Called by another skill (such as feature-design's step 4), run steps 1 to 4 with the caller's grounding as step 1's start, prototypes when needed, and step 7's ADRs; the caller owns its spec, links the ADRs from it, and runs its own review. Hand back each technical decision with its reasons and its ADR path.
+Called by another skill (such as feature-design's step 4), run steps 1 to 4 with the caller's grounding as step 1's start, prototypes when needed, and step 7's ADRs; the caller owns its spec, links the ADRs from it, and runs its own review. When a precedent settles a decision in step 3, hand it back with what settles it at `file:line` instead of going on to step 5. Hand back each technical decision with its reasons and its ADR path.
 
 ## Reply
 
