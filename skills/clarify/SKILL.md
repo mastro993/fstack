@@ -2,7 +2,7 @@
 name: clarify
 description: Turn a rough request into an agreed goal and done-check before work starts.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design, diagnose, and implement skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design, design, diagnose, and implement skills from the same plugin.
 ---
 
 # Clarify
@@ -36,7 +36,9 @@ When a bug's cause is still unclear after the probes, follow the diagnose skill 
 
 When grounding shows the change turns on product decisions (two or more ways the product could behave that its users would notice), it is feature-sized after all: follow the feature-design skill with the request, your goal, and what you found.
 
-Done when every claim in the request is confirmed or contradicted with evidence, and every question left is a product or preference call no run can settle, or the request is with feature-design.
+When the behavior is settled but the change turns on how to build it (two or more real ways to shape the code, and no precedent in it that settles the choice), follow the design skill with the request, your goal, and what you found. It runs every step as when the person calls it, and its decision and reply take the place of the brief.
+
+Done when every claim in the request is confirmed or contradicted with evidence, and every question left is a product or preference call no run can settle, or the request is with feature-design or design.
 
 ## 3. Brief
 
