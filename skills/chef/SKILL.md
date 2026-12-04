@@ -20,7 +20,7 @@ The remaining triggers live only here:
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
 - A feature idea to shape or spec → **feature-design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work → **create-issues**.
 - A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run whose decisions the user wants on record and checked → **logbook**.
-- Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
+- A bug or failing check whose cause is unknown → **diagnose**, before any fix. Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
 - Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.

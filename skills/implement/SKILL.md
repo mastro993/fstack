@@ -32,7 +32,7 @@ Follow the tdd skill for every behavior change: a feature, a fix, a changed rule
 
 Work in **thin slices**, one thing at a time, the project building after each. After each slice, run typecheck and the one test file that covers it. Propagate every reference to what changed: call sites, docs, the README, examples. An improvement you notice outside the request goes to Follow-ups, with that code left as it is.
 
-When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis.
+When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis, and offer the diagnose skill to find the cause.
 
 Done when every behavior in the request has a passing test, or the passing runnable check tdd chose in its place, every reference is propagated, and the full suite has run on the result.
 

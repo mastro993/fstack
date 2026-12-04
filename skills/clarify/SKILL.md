@@ -2,7 +2,7 @@
 name: clarify
 description: Turn a rough request into an agreed goal and done-check before work starts.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design and implement skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design, diagnose, and implement skills from the same plugin.
 ---
 
 # Clarify
@@ -31,6 +31,8 @@ Done when the goal is written and the request has one size.
 ## 2. Ground
 
 Read the code the request touches, and probe every question a run can settle. Then test the **premise**: does it already exist, is the bug somewhere else, does a much smaller change reach the goal, is any change needed at all? "No change" is a valid outcome. Pushback carries its evidence: `file:line`, or the probe's command and the output line that shows it.
+
+When a bug's cause is still unclear after the probes, follow the diagnose skill with the request and your goal; its cause and reproduction ground the brief's change and done-check.
 
 When grounding shows the change turns on product decisions (two or more ways the product could behave that its users would notice), it is feature-sized after all: follow the feature-design skill with the request, your goal, and what you found.
 
