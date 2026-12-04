@@ -64,7 +64,7 @@ Done when the verifier replied.
 
 ## 4. Report
 
-When step 3 was skipped, the reply is the one line `No findings in <doc>.` Otherwise read `verdicts.json` and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. Done when every confirmed verdict and question is in the reply.
+Read `verdicts.json` when step 3 ran, and write the reply below: confirmed verdicts most severe first, then the questions. Dropped verdicts are gone: never shown, never counted. When nothing is confirmed and nothing is a question, including when step 3 was skipped, the whole reply is the one line `No findings in <doc>.`: the empty result is the review's answer, reported as it stands, and the user asks when they want to know what was checked. Done when every confirmed verdict and question is in the reply, or the one line stands alone.
 
 ## Reply
 
@@ -82,4 +82,10 @@ Findings: 2, worst Critical: fix before building · 1 question
 
 For a claim, the evidence line quotes the claim's step and what contradicts it, such as: L4 "`grep -rn purgeDrafts src/` finds one caller"; `grep -rn purgeDrafts .` → scripts/cleanup.sh:7 "purgeDrafts()".
 
-Without subagents, the header ends with `· one agent did both passes, so the review is not independent`. When nothing survived, the whole reply is one line: `No findings in <doc>.`, with that same note when one agent did both.
+Without subagents, the header ends with `· one agent did both passes, so the review is not independent`.
+
+A review with no findings, in full, with no header, recap, or caveats:
+
+No findings in `docs/specs/shift-swaps.md`.
+
+Without subagents, that same note follows the line.
