@@ -161,9 +161,9 @@ Most skills work alone. A few load others, so install each of these together wit
 
 | Skill | Needs |
 | --- | --- |
-| implement-issue | implement, tdd, code-review, workspace, handoff |
+| implement-issue | implement, tdd, code-review, workspace, handoff, logbook |
 | implement | tdd, code-review, workspace |
-| handoff | workspace |
+| handoff | workspace, logbook |
 | pr-ship | pr-open, pr-babysit, resolve-merge-conflicts |
 | pr-babysit | resolve-merge-conflicts |
 | receiving-code-review | implement, tdd, code-review, workspace |
