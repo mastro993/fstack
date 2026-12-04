@@ -2,7 +2,7 @@
 name: feature-design
 description: Shape a rough feature idea with its owner into a spec someone can build from.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, design, domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
 ---
 
 # Feature design
@@ -85,7 +85,7 @@ Done when every ranked question has a numbered decision or an assumption.
 
 ## 4. Design
 
-Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first, by following the domain-driven-design skill's architecture part on this grounding; it writes the context map and ADRs, and the spec links them. Shape each technical decision from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
+Make every technical decision: architecture, data, interfaces, libraries, rollout. Research anything you plan to depend on, then read `../design/SKILL.md` from this file and follow its "Inside another workflow" part, with this grounding as its map and the numbered decisions as its spec. It compares the shapes, settles boundaries with domain-driven-design, writes the ADRs and context map, and hands back each decision with its reasons; the spec links them.
 
 Done when each technical decision names the numbered decision or constraint that calls for it.
 
