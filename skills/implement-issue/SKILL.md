@@ -92,7 +92,7 @@ A precise stop beats a branch built on a guess. When one fires, leave the branch
 | --- | --- | --- |
 | The issue and the code or docs disagree | the drift report (step 2) | `NEEDS_CONTEXT` |
 | A breaking change (public API, schema, config, CLI, behavior other callers rely on) or a change outside the issue's scope | the change, why the criteria need it, the options with your recommendation | `NEEDS_CONTEXT` |
-| The same failure after two different attempts | the exact error, each attempt and why it failed, your best hypothesis | `BLOCKED` |
+| The same failure after two different attempts | the exact error, each attempt and why it failed, your best hypothesis, and an offer of the diagnose skill to find the cause | `BLOCKED` |
 | A dependency isn't merged | the issue, and its open PR or branch if it has one | `BLOCKED` |
 
 An attempt is one hypothesis, changed and run; rerunning the same thing is not a second attempt. A small ambiguity the code settles is not a stop: decide it and record it in the logbook.
