@@ -46,7 +46,7 @@ Left out: .env.local (ignored)
 
 2. **Commit.** Stage every edit and new file the work made, by path from `git status --porcelain`; ignored files and anything that looks like a secret stay out, named under Left out. Commit with the resume note as the message, adding `--allow-empty` when nothing was uncommitted, so the branch tip is always exactly one `wip:` commit. When the tip is already a `wip:` commit a resume kept because it was pushed, the new note replaces its note: carry over what still holds. Done when `git log -1` shows the `wip:` commit with every note section filled or named as missing, and `git status` shows only what Left out names.
 
-3. **Log.** When the work has a logbook (`refs/logbook/<branch>`, or the name the trail gives for a shared one), record the pause as a `decide` entry run as `../logbook/SKILL.md` says: `--phase pause --what "paused: <wip subject>" --why "<why the work stops here>" --evidence commit:<wip sha>`. Without a logbook, skip this step. Done when the logbook entry cites the `wip:` commit, or there is no logbook.
+3. **Log.** When the work has a logbook (`refs/logbook/<branch>`, or the name the trail gives for a shared one), record the pause as a `decide` entry run as `../logbook/SKILL.md` says: `--logbook <name> --phase pause --what "paused: <wip subject>" --why "<why the work stops here>" --evidence commit:<wip sha>`. Without a logbook, skip this step. Done when the logbook entry cites the `wip:` commit, or there is no logbook.
 
 ## Resume
 
