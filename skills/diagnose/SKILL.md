@@ -37,7 +37,7 @@ When the user hands over a profile, trace, heap dump, or log they already captur
 
 ## Reply
 
-Plain words. Lead with the cause, the strongest hypothesis, or "not reproduced" with what you tried and the specific ask, citing `file:line` and the symbol. Then the reproduction command and the output line that shows the bug, the runtime evidence that confirms the cause, each ruled-out cause and what ruled it out, spec-review's outcome, and the offer of the implement skill for the fix, whose first failing test comes from the reproduction. Start implement when the user says go. For example:
+Plain words. Lead with the cause, the strongest hypothesis, or "not reproduced" with what you tried and the specific ask, citing `file:line` and the symbol. Then the reproduction command and the output line that shows the bug, the runtime evidence that confirms the cause, each ruled-out cause and what ruled it out, spec-review's outcome, and the offer of the implement skill for the fix, whose first failing test comes from the reproduction. Start implement when the user says go. When a caller runs this skill as one of its steps, end the reply at spec-review's outcome and hand it back: the caller's go already counts, and the caller decides what comes next. For example:
 
 **Cause:** `orderListKey` at `src/cache/keys.ts:17` builds the cache key from the page number alone, so after switching shops the second shop gets the first shop's cached orders.
 
