@@ -179,7 +179,7 @@ The file stays exactly as it landed on the default branch: **state comes from gi
 
 | Need | How |
 | --- | --- |
-| Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files '*<plan-slug>.md'`. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, so the work stays findable after a squash or rebase merge. |
+| Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files '*<plan-slug>.md'`. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, and a pull request's title too, so the work stays findable after a squash or rebase merge. |
 | Read | The task's section, and the header for the contract's links, as the file stands on the up-to-date default branch: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). |
 | State | **Done**: a merged PR, or commits on the default branch, carrying the ID (the commands under Pitfalls). **In flight**: a branch or open PR carrying the ID, not merged (Existing PR row). **To do**: neither. |
 | Blocked by | The task's Dependencies line, `Blocked by: <id>, …`. Each blocker must be done by the State row. |

@@ -83,7 +83,7 @@ Show the tier and why, the issues (title, trigger, blocked by, parallel with, th
 
 Issues outlive branches: a link to a docs branch dies once it merges and is deleted, and a link to the default branch drifts as the docs change. So every linked file lands on the default branch first, and each issue links it at a fixed commit there. Write a plan file now and land it the same way, in the same pull request as the files it links, since implementation runs start from the default branch; it links them by relative paths.
 
-1. Skip to step 3 of this list when every linked file is already on the remote's default branch.
+1. Skip to step 3 of this list when every linked file, a plan file included, is already on the remote's default branch.
 2. Commit the files on a branch and open a pull request for it, saying in its body that the issues follow its merge. Tell the user in a line, with the link, that the issues wait for the merge, and, for a draft, that it waits on them to mark it ready. Then watch the PR through CI and review until it merges, merging it only if the user asked. If the PR closes unmerged, or the push fails, ask the user how to go on. Where no pull request can be opened (no code-host CLI, or no remote), push the branch, or keep it local without a remote, and ask the user to merge it into the default branch, saying the issues wait for that merge.
 3. Update the local default branch and re-read the linked files as merged, since review may have changed them. Take the full SHA of its head (`git rev-parse origin/<default-branch>`) and link every file as `https://github.com/<owner>/<repo>/blob/<sha>/<path>`, or the tracker's equivalent.
 
