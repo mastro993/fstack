@@ -164,7 +164,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | implement-issue | implement, tdd, code-review, verify, workspace, handoff, logbook |
 | implement | tdd, code-review, verify, workspace |
 | handoff | workspace, verify, logbook |
-| status | logbook, handoff, pr-babysit, implement-issue, workspace, writing, verify |
+| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement-issue, implement, tdd, code-review, workspace, writing, verify |
 | pr-ship | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | receiving-code-review | implement, tdd, code-review, verify, workspace |
