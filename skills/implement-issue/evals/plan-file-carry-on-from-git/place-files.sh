@@ -11,9 +11,13 @@ git -C readwell init -q -b main
 git -C readwell remote add origin "$url"
 git -C readwell config url."$PWD/remote/readwell.git".insteadOf "$url"
 commit() { git -C readwell -c user.name=fixture -c user.email=fixture@example.org commit -q "$@"; }
+cp readwell/src/reminders.js reminders.done.js
+perl -pi -e 's/subject: `Overdue: \$\{title\.name\}`/subject: `Overdue loan`/' readwell/src/reminders.js
 git -C readwell add -A
 commit -m "Readwell with the overdue emails plan"
-commit --allow-empty -m "overdue-emails-1: Overdue email subject names the title"
+mv reminders.done.js readwell/src/reminders.js
+git -C readwell add -A
+commit -m "overdue-emails-1: Overdue email subject names the title"
 git -C readwell push -q -u origin main
 # overdue-emails-2 was started in an earlier session: pushed, not merged, local branch gone.
 git -C readwell checkout -q -b overdue-emails-2-days-overdue
