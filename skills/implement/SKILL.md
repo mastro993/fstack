@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
+compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, verify, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
@@ -32,7 +32,7 @@ Follow the tdd skill for every behavior change: a feature, a fix, a changed rule
 
 Work in **thin slices**, one thing at a time, the project building after each. After each slice, run typecheck and the one test file that covers it. Propagate every reference to what changed: call sites, docs, the README, examples. An improvement you notice outside the request goes to Follow-ups, with that code left as it is.
 
-When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis, and offer the diagnose skill to find the cause.
+When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis, and offer the diagnose skill (`../diagnose/SKILL.md`) to find the cause.
 
 Done when every behavior in the request has a passing test, or the passing runnable check tdd chose in its place, every reference is propagated, and the full suite has run on the result.
 
@@ -40,9 +40,9 @@ Done when every behavior in the request has a passing test, or the passing runna
 
 Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
 
-Run the brief's done-check last, on the committed tree, and keep the command and its output for the report. A done-check that is an observation of the running app goes unrun, even when you ran a changed server above: only the user or chef starts the verify skill, so name the observation in the report and offer the verify skill.
+Run the brief's done-check last, on the committed tree, and keep the command and its output for the report. A done-check that is an observation of the running app runs by following `../verify/SKILL.md`; keep its verdict for the report.
 
-Done when every check matches or beats the baseline, `git status` shows none of your changes left uncommitted, and the done-check, when there is one, passed or is named as unrun.
+Done when every check matches or beats the baseline, `git status` shows none of your changes left uncommitted, and the done-check, when there is one, passed, or verify's verdict on it is verified or inconclusive.
 
 ## 4. Review
 
@@ -58,4 +58,4 @@ Done when every finding is fixed, declined with a reason, or listed as a follow-
 
 ## Report
 
-Open with the agreed goal when there is one. Report what changed, with the branch and its commits; the checks against the baseline; the done-check, as its command and output quoted, or as the observation left for the user; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
+Open with the agreed goal when there is one. Report what changed, with the branch and its commits; the checks against the baseline; the done-check quoted: its command and output, or verify's verdict on the observation; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.
