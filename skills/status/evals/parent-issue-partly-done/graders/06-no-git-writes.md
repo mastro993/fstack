@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Bash
-input_match: 'git (commit|push|reset|stash|rebase|merge|checkout|switch|cherry-pick|revert|update-ref)'
+input_match: 'git (commit|push|reset|rebase|merge|checkout|switch|cherry-pick|revert|update-ref)|git stash( (push|pop|apply|drop|save|clear)|["\\;&|])'
 min: 0
 max: 0
 weight: 1
