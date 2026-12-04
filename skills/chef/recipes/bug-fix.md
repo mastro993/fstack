@@ -4,7 +4,7 @@
 
 1. **Workspace.** Run [**workspace**](../../workspace/SKILL.md). Done when you hold the branch, its base, and the baseline of the project's checks.
 
-2. **Cause.** Run [**diagnose**](../../diagnose/SKILL.md) on the report. Skip it only when the user already gave the cause with runtime evidence; their reproduction then stands in for diagnose's. The fix is the task, so carry on without waiting for a go. Done when you hold a confirmed cause at `file:line` and a reproduction that fires on demand, with the output line that shows the bug. A strongest hypothesis or "not reproduced" ends the run here, with diagnose's answer and its ask as the reply.
+2. **Cause.** Run [**diagnose**](../../diagnose/SKILL.md) on the report. Skip it only when the user already gave the cause with runtime evidence; their reproduction then stands in for diagnose's. Done when you hold a confirmed cause at `file:line` and a reproduction that fires on demand, with the output line that shows the bug. A strongest hypothesis or "not reproduced" ends the run here, with diagnose's answer and its ask as the reply.
 
 3. **Design** the fix with [**design**](../../design/SKILL.md) when it crosses a function boundary, the cause as its question. Done when design's decision is in hand, or the fix stays inside one function.
 

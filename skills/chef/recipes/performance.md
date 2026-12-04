@@ -18,13 +18,13 @@ Take the **one-off fix** for a slow path with a target. Take the **sustained cli
 
 2. **Goal.** Write down one metric, which direction is better, and a stop condition that pairs the target with a minimum number of attempts, so one lucky early win can't end the climb. Done when all three are written down; they stay as set for the whole climb.
 
-3. **Measurement script.** Build and vet it with **measure**, then freeze it. Done when it tells the slow case from easy ones, reports error and work counts with the median of several runs, and is committed; from here on it stays unchanged.
+3. **Measurement script.** Build and vet it with **measure**, then freeze it as measure's Climbs step 1 (Freeze) says. Done when Freeze's own criterion holds.
 
 4. **Logbook.** Open one with [**logbook**](../../logbook/SKILL.md), its first entry the workload, metric, direction, and stop condition. Done when that entry is in.
 
-5. **Climb.** One change as one commit, one measurement with the frozen script through the logbook's `run`, then keep or revert. Revert with `git revert`, so every commit the logbook cites stays reachable. Log every attempt, kept or reverted, with its number. On a plateau, switch to a different kind of change or combine near misses. Done when the stop condition holds.
+5. **Climb.** Make each attempt one change as one commit, and judge it with measure's Climbs steps 2 and 3 (Attempt, Fresh verdict), running the frozen script through the logbook's `run`. Revert with `git revert`, so every commit the logbook cites stays reachable. Log every attempt, kept or reverted, with the record Attempt hands back. On a plateau, switch to a different kind of change or combine near misses. Done when the stop condition holds.
 
-6. **Review** the kept diff: start a fresh subagent that follows [**code-review**](../../code-review/SKILL.md) on the branch against its base, hand its findings to [**receiving-code-review**](../../receiving-code-review/SKILL.md) and each fix it accepts to **implement**, then check the behavior on the real app with [**verify**](../../verify/SKILL.md). Done when every finding is fixed, declined with a reason, or listed as a follow-up, the frozen script's number still meets the target, and verify's verdict is verified.
+6. **Review** the kept diff: start a fresh subagent that follows [**code-review**](../../code-review/SKILL.md) on the branch against its base, hand its findings to [**receiving-code-review**](../../receiving-code-review/SKILL.md) and each fix it accepts to **implement**, then check the behavior on the real app with [**verify**](../../verify/SKILL.md). Last, take the fresh verdict on the whole kept diff, as measure's Climbs step 3 says. Done when every finding is fixed, declined with a reason, or listed as a follow-up, verify's verdict is verified, and that verdict puts the number at or past the target.
 
 ## Both modes, then
 
