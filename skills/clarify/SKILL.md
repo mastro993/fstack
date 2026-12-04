@@ -1,6 +1,7 @@
 ---
 name: clarify
-description: 'Use when a request is rough or unclear about what to change or when it is done, such as a vague "make X better", a bug report with no clear expected result, a chore with no clear finish line, or "what should we actually do about X?".'
+description: Turn a rough request into an agreed goal and done-check before work starts.
+disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design and implement skills from the same plugin.
 ---
 
@@ -15,7 +16,7 @@ Turn a rough request into an agreed **brief** before any work starts. Run it in 
 
 A **probe** is a quick run that settles a question: reproduce the bug, grep, run the test, or try a throwaway script or prototype in a scratch folder outside the repo (`mktemp -d`). A question a probe can settle gets a probe, and the reply says what it showed.
 
-fstack skills live at `../<name>/SKILL.md` from this file.
+fstack skills live at `../<name>/SKILL.md` from this file. Load each one by reading that file.
 
 ## 1. Restate and size
 
