@@ -40,7 +40,7 @@ Done when every behavior in the request has a passing test, or the passing runna
 
 Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
 
-Run the brief's done-check last, on the committed tree, and keep the command and its output for the report. A done-check that is an observation of the running app goes unrun: only the user or chef starts the verify skill, so name the observation in the report and offer the verify skill.
+Run the brief's done-check last, on the committed tree, and keep the command and its output for the report. A done-check that is an observation of the running app goes unrun, even when you ran a changed server above: only the user or chef starts the verify skill, so name the observation in the report and offer the verify skill.
 
 Done when every check matches or beats the baseline, `git status` shows none of your changes left uncommitted, and the done-check, when there is one, passed or is named as unrun.
 
@@ -50,7 +50,7 @@ Start a fresh subagent that didn't write the code. Its brief opens with the agre
 
 Act on each finding:
 
-- **Confirmed and in scope**: fix it, a bug fix starting with its failing test and red commit. Commit the fixes on top and rerun the checks as in step 3.
+- **Confirmed and in scope**: fix it, a bug fix starting with its failing test and red commit. Commit the fixes on top and rerun the checks and the done-check as in step 3; the report quotes the done-check's last run.
 - **One you disagree with**: decline it, with the reason.
 - **Outside the request**: add it to Follow-ups.
 
