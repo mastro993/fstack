@@ -42,7 +42,7 @@ Rerun every baseline check on the final tree; a run from before the last edit do
 
 Run the brief's done-check last, on the committed tree, and keep the command and its output for the report. A done-check that is an observation of the running app runs by following `../verify/SKILL.md`; keep its verdict for the report.
 
-Done when every check matches or beats the baseline, `git status` shows none of your changes left uncommitted, and the done-check, when there is one, passed or has verify's verdict.
+Done when every check matches or beats the baseline, `git status` shows none of your changes left uncommitted, and the done-check, when there is one, passed, or verify's verdict on it is verified or inconclusive.
 
 ## 4. Review
 
