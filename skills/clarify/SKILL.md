@@ -22,7 +22,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. Load each one by read
 
 Write the goal and the smallest change that meets it, then size the request:
 
-- **Small** (a typo, an obvious one-file fix): send the goal and a done-check, one line each, and carry on with the implement skill.
+- **Small** (a typo, an obvious one-file fix): send the goal and a done-check, one line each, and carry on with the implement skill, handing it both.
 - **Feature** (a new capability, or a change to what users see or can do, with product decisions open): follow the feature-design skill with the request and your goal. Its grounding and challenge take the place of the steps below.
 - **Everything else** (a bug, chore, refactor, or migration), and any ask too vague to size yet: go on to step 2.
 
@@ -48,7 +48,7 @@ When the brief changes what the person asked for (pushback, cut scope) or holds 
 
 A request asked as a question ("what should we do about X?") ends at the brief: the brief is the answer, and code waits for their go. Any other request that was clear, with probes that settled everything, carries on right after the brief; the person can redirect.
 
-Hand code changes to the implement skill with the agreed brief.
+Hand code changes to the implement skill with the agreed brief, its goal and done-check included.
 
 Done when the brief is agreed or needed no agreement, and the work is with implement or stopped on an agreed "no change".
 
