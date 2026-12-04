@@ -1,6 +1,7 @@
 ---
 name: feature-design
-description: Use when the user has a rough idea for a feature, product change, or new capability and wants to brainstorm, shape, design, or spec it before building, such as "I'm thinking of adding…", "how should we approach…", "help me design…", or "write a spec for…".
+description: Shape a rough feature idea with its owner into a spec someone can build from.
+disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
 ---
 
