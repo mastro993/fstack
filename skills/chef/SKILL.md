@@ -28,7 +28,7 @@ The remaining triggers live only here:
 
 ## Recipes
 
-A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skills by name, in order, and a recipe may hand off to another recipe. Match the task to a recipe, read it, and copy its steps into the todo list before starting. A task no recipe fits follows the triggers above.
+A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skills by name, in order, and ends at its result. Match the task to a recipe, read it, and copy its steps into the todo list before starting. When a recipe's result is work another recipe takes, such as issues a recipe filed, match that result against the table again. A task no recipe fits follows the triggers above.
 
 | Recipe | When the task |
 | --- | --- |
@@ -36,8 +36,7 @@ A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skil
 | [feature.md](recipes/feature.md) | adds a feature or a new capability |
 | [refactoring.md](recipes/refactoring.md) | changes structure while behavior holds |
 | [performance.md](recipes/performance.md) | makes something faster, smaller, or leaner toward a target |
-| [implement-issue.md](recipes/implement-issue.md) | builds one issue or ticket |
-| [execute-plan.md](recipes/execute-plan.md) | builds several issues, a parent issue, or a task list |
+| [implement-issues.md](recipes/implement-issues.md) | builds one issue or several: a parent issue, a plan file, or issues a recipe just filed |
 
 ## Principles
 
