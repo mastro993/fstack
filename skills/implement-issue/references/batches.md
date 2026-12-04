@@ -2,7 +2,7 @@
 
 You own the **plan**: which issues run, grouped into **batches**, and the **gate** before each next batch. Each issue belongs to its **runner**, one single-issue run of this skill in its own thread or subagent, which reads the issue, asks its questions, and builds it on its own branch. Route every change to an issue or its code through its runner, so one set of rules governs each issue. Pushing, pull requests, and merging belong to the user; the plan waits on them.
 
-Reach the tracker with the commands in [trackers.md](trackers.md) (Read, Blocked by, Parent or children, Existing PR). The tracker is the state: re-derive it every run, including "carry on" in a new session. With no tracker reachable, say so before planning and offer the paths that work: file the issues on a tracker first, or run them one at a time, each pasted into its own single-issue run.
+Reach the tracker with the commands in [trackers.md](trackers.md) (Read, Blocked by, Parent or children, Existing PR); a plan file the user points at, or one of its task IDs, is the tracker, through its Plan file section. The tracker is the state: re-derive it every run, including "carry on" in a new session. With neither a tracker nor a plan file, say so before planning and offer the paths that work: file the issues on a tracker, or write a plan file in the repository, both with the create-issues skill, then plan from them; or run the tasks one at a time, each pasted into its own single-issue run.
 
 ## 1. Collect
 
@@ -10,7 +10,7 @@ Expand the goal into issues: a parent stands for its open children, recursively.
 
 For each issue, record what the plan needs, from its text and a glance at the code:
 
-- **State**: done (closed, its work merged), in flight (a branch or open PR carrying its reference), or to do.
+- **State**: done (its work merged, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
 - **Blockers**: native links, plus "after #n" or "depends on" in the text.
 - **Footprint**: the files and modules it names or will clearly touch, plus any shared state it changes: a schema or migration, config, generated files, a lockfile, a fixture.
 
@@ -44,7 +44,7 @@ Done when the user gives the **go**: their answer to the plan, or an explicit "j
 Start every runner of the batch at once, each with this brief and nothing more (a rerun adds what step 3's check found); its own run does the reading:
 
 ```text
-Use the implement-issue skill on <issue link>, this issue alone.
+Use the implement-issue skill on <issue link, or plan file path and task ID>, this issue alone.
 Part of <goal>, planned by another run. Decisions already made for it: <each, or none>.
 Work in your own worktree; leave other issues' branches alone.
 ```
@@ -72,7 +72,7 @@ Report in the plan's markdown, then end your turn:
 
 Next: batch 2 (#19) once #15 is answered, both branches are merged into main, and you say go.
 
-The gate opens when every issue of the batch has its work merged into the default branch, checked on the code host (a merged PR or commits carrying its reference), and the user says go. Until then, name what's missing and wait.
+The gate opens when every issue of the batch has its work merged into the default branch, checked on the code host and the default branch (a merged PR, or commits carrying its reference), and the user says go. Until then, name what's missing and wait.
 
 - An issue that ended `NEEDS_CONTEXT`, `BLOCKED`, or unverified keeps the gate shut; rerun its runner once the user answers, the blocker clears, or the user gives a decision after looking at the branch.
 - Review feedback or more work on an issue goes to its runner: its thread, or a fresh runner with the request as a decision.
@@ -82,7 +82,7 @@ Once the gate opens, collect again, and show the plan again only if it changed.
 
 ## 5. Check the parent
 
-When every child of a parent is done (the goal's parent, or a nested parent found while expanding it, innermost first), check each of that parent's own criteria against the merged work, citing the PR or file:line, and report the verdict:
+When every child of a parent is done (the goal's parent, a plan file included, or a nested parent found while expanding it, innermost first), check each of that parent's own criteria against the merged work, citing the PR or file:line, and report the verdict:
 
 - **All met**: say so.
 - **Gaps**: list each unmet criterion.

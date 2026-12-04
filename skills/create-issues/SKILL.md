@@ -1,6 +1,6 @@
 ---
 name: create-issues
-description: Use when agreed work should become issues or tickets on the project's tracker, such as "open issues for this spec", "break this plan into tickets", "file this bug", or another skill's handoff that ends in issues.
+description: Use when agreed work should become issues or tickets on the project's tracker, or tasks in a plan file, such as "open issues for this spec", "break this plan into tickets", "file this bug", or another skill's handoff that ends in issues.
 compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent).
 ---
 
@@ -44,8 +44,8 @@ These are never issues of their own: a layer with no verifiable outcome ("create
 ## 1. Read the contract
 
 - Read every file the contract includes, and extract its requirements as a numbered list (R1, R2, …), each with its source. Note every file an issue will link: spec sections, ADRs, prototypes, screenshots.
-- Find the tracker from the project: the git remote with `gh repo view`, or a tracker MCP. With none reachable, say so, give the plan from step 3 in the reply, and stop there.
-- Read the tracker's open issues for ones that already cover part of the work, and its labels.
+- Find the tracker from the project: the git remote with `gh repo view`, or a tracker MCP. With none reachable, say so: the tracker is then a **plan file** in the repository, the same issues as sections of one file, laid out in [references/plan-file.md](references/plan-file.md). A user who asks for a plan file gets one too.
+- Read the tracker's open issues for ones that already cover part of the work, and its labels; with a plan file, the repository's existing plan files.
 
 Done when every requirement has a number and a source, and you know the tracker, its overlapping issues, and the files to link.
 
@@ -77,25 +77,25 @@ Check the plan, fix it, and check again until all hold:
 
 ## 5. Confirm
 
-Show the tier and why, the issues (title, trigger, blocked by, parallel with, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first, and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
+Show the tier and why, the issues (title, trigger, blocked by, parallel with, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first (for a plan file, "Write the plan file" first and "Show it in the reply only" second, which ends the run with the plan as the reply), and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
 
 ## 6. Land the linked files
 
-Issues outlive branches: a link to a docs branch dies once it merges and is deleted, and a link to the default branch drifts as the docs change. So every linked file lands on the default branch first, and each issue links it at a fixed commit there.
+Issues outlive branches: a link to a docs branch dies once it merges and is deleted, and a link to the default branch drifts as the docs change. So every linked file lands on the default branch first, and each issue links it at a fixed commit there. Write a plan file now and land it the same way, in the same pull request as the files it links, since implementation runs start from the default branch; it links them by relative paths.
 
 1. Skip to step 3 of this list when every linked file is already on the remote's default branch.
-2. Commit the files on a branch and open a pull request for it, saying in its body that the issues follow its merge. Tell the user in a line, with the link, that the issues wait for the merge, and, for a draft, that it waits on them to mark it ready. Then watch the PR through CI and review until it merges, merging it only if the user asked. If the PR closes unmerged, or the push fails, ask the user how to go on.
+2. Commit the files on a branch and open a pull request for it, saying in its body that the issues follow its merge. Tell the user in a line, with the link, that the issues wait for the merge, and, for a draft, that it waits on them to mark it ready. Then watch the PR through CI and review until it merges, merging it only if the user asked. If the PR closes unmerged, or the push fails, ask the user how to go on. Where no pull request can be opened (no code-host CLI, or no remote), push the branch, or keep it local without a remote, and ask the user to merge it into the default branch, saying the issues wait for that merge.
 3. Update the local default branch and re-read the linked files as merged, since review may have changed them. Take the full SHA of its head (`git rev-parse origin/<default-branch>`) and link every file as `https://github.com/<owner>/<repo>/blob/<sha>/<path>`, or the tracker's equivalent.
 
 A file that can't land (git-ignored, local to this machine) can't be linked: describe it in words, and attach images after opening each one to check it shows nothing sensitive (secrets, real personal data, internal-only identifiers).
 
 ## 7. File and reply
 
-Create the parent first, then the sub-issues in dependency order, blockers first, so each names its blockers by number. Link them natively as well: on GitHub, `gh issue create --parent <n> --blocked-by <n>` (gh 2.94+), or the REST endpoints on older gh (`POST repos/<owner>/<repo>/issues/<n>/sub_issues` with `sub_issue_id`, `.../dependencies/blocked_by` with `issue_id`, both the database `id`, not the number). Use the project's labels. Where an issue already covers part of the work, edit it to match instead of opening another.
+With a plan file, step 6's merge filed the issues. Otherwise, create the parent first, then the sub-issues in dependency order, blockers first, so each names its blockers by number. Link them natively as well: on GitHub, `gh issue create --parent <n> --blocked-by <n>` (gh 2.94+), or the REST endpoints on older gh (`POST repos/<owner>/<repo>/issues/<n>/sub_issues` with `sub_issue_id`, `.../dependencies/blocked_by` with `issue_id`, both the database `id`, not the number). Use the project's labels. Where an issue already covers part of the work, edit it to match instead of opening another.
 
-Reply with the issue links, and for M and L the order: the tracer bullet first, then which issues can run in parallel, and why.
+Reply with the issue links (for a plan file, its path on the default branch), and for M and L the order: the tracer bullet first, then which issues can run in parallel, and why.
 
-Done when every planned issue exists exactly once with its links, parent, and blockers.
+Done when every planned issue exists exactly once (for a plan file, as a section of the merged file) with its links, parent, and blockers.
 
 ## Issue template
 
