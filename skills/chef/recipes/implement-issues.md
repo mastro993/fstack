@@ -4,7 +4,7 @@ Issues in, checked branches out. The issue is the **contract**: its acceptance c
 
 **One issue** follows [One issue](#one-issue). **Several issues, or a parent** (an epic, a tracking issue, or a whole plan file, whose work lives in its sub-issues), named in the task or found while reading the issue, follow [Several issues](#several-issues): its plan lists each issue with its state, runs each one through One issue, and checks the parent's own criteria at the end.
 
-The **tracker** holds the issue (GitHub, GitLab, Jira, Linear, Azure Boards, …, or a plan file in the repository); the **code host** holds the repository. Often one service is both; with Jira or Linear they differ. [trackers.md](trackers.md) has each one's commands and pitfalls: read the parts for yours before the first call. Find the tracker from the reference, the project's docs (README, CONTRIBUTING, AGENTS.md or CLAUDE.md), and the git remote, as trackers.md's first table shows, and reach it with the first tool that works: an authenticated CLI, its MCP server, or the API. A plan file the user points at, or one of its task IDs, is the tracker, through trackers.md's Plan file section.
+The **tracker** holds the issue (GitHub, GitLab, Jira, Linear, Azure Boards, …, or a plan file in the repository); the **code host** holds the repository. Often one service is both; with Jira or Linear they differ. [trackers.md](../../status/references/trackers.md) has each one's commands and pitfalls: read the parts for yours before the first call. Find the tracker from the reference, the project's docs (README, CONTRIBUTING, AGENTS.md or CLAUDE.md), and the git remote, as trackers.md's first table shows, and reach it with the first tool that works: an authenticated CLI, its MCP server, or the API. A plan file the user points at, or one of its task IDs, is the tracker, through trackers.md's Plan file section.
 
 Whatever you tell the user about what the code does cites its evidence: a file:line, or a command you ran and its output. A suspicion you haven't checked is either checked first or labelled as one; a confident wrong claim costs the reader more than silence.
 
@@ -139,10 +139,7 @@ Reach the tracker with the Read, Blocked by, Parent or children, and Existing PR
 
 The integration tip is **known-good** when its checks match or beat the baseline recorded for the branch. Every runner starts from a known-good tip, and every merge ends on one.
 
-1. **Collect.** Expand the goal into issues: a parent stands for its open children, recursively, and a parent with one open child left is still a goal here. For each issue, record from its text and a glance at the code:
-   - **State**: done (its work merged into the default or the integration branch, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
-   - **Blockers**: native links, plus "after #n" or "depends on" in the text. A blocker outside the goal whose work isn't merged into the default branch leaves its dependents waiting.
-   - **Footprint**: the files and modules it names or will clearly touch, plus any shared state it changes: a schema or migration, config, generated files, a lockfile, a fixture.
+1. **Collect.** Expand the goal into issues: a parent stands for its open children, recursively, and a parent with one open child left is still a goal here. For each issue, record its State, Blockers, and Footprint as the Record an issue section of [trackers.md](../../status/references/trackers.md#record-an-issue) defines them.
 
    With no issue left to run, go straight to step 7's parent check. Done when every issue has all three.
 

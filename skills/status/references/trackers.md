@@ -1,8 +1,8 @@
 # Trackers and code hosts
 
-Commands for reading an issue on each tracker and finding the pull requests linked to it on each code host. Read the parts for this issue's tracker and code host, and confirm the tool works (its auth check) before the first real call.
+Commands for reading an issue on each tracker and finding the pull requests linked to it on each code host, and what to record about each issue. Read the parts for this issue's tracker and code host, and confirm the tool works (its auth check) before the first real call.
 
-Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#when-the-tracker-and-the-code-host-differ) · [GitHub](#github) · [GitLab](#gitlab) · [Jira](#jira) · [Linear](#linear) · [Azure DevOps](#azure-devops) · [Gitea and Forgejo](#gitea-and-forgejo) · [Bitbucket](#bitbucket) · [Plan file](#plan-file) · [Anything else](#anything-else)
+Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#when-the-tracker-and-the-code-host-differ) · [Record an issue](#record-an-issue) · [GitHub](#github) · [GitLab](#gitlab) · [Jira](#jira) · [Linear](#linear) · [Azure DevOps](#azure-devops) · [Gitea and Forgejo](#gitea-and-forgejo) · [Bitbucket](#bitbucket) · [Plan file](#plan-file) · [Anything else](#anything-else)
 
 ## Identify the tracker
 
@@ -17,6 +17,14 @@ Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#w
 ## When the tracker and the code host differ
 
 Read the issue, its links, and its comments on the tracker; the branch lives in the code host's repository. Put the issue key in the branch name, uppercase as the tracker writes it, so the tracker's integration can link the two. To resume or to check a blocker's work, search the code host's PRs and branches for the key.
+
+## Record an issue
+
+Each issue's record has three parts, read from its text and a glance at the code:
+
+- **State**: done (its work merged into the default branch, or into the integration branch when a run has one, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
+- **Blockers**: native links, plus "after #n" or "depends on" in the text. A blocker outside the issues at hand whose work isn't merged into the default branch leaves its dependents waiting.
+- **Footprint**: the files and modules it names or will clearly touch, plus any shared state it changes: a schema or migration, config, generated files, a lockfile, a fixture.
 
 ## GitHub
 
