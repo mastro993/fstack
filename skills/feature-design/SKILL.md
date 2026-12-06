@@ -116,7 +116,7 @@ Send one closing reply. It is the first time the user hears the technical side, 
 - **Review**: what the review found and how you fixed it, and each finding or question left for them to decide.
 - **Files**: the paths you wrote.
 
-**Commit the docs**: the spec, ADRs, glossary, and updated docs, on a branch unless the user says otherwise, so whatever comes next reads them from outside this conversation.
+**Commit the docs** at the moment each ending below names: the spec, ADRs, glossary, and updated docs, on a branch unless the user says otherwise, so whatever comes next reads them from outside this conversation.
 
 **When a caller runs this skill**, commit the docs before sending the closing reply, and end the reply at its Files. What comes next is the caller's.
 
