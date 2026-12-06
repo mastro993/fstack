@@ -30,7 +30,7 @@ List the criteria paths: every file the doc links or cites, the repo's ADR folde
 
 ## 2. Review
 
-Spawn one reviewer, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. When the harness lets you pick model and effort, take the reviewer and verifier from another model family than the one that wrote the doc, since a judge favours its own family. When only Claude models are on offer, take `claude-sonnet-5-5` with effort set to high, and `claude-opus-5-5` at high when the doc touches security, concurrency, or stored data. Brief it with exactly this, filled in:
+Spawn one reviewer, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Start the reviewer and verifier as the `judge` role in [roles.md](../chef/roles.md), from another model family than the one that wrote the doc, since a judge favours its own family. Brief it with exactly this, filled in:
 
 ```text
 You are the reviewer of a spec review. Read and follow <skill-dir>/references/reviewer.md.
