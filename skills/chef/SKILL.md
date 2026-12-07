@@ -40,7 +40,7 @@ A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skil
 
 ## Principles
 
-Each principle is a file in `references/` holding its rule and a Test. Read every file whose trigger the work meets, in one batch, before designing.
+Only the files in the table below are principles, each holding its rule and a Test. Read every file whose trigger the work meets, in one batch, before designing.
 
 | Read | When the work |
 | --- | --- |
