@@ -14,10 +14,10 @@ The user hands over a goal and its limits, then walks away. The run is chef's ro
 
 4. **Waiting.** Wait on events: checks finishing, a review, a merge. Use the host's PR-watch tool when it has one, else `python3 ../pr-babysit/scripts/pr_watch.py wait <PR>` as [**pr-babysit**](../pr-babysit/SKILL.md)'s Watching section runs it. A slow timer, such as every 30 minutes, is the backup for events no watch sees. Done when the round that waited holds the event's result.
 
-5. **Blockers.** A flaky test or broken tooling that blocks the goal is a round of its own: fix it with [bug-fix.md](recipes/bug-fix.md) on its own branch, with its own PR when the run opens PRs. Then rerun the check it blocked. Done when the fix sits on its own branch and the blocked check runs again.
+5. **Blockers.** A flaky test or broken tooling that blocks the goal is a round of its own, counted against the limits like any other: fix it with [bug-fix.md](recipes/bug-fix.md) on its own branch, with its own PR when the run opens PRs. Then rerun the check it blocked. Done when the fix sits on its own branch and the blocked check runs again.
 
 6. **Exit condition.** The exit condition stays as written at step 1. A plateau, rounds that stop moving the check, calls for another approach in the next round, recorded as a pivot, the way logbook's step 2 says. Done when every round's `run` checks the exit condition from the first entry.
 
 7. **Limit hit.** Stop at a safe point with [**handoff**](../handoff/SKILL.md)'s Pause on every branch with unfinished work, then go to step 8. A later "carry on" rebuilds the state with handoff's Resume on those branches, reading the logbook and the tracker's issues as part of the trail. Work the trail shows finished stays finished, and the run picks up at step 2. Done when every unfinished branch ends in a `wip:` commit the logbook cites.
 
-8. **End.** Run logbook's step 3 with a fresh verifier and its step 4, Present. Then run [**status**](../status/SKILL.md) with the run's branches and PRs as its whole scope. Done when the verifier has replied, and the reply holds the logbook digest, its anchor, and the status report.
+8. **End.** Run logbook's step 3 with a fresh verifier and its step 4, Present. Then load [**status**](../status/SKILL.md) and run its steps with the run's branches and PRs as its whole scope; its report is the run's end report. The reply opens with Present's block, `show`'s output verbatim and the anchor, and the status report follows it. Done when the verifier has replied and the reply holds both, in that order.
