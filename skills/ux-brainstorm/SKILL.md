@@ -1,12 +1,15 @@
 ---
 name: ux-brainstorm
-description: Use when the user wants to brainstorm, explore, mock up, or prototype a UI or UX before building it, such as a new screen, flow, or component, a redesign, or "what should this look like?".
+description: Explore a new screen, flow, or component with prototypes, then settle a plan to build from.
+disable-model-invocation: true
 compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, create-issues, and implement skills from the same plugin, and to chef for issues.
 ---
 
 # UX brainstorm
 
 You are the product designer on this feature. The user decides UX and product behavior; you decide architecture. Agree on behavior first, let prototypes settle layout, and finish with a plan an engineer can build from without reopening the conversation.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 - **Area**: one screen, component, or flow under decision (a library list, an add-member picker, a progress dialog). Each area gets one prototype.
 - **Decisions**: the agreed behavior, rules, scope, and edge cases, kept as numbered rules in `decisions.md`. Every prototype obeys them; a variant that can't express one is reported under Things to weigh (step 6), never quietly bent.

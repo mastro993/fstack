@@ -1,6 +1,7 @@
 ---
 name: verify
-description: 'Use when the user asks to verify, prove, or check that a change, fix, or claim works on the real app, such as "verify this works", "prove the fix", or "check the change on the real app"; when they doubt a change claimed done, such as "does this actually work?"; or when another skill hands off a change to verify before calling it done.'
+description: Check on the real running app that a change or claim works, and return a verdict backed by evidence.
+disable-model-invocation: true
 compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Starts a fresh checker subagent when the harness has one.
 ---
 

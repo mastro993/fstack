@@ -1,12 +1,15 @@
 ---
 name: implement
-description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
+description: Take a code change from request to a tested, reviewed commit on its own branch.
+disable-model-invocation: true
 compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, verify, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
 
 Take a code change from request to a reviewed commit on its branch: ground, build test-first, verify, commit, then have a fresh reviewer check the work and fix what it finds.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 When another skill called this one, its rules win wherever the two differ: scope, tests, commits, review, stop rules, and the reply.
 

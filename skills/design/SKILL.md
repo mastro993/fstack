@@ -9,6 +9,8 @@ compatibility: Follows the how, domain-driven-design, spec-review, and measure s
 
 Turn an approved spec or a technical design question into a **decision**: the **shape** the code will take (its data, types, signatures, and module boundaries) and the reasons it beat the other shapes. It runs before any production code exists; the build belongs to the implement skill. The work lives in a scratch folder (`mktemp -d`); the repo gets only records: ADRs (short decision records), the context map when a boundary moves, and the spec's link to them. When another skill calls this one, its rules win for scope and the reply.
 
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
 Start a subagent that runs this skill as the `create` role in [roles.md](../chef/roles.md), stepped up for a design that can't be undone, such as a stored data format, a public API, or a migration: every slice of the build inherits the shape.
 
 ## Steps

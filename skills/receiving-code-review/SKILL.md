@@ -1,12 +1,15 @@
 ---
 name: receiving-code-review
-description: Use when the user wants review feedback on their change dealt with, such as "address the review", "handle the PR comments", "go through the bot feedback", "what do we do about the bot's comments?", or "the fixes are pushed, finish the review replies", or when a review-findings.json from the code-review skill arrives. Not for writing a review.
+description: Check each piece of review feedback against the code, decide what to accept, and reply to every comment.
+disable-model-invocation: true
 compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent that follows the implement skill from the same plugin, or the fixing skill the user names.
 ---
 
 # Receiving code review
 
 Review feedback is a set of claims to test, not orders to follow. Reviewers are wrong too (bots often), and a wrong suggestion applied without checking is a regression. Check each claim against the code, give each item exactly one verdict, and send only the accepted ones to a fixer. Correctness beats social comfort.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 **You judge; you never fix.** The repository is read-only to you in every mode: no edits, commits, pushes, rebases, merges, approvals, or CI reruns. A fixing skill changes the code and a human merges. Your writes are `resolution-plan.json` and `resolution-report.md` in the repository root, left uncommitted (never in this skill's folder), and, in pipeline and resume modes, thread replies and resolutions through `scripts/post_replies.sh`.
 

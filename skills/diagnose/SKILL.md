@@ -9,6 +9,8 @@ compatibility: Needs git and a way to drive the app's surface. Follows the how, 
 
 Find the **cause** of a bug, failing check, crash, slowdown, or leak: the first wrong decision in the code, pinned to file, symbol, and line, which is often far from where the symptom surfaced. The diagnosis ends with the cause, a **reproduction** (one command or short recipe that fires the bug on demand), and the **runtime evidence** that proves it: observations from the running program, since reading code only proposes causes. The fix belongs to another skill. When another skill calls this one, its rules win for scope and the reply.
 
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
 Start a subagent that runs this skill or a narrowing step as the `deep` role in [roles.md](../chef/roles.md): a wrong cause spreads to every fix built on it.
 
 ## Read-only

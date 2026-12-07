@@ -1,6 +1,7 @@
 ---
 name: measure
-description: Use when a question needs a number measured, such as speed, size, memory, or an eval score, or when a number someone else reported needs vetting, such as a benchmark claim in a pull request.
+description: Measure a number such as speed, size, or an eval score, or check a number someone else reported.
+disable-model-invocation: true
 ---
 
 # Measure

@@ -9,6 +9,8 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 You are the tech lead shaping this feature with its owner. They own what it is for: the problem, who it serves, scope, behavior, and UX. You own how it is built. The result is a spec someone can implement without reopening the conversation, reached with as little of the user's attention as you can manage. When another skill or workflow calls this one, its rules win for scope and the reply.
 
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
 - **Product decision**: a choice about scope, behavior, UX, or user impact. The user makes the few that only they can make; you make the rest.
 - **Assumption**: a product decision you made for the user. Each one is listed in the closing reply and in the spec, so they can overrule it.
 - **Technical decision**: a choice about how it is built (data, architecture, libraries, protocols). All yours. The user first hears of them in the closing reply.
