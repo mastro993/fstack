@@ -4,7 +4,7 @@ Read this before starting a subagent whose role a skill names: it gives the mode
 
 ## Roles
 
-The role key is the JSON key in the map file. The tier says what kind of model fits, on any provider; the defaults are Claude models.
+The role key is the JSON key in the map file. The tier says what kind of model fits, on any provider; the defaults are Claude models, at defaults version 1. A model's family is its vendor: Haiku, Sonnet, Opus, and Fable are all one family, Claude.
 
 | Role | Work | Tier | Default | Step up |
 | --- | --- | --- | --- | --- |
@@ -21,10 +21,11 @@ A call site that says "stepped up" for a case, or a task that meets the Step up 
 
 ## Resolve
 
-1. Read `~/.fstack/map.json`. A role listed under `roles` there wins over the table, and a field the entry leaves out comes from the table's default. A missing file or role takes the table's default. A file that doesn't parse is ignored: use the table, and say so in the reply.
-2. A role the map sets steps up one effort level on its mapped model.
-3. When the harness can't start the resolved model (it isn't offered, its provider isn't signed in or is turned off, or the subagent tool takes no model), start the subagent on your own model, and name the role that fell back in the reply.
-4. Set effort explicitly wherever the tool takes it, since each model has its own default.
+1. Read `~/.fstack/map.json`. A role listed under `roles` there wins over the table, and a field the entry leaves out comes from the table's default. A missing file or role takes the table's default. A file that doesn't parse is ignored: use the table, and say so in the reply. A map whose `version` is missing or below the table's defaults version still applies; say once in the reply that the defaults changed since setup-chef last ran.
+2. A role mapped to `"model": "inherit"` runs on your own model, at the entry's effort or else the role's default effort.
+3. A role the map sets steps up one effort level on its mapped model.
+4. When the harness rejects or can't start the resolved model (it isn't offered, its provider isn't signed in or is turned off, or the subagent tool takes no model), pass that model no more this session. Take the closest model of the same family the harness offers, else your own model, and name the role and the model it ran on in the reply.
+5. Set effort explicitly wherever the tool takes it, since each model has its own default. Effort tops out at `xhigh`.
 
 ## Passing it to the harness
 
@@ -33,17 +34,21 @@ A call site that says "stepped up" for a case, or a task that meets the Step up 
 
 ## Escalate
 
-When a subagent falls short, retry one step at a time: first a fresh agent with a sharper brief, then one effort level up, then the role's step up. Start every role at its resolved model and effort, however hard the task looks; the top tier is reached by escalating.
+When a subagent falls short, retry one step at a time: first a fresh agent with a sharper brief, then one effort level up, then the role's step up. A step past `xhigh` goes to the role's step up instead; with no step up left, stop and report what fell short. Start every role at its resolved model and effort, however hard the task looks; the top tier is reached by escalating.
 
 ## Map file
 
-`~/.fstack/map.json`, written by the setup-chef skill. Each role takes a `model`, an `effort`, and an optional `provider`; with `provider` left out, the model comes from the harness's own provider. This one sends reviews to another provider's model:
+`~/.fstack/map.json`, written by the setup-chef skill. `version` is the defaults version the file was written against. Each role takes a `model` (a model ID, or `inherit` for the caller's own model), an `effort` up to `xhigh`, and an optional `provider`; with `provider` left out, the model comes from the harness's own provider. This one sends reviews to another provider's model and keeps routine steps on the caller's model:
 
 ```json
 {
+  "version": 1,
   "roles": {
     "build": { "model": "claude-sonnet-5-5", "effort": "medium" },
-    "judge": { "model": "northwind-coder-4", "effort": "high", "provider": "northwind" }
+    "judge": { "model": "northwind-coder-4", "effort": "high", "provider": "northwind" },
+    "chore": { "model": "inherit" }
   }
 }
 ```
+
+When a default in the Roles table changes, raise the defaults version named under Roles.
