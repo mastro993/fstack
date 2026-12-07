@@ -19,7 +19,7 @@ The remaining triggers live only here:
 - Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow. Start it with the model and effort [roles.md](roles.md) gives its role.
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
 - A feature idea to shape or spec → **feature-design**. A technical design question (which approach, how to shape the code) → **design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work → **create-issues**.
-- A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run whose decisions the user wants on record and checked → **logbook**. Where the work stands ("where are we", "catch me up") or a status update → **status**.
+- A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run → [unattended.md](unattended.md). Decisions to keep on record, or a logbook to check → **logbook**. Where the work stands ("where are we", "catch me up") or a status update → **status**.
 - The cause of a bug, slowdown, or leak, with no fix asked → **diagnose**. Code no recipe covers → **implement**.
 - Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes verify's verdict for it. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
@@ -62,6 +62,8 @@ Each principle is a file in `references/` holding its rule and a Test. Read ever
 ## Autonomy
 
 **Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Proceed, then present: do the reversible work and show the result instead of asking whether to. Pushing and opening a draft PR proceed when the task asks for a PR or a ship. Otherwise the work ends at the branch.
+
+**Run until done.** When the user says "don't stop" or "run until done", or starts an unattended run, a question only they could answer becomes a decision for the rest of the session: pick the option you can undo, record it as logbook's step 2 says, and keep going. A product decision and a real dead end still wait for the user, as everything under Always pause does.
 
 **Always pause** before merging (only on the user's explicit ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 
