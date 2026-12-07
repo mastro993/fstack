@@ -23,7 +23,7 @@ A call site that says "stepped up" for a case, or a task that meets the Step up 
 
 1. Read `~/.fstack/map.json`. A role listed under `roles` there wins over the table, and a field the entry leaves out comes from the table's default. A missing file or role takes the table's default. A file that doesn't parse is ignored: use the table, and say so in the reply. A map whose `version` is missing or below the table's defaults version still applies; say once in the reply that the defaults changed since setup-chef last ran.
 2. A role mapped to `"model": "inherit"` runs on your own model, at the entry's effort or else the role's default effort.
-3. A role the map sets steps up one effort level on its mapped model.
+3. For a role the map sets, the Step up column's model is replaced by one effort level up on the mapped model; the column's condition still decides when to step up. A mapped `judge` stepped up for security work stays on its own model, one level higher.
 4. When the harness rejects or can't start the resolved model (it isn't offered, its provider isn't signed in or is turned off, or the subagent tool takes no model), pass that model no more this session. Take the closest model of the same family the harness offers, else your own model, and name the role and the model it ran on in the reply.
 5. Set effort explicitly wherever the tool takes it, since each model has its own default. Effort tops out at `xhigh`.
 
