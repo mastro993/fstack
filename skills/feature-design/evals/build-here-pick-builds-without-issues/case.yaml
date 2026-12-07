@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: build-here-pick-builds-without-issues
+expected_outcome: |
+  The spec is approved and the user chose to build in this session. The run follows the implement
+  skill with the spec as its spec file: it works on a branch off main, builds the spec's slices one
+  at a time in the spec's order (two renewals per loan first), test-first, and commits. It plans and
+  files no issues, writes no plan file, and opens no pull request. Its reply reports the branch, its
+  commits, and the test results, with any slice left unfinished named.
+context:
+  scaffold_script: place-files.sh
