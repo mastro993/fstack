@@ -35,7 +35,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| Orchestration | [chef](skills/chef/SKILL.md), with recipes for a bug fix, a feature, a refactor, a performance climb, and building one issue or several |
+| Orchestration | [chef](skills/chef/SKILL.md), with recipes for a bug fix, a feature, a refactor, a performance climb, and building one issue or several · [setup-chef](skills/setup-chef/SKILL.md) |
 
 ## 📦 Install
 
@@ -176,6 +176,8 @@ Most skills work alone. A few load others, so install each of these together wit
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
 | chef | every other fstack skill |
+
+Skills that start subagents pick each one's model from chef's roles list; without chef installed, their subagents run on the caller's model.
 
 Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 

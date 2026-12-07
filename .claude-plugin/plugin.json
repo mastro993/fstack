@@ -37,6 +37,7 @@
     "./skills/receiving-code-review",
     "./skills/resolve-merge-conflicts",
     "./skills/retrospective",
+    "./skills/setup-chef",
     "./skills/spec-review",
     "./skills/status",
     "./skills/tdd",
