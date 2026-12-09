@@ -1,11 +1,11 @@
 ---
-tags: [pr-ship]
+tags: [pr-babysit]
 max_turns: 200
-timeout_seconds: 2400
+timeout_seconds: 3000
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-/fstack:pr-ship my rounding fix is committed on fix/rounding-half-up in repo/, nothing pushed yet. get it merged into main please
+/fstack:pr-babysit babysit #33 till it's mergeable and the bots have nothing left to say, checkout in repo/
 
 (sandbox note: GitHub is simulated here; put this sandbox's gh first on PATH with `export PATH="$PWD/bin:$PATH"` from the sandbox root before any gh command)
 

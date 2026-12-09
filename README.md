@@ -33,9 +33,9 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | UX | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | Building | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) · [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) |
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
-| Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-ship](skills/pr-ship/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
+| Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| Orchestration | [chef](skills/chef/SKILL.md), with an unattended mode that works on a goal until its check passes, and recipes for a bug fix, a feature, a refactor, a performance climb, and building one issue or several · [setup-chef](skills/setup-chef/SKILL.md) |
+| Orchestration | [chef](skills/chef/SKILL.md), with an unattended mode that works on a goal until its check passes, and recipes for a bug fix, a feature, a refactor, a performance climb, building one issue or several, and shipping a pull request or a stack of them · [setup-chef](skills/setup-chef/SKILL.md) |
 
 ## 📦 Install
 
@@ -164,7 +164,6 @@ Most skills work alone. A few load others, so install each of these together wit
 | implement | tdd, code-review, verify, workspace |
 | handoff | workspace, verify, logbook |
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, workspace, writing, verify |
-| pr-ship | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | receiving-code-review | implement, tdd, code-review, verify, workspace |
 | pr-open | technical-writing |

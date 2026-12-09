@@ -2,18 +2,13 @@
  "repo": "acme/widgets",
  "number": 24,
  "title": "Round line totals half-up",
- "body": "",
+ "body": "Line totals now round half-up to cents, so 2.675 rounds to 2.68.",
  "base": "main",
  "head": "fix/rounding-half-up",
  "viewer": "fede",
  "ci_command": "python3 -m unittest discover -s tests -v",
  "ci_delay_seconds": 20,
- "pr_exists": false,
- "head_pushed": false,
  "approval_required": false,
- "merge_methods": [
-  "merge"
- ],
  "bots": [
   {
    "login": "claude",
@@ -35,5 +30,6 @@
  ],
  "reviews": [],
  "threads": [],
- "comments": []
+ "comments": [],
+ "merge_when_ready_after_seconds": 600
 }
