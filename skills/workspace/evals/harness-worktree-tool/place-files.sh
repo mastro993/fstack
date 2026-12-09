@@ -11,7 +11,7 @@ git init -q -b main .
 printf '.remote.git/\n' >> .git/info/exclude
 cp -R "$src/project/." .
 git config user.name Dev; git config user.email dev@example.com
-git add -A; git commit -qm "Daily sales totals"
+git add README.md .gitignore reports tests; git commit -qm "Daily sales totals"
 git remote add origin "$here/.remote.git"; git push -q origin main
 git remote set-head origin main
 mate=$(mktemp -d)
