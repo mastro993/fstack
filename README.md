@@ -167,6 +167,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | receiving-code-review | implement, tdd, code-review, verify, workspace |
 | pr-open | technical-writing |
+| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |
 | diagnose | how, why, measure, spec-review, verify |
