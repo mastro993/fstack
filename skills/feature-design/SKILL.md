@@ -124,7 +124,7 @@ Send one closing reply. It is the first time the user hears the technical side, 
 
 **When the user runs it**, end the reply by asking, through the question tool, how to continue:
 
-1. **Build here**, in this session: work starts now, with this conversation still in context.
+1. **Build here**, from this session: work starts now, with this conversation still in context and each slice built by a fresh subagent.
 2. **Build in a new session** (a new thread or session): work starts clean, from the spec alone.
 3. **Open issues** on GitHub or the project's tracker, to build from later.
 
