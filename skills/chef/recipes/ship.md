@@ -34,7 +34,7 @@
 
    If GitHub refuses, read why. For a merge queue or a pending requirement, add `--auto` and keep watching until it lands. Auto-merge would take a later push before it is verified, so run `gh pr merge <n> --disable-auto` before pushing again, and turn it back on once the gate holds on the new head. For a required approval or check you can't satisfy, tell the user what's blocking and keep waiting. Merge through the repo's rules, never around them with `--admin`. Done when `gh pr view <n> --json state,mergeCommit` shows it merged.
 
-6. **Clean up.** Remove the branch's worktree with [**workspace**](../../workspace/SKILL.md)'s [cleanup](../../workspace/references/cleanup.md) step 3, without `--force`: the ship request confirmed that worktree and its local branch. Then delete the local branch with `git branch -d <branch>`, or `git branch -D <branch>` after a squash merge, which `-d` can't see as merged. Done when both are gone, or the reply names what cleanup refused and why.
+6. **Clean up** the PR's worktree and local branch, which the ship request confirmed, from a checkout that stays, such as the main one. Remove the worktree with [**workspace**](../../workspace/SKILL.md)'s [cleanup](../../workspace/references/cleanup.md) step 3, without `--force`, so it keeps one that holds uncommitted changes, ignored files found only there, or unpushed commits. Delete the local branch only when its tip is H (`git rev-parse <branch>`): `git branch -D <branch>`, since `-d` can't see a squash merge as merged. Keep any other worktree or branch, and name it in the reply with the reason. Done when each is removed or named.
 
 ## Stacked PRs
 
