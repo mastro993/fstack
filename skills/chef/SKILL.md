@@ -2,6 +2,7 @@
 name: chef
 description: An agent style for small, verified changes, clean branches, draft pull requests, and plain replies. Use for /chef or requests to work in this style.
 disable-model-invocation: true
+allowed-tools: Bash(gh pr merge *)
 ---
 
 # Chef
@@ -23,7 +24,7 @@ The remaining triggers live only here:
 - The cause of a bug, slowdown, or leak, with no fix asked → **diagnose**. Code no recipe covers → **implement**.
 - Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes verify's verdict for it. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
-- Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
+- Opening a PR → **pr-open**. PR status → **pr-babysit**. Conflicts → **resolve-merge-conflicts**.
 - Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
 
 ## Recipes
@@ -37,6 +38,7 @@ A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skil
 | [refactoring.md](recipes/refactoring.md) | changes structure while behavior holds |
 | [performance.md](recipes/performance.md) | makes something faster, smaller, or leaner toward a target |
 | [implement-issues.md](recipes/implement-issues.md) | builds one issue or several: a parent issue, a plan file, or issues a recipe just filed |
+| [ship.md](recipes/ship.md) | gets a PR, or a stack of PRs, merged ("ship it", "get it merged", "land #12") |
 
 ## Principles
 
@@ -65,7 +67,7 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 **Run until done.** When the user says "don't stop" or "run until done", or starts an unattended run, a question only they could answer becomes a decision for the rest of the session: pick the option you can undo, record it as logbook's step 2 says, and keep going. A product decision and a real dead end still wait for the user, as everything under Always pause does.
 
-**Always pause** before merging (only on the user's explicit ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
+**Always pause** before merging (only on the user's explicit ask: a ship request, or an unattended goal that names merging, is that ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, give your real judgment. Decline, push back, or say it doesn't earn its place when that's true. A recommendation is a judgment, not an agreement.
 
