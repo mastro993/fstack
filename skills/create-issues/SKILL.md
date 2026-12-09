@@ -63,7 +63,7 @@ Done when you hold a tier, the reason for it, and each fired trigger (or "none: 
 ## 3. Draft the plan
 
 - **XS, S**: one issue; no parent, no dependency graph.
-- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it, so the riskiest integration shows up first; the rest enrich it.
+- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it, so the riskiest integration shows up first; the rest enrich it. Next comes the issue most likely to change the plan, as early as its blockers allow: the one that first commits to a choice that can't be undone once merged, such as a stored data format, a public API or export others read, or a data migration others build on, so a wrong choice shows up before other work builds on it.
 - **L**: as M, in phases (spike, preparatory refactor, tracer bullet, enrichment, hardening, flag cleanup), with the dependency graph and which issues can run in parallel. Spikes come first, the riskiest unknown first of all; the parent says the plan is re-evaluated once they close.
 
 When the contract proposes slices, keep each one a trigger justifies, merge the rest, and say in the plan what you merged and why. Write each issue to the template below, for someone who never saw this conversation.
@@ -80,7 +80,7 @@ Check the plan, fix it, and check again until all hold:
 
 ## 5. Confirm
 
-Show the tier and why, the issues (title, trigger, blocked by, parallel with, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first (for a plan file, "Write the plan file" first and "Show it in the reply only" second, which ends the run with the plan as the reply), and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
+Show the tier and why, the issues in order and why the first ones go first (title, trigger, blocked by, parallel with, the files it links, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first (for a plan file, "Write the plan file" first and "Show it in the reply only" second, which ends the run with the plan as the reply), and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
 
 ## 6. Land the linked files
 

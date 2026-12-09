@@ -35,7 +35,7 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 | Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| Orchestration | [chef](skills/chef/SKILL.md), with an unattended mode that works on a goal until its check passes, and recipes for a bug fix, a feature, a refactor, a performance climb, building one issue or several, and shipping a pull request or a stack of them · [setup-chef](skills/setup-chef/SKILL.md) |
+| Orchestration | [chef](skills/chef/SKILL.md), with an unattended mode that works on a goal until its check passes, and recipes for planning large, cross-cutting, or unattended work before it starts, a bug fix, a feature, a refactor, a performance climb, building one issue or several, and shipping a pull request or a stack of them · [setup-chef](skills/setup-chef/SKILL.md) |
 
 ## 📦 Install
 
