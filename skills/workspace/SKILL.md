@@ -23,7 +23,13 @@ To list, prune, or clean up old worktrees, get disk space back from them, or rem
 
    Done when one case is chosen.
 
-2. **Create.** When reusing, only record the base. Otherwise, name the branch as a calling skill names it, else the way the repo names its branches, and start it from `<start>` with `--no-track`, so a later push can't land on the branch it started from: `git worktree add --no-track -b <branch> <path> <start>`, or `git switch --no-track -c <branch> <start>` in place. Put a worktree in the folder the repo or harness already uses for worktrees (where `git worktree list` shows them, or what the repo's docs say), otherwise in a sibling folder outside the repository; a folder inside the repository only when it's ignored. Record the **base**: the SHA of `<start>` the branch starts from. Done when the branch exists, `git status` is clean, and `git log <start>..HEAD` is empty.
+2. **Create.** When reusing, only record the base. Otherwise, name the branch as a calling skill names it, else the way the repo names its branches, and start it from `<start>` with no upstream, so a later push can't land on the branch it started from:
+
+   - **New worktree for this session**, when the harness has its own tool that makes a worktree and moves the session into it (such as `EnterWorktree`): use that tool, so the harness knows the worktree and can show and clean it up. The tool picks the folder and may pick the branch name and start point, so inside the new worktree rename the branch with `git branch -m <branch>` when its name differs, move it to `<start>` with `git reset --hard <start>` (the branch is new and holds nothing yet), and drop any upstream with `git branch --unset-upstream`.
+   - **Any other new worktree**: `git worktree add --no-track -b <branch> <path> <start>`. Put it in the folder the repo or harness already uses for worktrees (where `git worktree list` shows them, or what the repo's docs say), otherwise in a sibling folder outside the repository; a folder inside the repository only when it's ignored.
+   - **New branch in place**: `git switch --no-track -c <branch> <start>`.
+
+   Record the **base**: the SHA of `<start>` the branch starts from. Done when the branch exists with no upstream, `git status` is clean, and `git log <start>..HEAD` and `git log HEAD..<start>` are both empty.
 
 3. **Set up.** Follow the repo's own setup: its README, contributing guide, agent instructions file, task runner, devcontainer, and the setup steps in CI. Install dependencies with the tool the lockfile names, in its locked mode (`npm ci`, `uv sync --locked`, `cargo fetch --locked`).
 
