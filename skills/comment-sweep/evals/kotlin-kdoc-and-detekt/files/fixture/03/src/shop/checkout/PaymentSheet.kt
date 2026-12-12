@@ -1,4 +1,4 @@
-package com.example.shop.checkout
+package shop.checkout
 
 import android.app.Activity
 import android.content.Context

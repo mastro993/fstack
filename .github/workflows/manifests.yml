@@ -47,6 +47,20 @@ jobs:
           done
           exit $status
 
+  fits-claude-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check no path sits more than 12 folders deep, the most the Claude app installs
+        run: |
+          deep=$(git ls-files | awk -F/ 'NF - 1 > 12')
+          if [ -n "$deep" ]; then
+            echo "$deep" | sed 's/.*/::error file=&::More than 12 folders deep. The Claude app rejects a plugin with any path this deep, and the whole repository is the plugin./'
+            exit 1
+          fi
+
   skills-listed:
     runs-on: ubuntu-latest
     steps:

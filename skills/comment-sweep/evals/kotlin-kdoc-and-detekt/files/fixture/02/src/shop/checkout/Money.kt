@@ -1,4 +1,4 @@
-package com.example.shop.checkout
+package shop.checkout
 
 import java.text.NumberFormat
 import java.util.Currency

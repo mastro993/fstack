@@ -1,4 +1,4 @@
-package com.example.shop.cart
+package shop.cart
 
 /** Reads and updates the signed-in user's cart. */
 interface CartRepository {

@@ -1,12 +1,12 @@
-package com.example.shop.checkout
+package shop.checkout
 
-import com.example.shop.net.HttpClients
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import shop.net.HttpClients
 
 // Paths in CheckoutApi have no leading slash: Retrofit resolves "/checkout/..." against the host
 // root and drops the /v2/ from this base URL.
