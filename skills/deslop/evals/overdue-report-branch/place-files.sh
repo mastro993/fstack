@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-cp -RL "$(dirname "$0")/files/." .
+here="$(dirname "$0")"
+cp -R "$here/files/." .
+cp -R "$here/../order-summary-branch/files/setup-fixture.sh" setup-fixture.sh
 bash ./setup-fixture.sh
