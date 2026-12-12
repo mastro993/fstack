@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".claude-plugin/logo.png" alt="fstack logo: an f-shaped stack of pancakes with butter and syrup" width="200" />
+<img src=".claude-plugin/logo.png" alt="fstack logo: an f-shaped stack of pancakes with butter and syrup" width="220" />
 
 # fstack
 
@@ -10,37 +10,27 @@
 [![Version](https://img.shields.io/badge/version-0.26.0-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-93D3BB?style=flat-square)](LICENSE)
 
+<sub>Claude Code · Codex · GitHub Copilot · Gemini CLI · Qwen Code · Factory Droid · Kiro · Pi · oh-my-pi · <a href="#-install">and more</a></sub>
+
+<br />
+
+[**Quick start**](#-quick-start) &nbsp;·&nbsp; [**Skills**](#-skills) &nbsp;·&nbsp; [**Install**](#-install) &nbsp;·&nbsp; [**Inspiration**](#-inspiration)
+
 </div>
 
 ---
 
-## 📑 Contents
-
-- [What it is](#-what-it-is)
-- [Skills](#-skills)
-- [Install](#-install)
-- [License](#-license)
-
 ## 🥞 What it is
 
-fstack turns everyday engineering workflows into skills your coding agent runs end to end. Ask in plain words and the agent follows the same proven steps every time, coming back to you only for the decisions that are yours to make.
+fstack turns everyday engineering workflows into skills your coding agent runs end to end.
 
-## 🧈 Skills
+| 💬 Ask in plain words | 🔁 Same steps every time | 🙋 Your calls stay yours |
+| --- | --- | --- |
+| Describe the task the way you would to a teammate. | Each skill follows one written procedure, start to finish. | The agent comes back to you only for the decisions that are yours to make. |
 
-| Area | Skills |
-| --- | --- |
-| Planning | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
-| UX | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
-| Building | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) · [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) |
-| Code quality | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
-| Pull requests | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
-| Writing | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| Orchestration | [chef](skills/chef/SKILL.md), with an unattended mode that works on a goal until its check passes, and recipes for planning large, cross-cutting, or unattended work before it starts, a bug fix, a feature, a refactor, a performance climb, building one issue or several, and shipping a pull request or a stack of them · [setup-chef](skills/setup-chef/SKILL.md) |
+## 🍯 Quick start
 
-## 📦 Install
-
-<details>
-<summary><b>Claude Code</b></summary>
+To install fstack in Claude Code, run the following command:
 
 ```text
 /plugin install fstack --marketplace mastro993/fstack
@@ -56,7 +46,32 @@ fstack turns everyday engineering workflows into skills your coding agent runs e
 
 </details>
 
-</details>
+A skill runs only when you call it. Call one by name, or hand the whole task to chef and let it pick the skills:
+
+```text
+/fstack:clarify add a dark mode toggle to the settings page
+/fstack:chef fix the flaky checkout test
+```
+
+For other agents, see [Install](#-install).
+
+## 🧈 Skills
+
+The following table groups the 33 skills by the part of the work they cover:
+
+| Area | Skills |
+| --- | --- |
+| 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
+| 🎨 **UX** | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
+| 🔨 **Building** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) · [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) |
+| 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
+| 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
+| ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
+| 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) |
+
+## 📦 Install
+
+Open the section for your agent.
 
 <details>
 <summary><b>GitHub Copilot</b></summary>
@@ -183,6 +198,17 @@ Skills that end by offering a next step, such as opening issues or building from
 
 </details>
 
-## 📄 License
+## 💛 Inspiration
 
-[MIT](LICENSE) © Federico Mastrini
+fstack grew from ideas in two other skill collections. Thank you to their authors:
+
+- [Matt Pocock's skills](https://github.com/mattpocock/skills)
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+
+---
+
+<div align="center">
+
+<sub>Released under the [MIT License](LICENSE) © Federico Mastrini · Made with 🥞</sub>
+
+</div>
