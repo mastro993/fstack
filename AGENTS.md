@@ -18,3 +18,5 @@ Who calls whom:
 The whole repository ships as the plugin, evals included, and the Claude app rejects a plugin with any path more than 12 folders deep. Eval fixtures keep source roots short (`src/shop/...`, not `src/main/kotlin/com/example/shop/...`) to stay inside that limit.
 
 The Claude app also rejects a plugin that contains any symlink. An eval case that reuses another case's files (a `gh` stub, `lib.sh`, a fixture) commits its own copy instead of linking to it.
+
+The Claude app loads every `SKILL.md` in the plugin as an fstack skill, so the only ones committed are `skills/<name>/SKILL.md` and `.claude/skills/<name>/SKILL.md`. An eval fixture that holds a sample skill commits it as `SKILL.fixture.md`, and the case's `place-files.sh` renames it to `SKILL.md` before anything else uses it.
