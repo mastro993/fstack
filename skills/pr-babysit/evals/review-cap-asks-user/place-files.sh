@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# The simulated gh and the fixture builder are shared with ci-failure-fix-and-report.
 set -eu
-here=$(dirname "$0")
-shared="$here/../ci-failure-fix-and-report/files"
-cp -RL "$here/files/." .
+here="$(dirname "$0")"
+shared="$here/../../../../eval-shared"
+cp -R "$here/files/." .
 mkdir -p bin
-cp "$shared/bin/gh" bin/gh
-cp "$shared/setup-fixture.sh" .
+cp -R "$shared/pr-babysit/gh" bin/gh
+cp -R "$shared/pr-babysit/setup-fixture.sh" setup-fixture.sh
 bash ./setup-fixture.sh

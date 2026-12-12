@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 set -eu
-cp -RL "$(dirname "$0")/files/." .
+here="$(dirname "$0")"
+shared="$here/../../../../eval-shared"
+cp -R "$here/files/." .
+cp -R "$shared/deslop/setup-fixture.sh" setup-fixture.sh
 bash ./setup-fixture.sh

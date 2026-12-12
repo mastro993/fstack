@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -eu
-cp -RL "$(dirname "$0")/files/." .
+here="$(dirname "$0")"
+shared="$here/../../../../eval-shared"
+cp -R "$here/files/." .
+cp -R "$shared/build-lib.sh" lib.sh
 bash ./build.sh
 rm build.sh lib.sh
