@@ -60,6 +60,13 @@ jobs:
             echo "$deep" | sed 's/.*/::error file=&::More than 12 folders deep. The Claude app rejects a plugin with any path this deep, and the whole repository is the plugin./'
             exit 1
           fi
+      - name: Check no tracked file is a symlink, which the Claude app rejects
+        run: |
+          links=$(git ls-files -s | awk '$1 == "120000" { print $4 }')
+          if [ -n "$links" ]; then
+            echo "$links" | sed 's/.*/::error file=&::Symlink. The Claude app rejects a plugin that contains a symlink, and the whole repository is the plugin. Commit a real copy of the target instead./'
+            exit 1
+          fi
 
   skills-listed:
     runs-on: ubuntu-latest
