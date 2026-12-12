@@ -62,9 +62,16 @@ jobs:
           fi
       - name: Check no tracked file is a symlink, which the Claude app rejects
         run: |
-          links=$(git ls-files -s | awk -F'\t' '$1 ~ /^120000 / { print $2 }')
+          links=$(git ls-files -s | awk '$1 == "120000"' | cut -f2)
           if [ -n "$links" ]; then
-            echo "$links" | sed 's/.*/::error file=&::Symlink. The Claude app rejects a plugin that contains a symlink, and the whole repository is the plugin. Put the target in the eval-shared folder and copy it in place-files.sh, or commit a real copy./'
+            echo "$links" | sed 's/.*/::error file=&::Symbolic link. The Claude app rejects a plugin that contains a symlink, and the whole repository is the plugin. Put the target in the eval-shared folder and copy it in place-files.sh, or commit a real copy./'
+            exit 1
+          fi
+      - name: Check every SKILL.md is a real skill, since the Claude app loads them all
+        run: |
+          stray=$(git ls-files | grep -E '(^|/)SKILL\.md$' | grep -vE '^(\.claude/)?skills/[^/]+/SKILL\.md$' || true)
+          if [ -n "$stray" ]; then
+            echo "$stray" | sed 's/.*/::error file=&::The Claude app loads every SKILL.md in the plugin as an fstack skill, and the whole repository is the plugin. Commit a fixture skill as SKILL.fixture.md and rename it to SKILL.md in its place-files.sh./'
             exit 1
           fi
 
