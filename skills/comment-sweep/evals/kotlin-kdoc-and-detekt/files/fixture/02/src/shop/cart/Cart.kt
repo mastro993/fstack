@@ -1,4 +1,4 @@
-package com.example.shop.cart
+package shop.cart
 
 /**
  * A shopping cart. Every price in it is in minor units (cents) of [currency].

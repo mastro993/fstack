@@ -1,9 +1,9 @@
-package com.example.shop.checkout
+package shop.checkout
 
-import com.example.shop.cart.Cart
-import com.example.shop.cart.CartRepository
 import java.io.IOException
 import retrofit2.HttpException
+import shop.cart.Cart
+import shop.cart.CartRepository
 
 /**
  * Places orders for the signed-in user's cart, and clears the cart once an order goes through.

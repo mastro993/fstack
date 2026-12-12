@@ -1,4 +1,4 @@
-package com.example.shop.net
+package shop.net
 
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient

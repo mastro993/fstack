@@ -1,6 +1,6 @@
 @file:Suppress("FunctionNaming")
 
-package com.example.shop.checkout
+package shop.checkout
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.* // ktlint-disable no-wildcard-imports
