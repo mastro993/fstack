@@ -15,4 +15,4 @@ Who calls whom:
 
 ## Packaging
 
-The whole repository ships as the plugin, evals included, and the Claude app rejects a plugin with any path more than 12 folders deep or any symlink. Eval fixtures keep source roots short (`src/shop/...`, not `src/main/kotlin/com/example/shop/...`) to stay inside the depth limit. A case that reuses another case's files (a `gh` stub, `lib.sh`, a fixture) copies them from that case in its `place-files.sh`, such as `cp -R "$here/../pr-spec-and-rules/files/lib.sh" lib.sh`.
+The whole repository ships as the plugin, evals included, and the Claude app rejects a plugin with any path more than 12 folders deep or any symlink. Eval fixtures keep source roots short (`src/shop/...`, not `src/main/kotlin/com/example/shop/...`) to stay inside the depth limit. A file several eval cases use (a `gh` stub, `lib.sh`, a fixture) lives in `eval-shared/`, and each case's `place-files.sh` copies it from there: `shared="$here/../../../../eval-shared"`, then `cp -R "$shared/code-review/lib.sh" lib.sh`.
