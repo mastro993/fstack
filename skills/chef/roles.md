@@ -6,7 +6,7 @@ Read this before starting a subagent: it says when one is worth starting, the mo
 
 A subagent re-reads everything it needs, and its report drops detail on the way back. Start one only for one of these reasons:
 
-- **Independence**: it checks or reviews work you wrote, and a checker that shares your reasoning shares your blind spots.
+- **Independence**: it checks work it didn't write, yours or another agent's, or carries out a plan apart from the reasoning that made it. An agent that shares that reasoning shares its blind spots.
 - **Parallel**: independent pieces of work run at the same time.
 - **Model**: the role resolves, as [Resolve](#resolve) says, to a model other than the one you run on.
 - **Room**: long logs, wide searches, or big files whose summary is all you need stay out of your context.
