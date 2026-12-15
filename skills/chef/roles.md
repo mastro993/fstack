@@ -8,10 +8,10 @@ A subagent re-reads everything it needs, and its report drops detail on the way 
 
 - **Independence**: it checks work it didn't write, yours or another agent's, or carries out a plan apart from the reasoning that made it. An agent that shares that reasoning shares its blind spots.
 - **Parallel**: independent pieces of work run at the same time.
-- **Model**: the role resolves, as [Resolve](#resolve) says, to a model other than the one you run on.
+- **Model**: the role resolves, as [Resolve](#resolve) says, to a model other than the one you run on, or to an effort above yours.
 - **Room**: long logs, wide searches, or big files whose summary is all you need stay out of your context.
 
-When none holds, do the work in your own session.
+When none holds, do the work in your own session. A retry, or a fix whose builder is gone, keeps the reason its first agent started for.
 
 ## Roles
 
