@@ -2,7 +2,7 @@
 name: how
 description: Explain how part of a codebase works, or where new code should live.
 disable-model-invocation: true
-compatibility: Hands "why is it like this" questions to the why skill. Explores in a read-only subagent when the harness has one and the answer spans many files or needs another model, else explores itself.
+compatibility: Hands "why is it like this" questions to the why skill. Explores in a read-only subagent when the harness has one and the answer spans more than a few files or needs another model, else explores itself.
 ---
 
 # How
