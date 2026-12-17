@@ -17,7 +17,8 @@
 
 4. **Gate.** After `git fetch`, check every item on the same head H:
    - `python3 ../../pr-babysit/scripts/pr_watch.py snapshot <n>` prints `READY: yes`. On a repo with no CI at all, set aside its `no checks reported yet` blocker.
-   - **Approval**: `reviewDecision` is `APPROVED`. When it is empty because the repo requires no review (a solo maintainer can't approve their own PR), the latest review round on H is clean with no bot review pending, and that stands in for approval. With no automated reviewer and no required review, the checks alone stand in.
+   - **Bot reviews**, on a repo with automated reviewers: each one has reviewed H, with none pending, and the latest round on H is clean, as pr-babysit's Review rounds section says. It applies even when a human approved. A bot that stays silent or hits its usage limit holds the merge until its review of H lands or the user says to merge without it.
+   - **Approval**: `reviewDecision` is `APPROVED`. When it is empty because the repo requires no review (a solo maintainer can't approve their own PR), the clean round on H stands in for approval. With no automated reviewer and no required review, the checks alone stand in.
    - verify's verdict on H is verified.
    - H contains current trunk: `git merge-base --is-ancestor origin/<default> H` succeeds. Otherwise update the branch as pr-babysit's Base moved says.
    - H is still the PR's head: `gh pr view <n> --json headRefOid -q .headRefOid`.
