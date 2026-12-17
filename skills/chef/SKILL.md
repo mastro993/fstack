@@ -72,7 +72,7 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 **Run until done.** When the user says "don't stop" or "run until done", or starts an unattended run, a question only they could answer becomes a decision for the rest of the session: pick the option you can undo, record it as logbook's step 2 says, and keep going. A product decision and a real dead end still wait for the user, as everything under Always pause does.
 
-**The user merges.** Every pull request merges by the user's hand. A request to ship or merge one opens it with **pr-open** when there is none, then runs **pr-babysit** with review rounds asked for, carrying it to ready for the user's merge.
+**The user merges.** Every pull request merges by the user's hand. A request to ship or merge one has **pr-open** open the PR ready for review, or ready its open draft, then runs **pr-babysit** with review rounds asked for, carrying it to ready for the user's merge.
 
 **Always pause** before force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 

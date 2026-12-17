@@ -1,6 +1,6 @@
 ---
 name: pr-babysit
-description: Watch a pull request through CI, review, and merge, fixing what blocks it until it is ready.
+description: Watch a pull request through CI and review until the user merges it, fixing what blocks it on the way.
 disable-model-invocation: true
 compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts and receiving-code-review skills from the same plugin.
 ---
@@ -30,7 +30,7 @@ Fix failures as you normally would, minding these:
 - **CI.** Fetch a failed run's logs once (`gh run view <id> --log-failed`) and work from that output; to look over many runs or checks, use one `gh run list` or `gh pr checks` call with `--json` and only the fields you need. A failure that also happens on the base branch isn't this PR's to fix: report it. Infra failures (runner lost, network timeouts) get one `gh run rerun <id> --failed`. Stop and ask after two failed attempts at the same check.
 - **Commits.** Stage only the files you changed (`git add <paths>`): tests and builds leave artifacts like `__pycache__/` that a broad add pushes into the PR for good. Never force-push a shared branch.
 - **Re-review.** Once every thread from a human reviewer has a reply, `gh pr edit <n> --add-reviewer <login>`; hold off while a needs-human or clarify item of theirs still waits on the user.
-- **Merging.** Only if the user asked. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
+- **Merging.** The user merges, even when they ask you to: tell them the PR is ready and leave the merge to them. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
 
 After each push, tell the user in a line what changed, then go back to waiting.
 
