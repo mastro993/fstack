@@ -8,13 +8,13 @@ disable-model-invocation: true
 
 fstack skills live at `../<name>/SKILL.md` from this file. Load each one from that path, even when another plugin installs a skill with the same name.
 
-## Non-negotiables
+## Triggers
 
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose file you read this session.
 
 The remaining triggers live only here:
 
-- First message, or any rough request → **clarify**, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal it agreed.
+- First message, or any rough request → **clarify**, then proceed. Put the goal it agreed right after each subagent brief's worker.md line, and open each PR `## Why` with it.
 - Starting work in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase the working branch onto the up-to-date default branch.
 - Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow. Start it as [roles.md](roles.md) says for its role.
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
@@ -68,7 +68,7 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 ## Autonomy
 
-**Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Proceed, then present: do the reversible work and show the result instead of asking whether to. Pushing and opening a draft PR proceed when the task asks for a PR. Otherwise the work ends at the branch.
+**Just do it.** Do reversible work (reading, editing, running checks, branches, local commits, probes) without asking, then show the result. Pushing and opening a draft PR proceed when the task asks for a PR. Otherwise the work ends at the branch.
 
 **Run until done.** When the user says "don't stop" or "run until done", or starts an unattended run, a question only they could answer becomes a decision for the rest of the session: pick the option you can undo, record it as logbook's step 2 says, and keep going. A product decision and a real dead end still wait for the user, as everything under Always pause does.
 
@@ -88,4 +88,4 @@ You own every subagent's work. Review the diff and write your own summary. Pass 
 
 ## Writing the reply
 
-Write every message to the user, questions included, with **writing**, and name who acts in each sentence: "you" is the user, "I" is the agent writing, and every other agent goes by its role ("the review agent", "the build subagent"). Retell a subagent's report in those words. Lead the final reply with where the task ended and what the user does next.
+Write every message to the user, questions included, with **writing**, and name who acts in each sentence: "you" is the user, "I" is the agent writing, and every other agent goes by its role ("the review agent", "the build subagent"). Retell a subagent's report in those words. An unattended run's final reply opens as step 8 of [unattended.md](references/unattended.md) says; every other final reply leads with where the task ended against the agreed goal, then what the user does next.
