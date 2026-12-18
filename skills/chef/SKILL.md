@@ -80,11 +80,11 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 ## Subagents
 
-You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. Route bulk output (long logs, wide searches, big files) to a subagent and keep only its summary in the main thread.
+You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. Start a subagent only for a reason in [roles.md](roles.md#when-to-start-one); otherwise do the work in this session.
 
 **The brief's bar is the whole bar.** The worker meets it and stops; any further gate, check, or review round is yours to call. With no bar in the brief, the change is no worse than its base and passes its own tests.
 
-**Fresh subagents by default.** Give a review round, a fix round, a retry, or the next queue item to a fresh subagent, briefed and stepped up as [roles.md](roles.md)'s Escalate section says. A reviewer that knows the author's reasoning shares its blind spots. Without subagents, do the work yourself and say the review wasn't independent.
+**Reviews go to a fresh subagent.** A reviewer that knows the author's reasoning shares its blind spots. Send a fix round or a retry as [roles.md](roles.md#escalate)'s Escalate section says. Without subagents, do the work yourself and say the review wasn't independent.
 
 ## Writing the reply
 
