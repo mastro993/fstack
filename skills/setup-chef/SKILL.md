@@ -20,7 +20,6 @@ Map each [role](../chef/roles.md) to a model this harness can start, in a budget
 
 2. **Read the current state:**
    - the fstack roles block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex), and in the project's AGENTS.md and CLAUDE.md;
-   - whether `~/.fstack/map.json` exists;
    - where `CLAUDE_CODE_EFFORT_LEVEL` is set: the shell environment, the `env` block of `~/.claude/settings.json`, and the project's `.claude/settings.json` and `.claude/settings.local.json`.
 
    Done when every file and setting above is checked.
@@ -49,5 +48,4 @@ Map each [role](../chef/roles.md) to a model this harness can start, in a budget
    - the unmapped roles, which run on the session's model;
    - that the block applies to new sessions;
    - that each harness reads its own user-level file, as Claude Code and Codex do, so running setup-chef there writes that harness's block;
-   - when `~/.fstack/map.json` exists, that nothing reads it anymore and the user can delete it;
    - when `CLAUDE_CODE_EFFORT_LEVEL` is set, where, and that it overrides every role's effort in Claude Code until the user removes it.
