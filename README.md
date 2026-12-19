@@ -69,6 +69,24 @@ The following table groups the 33 skills by the part of the work they cover:
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
 | 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) |
 
+## 🧂 Subagent models
+
+Skills that start subagents ask for each one by role: MECHANICAL, BUILD, REVIEW, PROSE, or DEEP. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none.
+
+To map roles, add this block to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
+
+```markdown
+<!-- fstack roles -->
+## fstack roles
+- MECHANICAL: claude-haiku-5-5:medium
+- BUILD: claude-sonnet-5-5:medium
+- REVIEW: northwind/coder-4:high
+- DEEP: claude-opus-5-5:high
+<!-- /fstack roles -->
+```
+
+Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family.
+
 ## 📦 Install
 
 Open the section for your agent.
@@ -192,7 +210,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | verification-skill | writing-for-agents (installed separately) |
 | chef | every other fstack skill |
 
-Skills that start subagents pick each one's model from chef's roles list; without chef installed, their subagents run on the caller's model.
+Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on the caller's model.
 
 Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 
