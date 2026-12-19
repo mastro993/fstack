@@ -1,23 +1,23 @@
 ---
-name: arena
+name: round-table
 description: Get a design, plan, document, or code change right when a single attempt could lock in the wrong shape.
 disable-model-invocation: true
 compatibility: Needs subagents, and works best with models from more than one family mapped to PANEL in the fstack roles block. Uses the workspace skill from the same plugin when the result is code.
 ---
 
-# Arena
+# Round table
 
-Several **candidates** attempt the same task at once, one per [PANEL](../chef/roles.md) seat. **Judges** score them blind, across model families where the seats allow, against **criteria** the candidates never see. You pick the strongest candidate as the **base** and **graft** onto it the best ideas of the rest, so the **result** reads as one design. Arena ends at the result and its note: checking the result belongs to whoever called arena. When another skill calls this one, its brief is the task, its constraints seed the criteria, and its rules win for the reply.
+Several **candidates** attempt the same task at once, one per [PANEL](../chef/roles.md) seat. **Judges** score them blind, across model families where the seats allow, against **criteria** the candidates never see. You pick the strongest candidate as the **base** and **graft** onto it the best ideas of the rest, so the **result** reads as one design. The round table ends at the result and its note: checking the result belongs to whoever called the round table. When another skill calls this one, its brief is the task, its constraints seed the criteria, and its rules win for the reply.
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Without subagents, say the arena needs them and stop.
+Without subagents, say the round table needs them and stop.
 
 ## Steps
 
 1. **Frame.**
    - Name what each candidate produces, such as a doc or a branch, and where the result goes: the location the task names, else the base's place.
-   - Write 3 to 6 criteria for success on this task, each one a judge can mark pass, partial, or fail from a candidate's work with evidence. Save them as `criteria.md` in an arena folder made with `mktemp -d`; only you and the judges read it.
+   - Write 3 to 6 criteria for success on this task, each one a judge can mark pass, partial, or fail from a candidate's work with evidence. Save them as `criteria.md` in a round-table folder made with `mktemp -d`; only you and the judges read it.
    - Read the seats from the PANEL line as roles.md says, including a PANEL with no line and a seat whose model the harness can't start. A seat's family is the family of the model it actually runs on.
    - Give each candidate its own place to work: a worktree made as the Parallel agents section of the workspace skill says when the result is code, else its own folder made with `mktemp -d`.
 
@@ -34,7 +34,7 @@ Without subagents, say the arena needs them and stop.
 
    A seat that fails or returns no result drops out. Go on while at least two candidates remain; with fewer, stop and report what each seat returned. Done when every seat has returned its result and rationale, or dropped out.
 
-3. **Cross-judge.** Copy each candidate's result (its diff, for code) and rationale into the arena folder under a neutral label (A, B, C), with every model and vendor name removed, and keep the label-to-seat map to yourself.
+3. **Cross-judge.** Copy each candidate's result (its diff, for code) and rationale into the round-table folder under a neutral label (A, B, C), with every model and vendor name removed, and keep the label-to-seat map to yourself.
    - When the candidates span two or more families, start one fresh judge per family in one message, on the model of that family's first seat. Each judge gets only the candidates from the other families.
    - When every candidate is one family, start one fresh judge on the first seat's model to score every candidate. The judging wasn't cross-family, and the reply says so.
 
@@ -42,8 +42,8 @@ Without subagents, say the arena needs them and stop.
 
    ```text
    You are a judge. Read-only: change no file.
-   Task: <the task>. Criteria: <arena folder>/criteria.md.
-   Candidates: <arena folder>/<label>[, ...], each holding a result and its rationale.
+   Task: <the task>. Criteria: <round-table folder>/criteria.md.
+   Candidates: <round-table folder>/<label>[, ...], each holding a result and its rationale.
    Score every candidate on every criterion as pass, partial, or fail, quoting the candidate as evidence. Then recommend one candidate as the base to build on, and say why.
    ```
 

@@ -22,7 +22,7 @@ When none holds, do the work in your own session. A retry, or a fix whose builde
 | REVIEW | Running the real check and reporting pass, fail, or inconclusive with evidence; vetting measured numbers; review and triage: finding what's wrong, sorting review comments |
 | PROSE | Text a person reads: maps, PR text, status reports, rewrites |
 | DEEP | Analysis whose mistakes spread downstream (root causes, plans, briefs), and generative work with no single right answer (design options, new rules and skills) |
-| PANEL | The seats of an arena: several agents attempt the same task, one per seat, and judge each other's results across model families |
+| PANEL | The seats of a round table: several agents attempt the same task, one per seat, and judge each other's results across model families |
 
 ## Roles block
 
@@ -41,7 +41,7 @@ The user maps roles in an AGENTS.md or CLAUDE.md, user-level or project-level, w
 
 Find the block by its markers, or by its `## fstack roles` heading where the harness hides HTML comments. A line with no provider takes the harness's own provider; a line with no effort passes no effort. Here PROSE has no line, so it runs on your own model.
 
-PANEL takes a comma-separated list, one seat per entry; with no line, it is three seats on your own model. A seat's **family** is its model's vendor, read from the provider, or from the model name when the line has no provider: Haiku, Sonnet, Opus, and Fable are all one family, Claude.
+PANEL takes a comma-separated list, one seat per entry; with no line, it is three seats on your own model. A seat whose model the harness can't start runs on your own model, as step 4 of [Resolve](#resolve) says, and the other seats keep theirs. A model's **family** is its vendor, read from the provider its entry names, else from the model name: Haiku, Sonnet, Opus, and Fable are all one family, Claude.
 
 ## Resolve
 

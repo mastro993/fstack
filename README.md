@@ -67,7 +67,7 @@ The following table groups the 34 skills by the part of the work they cover:
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [arena](skills/arena/SKILL.md) |
+| 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [round-table](skills/round-table/SKILL.md) |
 
 ## 🧂 Subagent models
 
@@ -86,7 +86,7 @@ To map roles, run `/fstack:setup-chef`. It lists the models your agent can start
 <!-- /fstack roles -->
 ```
 
-Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family. PANEL takes a list, one model per seat, for the [arena](skills/arena/SKILL.md) skill; seats from different families judge each other's work.
+Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family. PANEL takes a list, one model per seat, for the [round-table](skills/round-table/SKILL.md) skill; seats from different families judge each other's work.
 
 ## 📦 Install
 
@@ -205,11 +205,11 @@ Most skills work alone. A few load others, so install each of these together wit
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |
 | diagnose | how, why, measure, spec-review, verify |
-| design | how, domain-driven-design, spec-review, measure, feature-design, arena, workspace |
+| design | how, domain-driven-design, spec-review, measure, feature-design, round-table, workspace |
 | feature-design | how, design, domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
-| arena | workspace |
+| round-table | workspace |
 | chef | every other fstack skill |
 
 Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on the caller's model.
