@@ -35,7 +35,7 @@ Map each [role](../chef/roles.md) to a model this harness can start, in a budget
 4. **Propose** a model and effort for each role from the budget and the inventory:
    - Effort at `xhigh` or below.
    - REVIEW from another family than BUILD's when one is reachable: skills don't ask for that, so this mapping is where cross-family review comes from.
-   - PANEL: three seats on the tier the budget gives DEEP, leaving room for one dropout. Take one per reachable family first and the rest from the family with the strongest model at that tier. With one family reachable, say the arena's judging won't be cross-family.
+   - PANEL: three seats on the tier the budget gives DEEP, leaving room for one dropout. Take one per reachable family first and the rest from the family with the strongest model at that tier. With one family reachable, say the round table's judging won't be cross-family.
    - A role can stay unmapped to run on the session's own model; say which and why.
 
    Show a table of Role, Model, Effort, and Why, and name the file: the user-level file from step 2, or the project's file when the user picks it, saying that everyone who clones the repo shares it. The project's file is its AGENTS.md, or its CLAUDE.md when there is no AGENTS.md or this harness skips it: Claude Code skips an AGENTS.md beside a CLAUDE.md that doesn't import it.
