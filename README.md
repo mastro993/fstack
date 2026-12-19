@@ -57,7 +57,7 @@ For other agents, see [Install](#-install).
 
 ## 🧈 Skills
 
-The following table groups the 33 skills by the part of the work they cover:
+The following table groups the 34 skills by the part of the work they cover:
 
 | Area | Skills |
 | --- | --- |
@@ -67,11 +67,11 @@ The following table groups the 33 skills by the part of the work they cover:
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
-| 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) |
+| 👩‍🍳 **Orchestration** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [arena](skills/arena/SKILL.md) |
 
 ## 🧂 Subagent models
 
-Skills that start subagents ask for each one by role: MECHANICAL, BUILD, REVIEW, PROSE, or DEEP. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none.
+Skills that start subagents ask for each one by role: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none.
 
 To map roles, add this block to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
 
@@ -82,10 +82,11 @@ To map roles, add this block to an AGENTS.md or CLAUDE.md, your own or the proje
 - BUILD: claude-sonnet-5-5:medium
 - REVIEW: northwind/coder-4:high
 - DEEP: claude-opus-5-5:high
+- PANEL: claude-opus-5-5:high, northwind/coder-4:high
 <!-- /fstack roles -->
 ```
 
-Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family.
+Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family. PANEL takes a list, one model per seat, for the [arena](skills/arena/SKILL.md) skill; seats from different families judge each other's work.
 
 ## 📦 Install
 
@@ -204,10 +205,11 @@ Most skills work alone. A few load others, so install each of these together wit
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |
 | diagnose | how, why, measure, spec-review, verify |
-| design | how, domain-driven-design, spec-review, measure, feature-design |
+| design | how, domain-driven-design, spec-review, measure, feature-design, arena, workspace |
 | feature-design | how, design, domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents (installed separately) |
+| arena | workspace |
 | chef | every other fstack skill |
 
 Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on the caller's model.

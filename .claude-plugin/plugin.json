@@ -15,6 +15,7 @@
     "workflow"
   ],
   "skills": [
+    "./skills/arena",
     "./skills/chef",
     "./skills/clarify",
     "./skills/code-review",
