@@ -23,7 +23,7 @@ Without subagents, say the round table needs them and stop.
 
    Done when `criteria.md` holds 3 to 6 criteria, and every seat has a model, a family, and a place to work.
 
-2. **Fan out.** Start every seat in one message, each with this brief and nothing more:
+2. **Fan out.** Start every seat in one message with the brief below. Seats here and judges in step 3 get their brief and nothing more, under any first line your rules put at the top of every kickoff, such as chef's `worker.md` line; that line reads the same for everyone, so the candidates stay independent.
 
    ```text
    <the task in the user's or caller's words, with any location it names for the result swapped for this candidate's place>
