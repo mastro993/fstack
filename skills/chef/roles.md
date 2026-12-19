@@ -41,7 +41,7 @@ The user maps roles in an AGENTS.md or CLAUDE.md, user-level or project-level, w
 
 Find the block by its markers, or by its `## fstack roles` heading where the harness hides HTML comments. A line with no provider takes the harness's own provider; a line with no effort passes no effort. Here PROSE has no line, so it runs on your own model.
 
-PANEL takes a comma-separated list, one seat per entry; with no line, it is three seats on your own model. A seat whose model the harness can't start runs on your own model, as step 4 of [Resolve](#resolve) says, and the other seats keep theirs. A model's **family** is its vendor, read from the provider its entry names, else from the model name: Haiku, Sonnet, Opus, and Fable are all one family, Claude.
+PANEL takes a comma-separated list, one seat per entry; with no line, it is three seats on your own model. A seat whose model the harness can't start runs on your own model, as step 4 of [Resolve](#resolve) says, and the other seats keep theirs. A model's **family** is the vendor that made it, read from the model name, or from the provider when the name leaves the maker out, as in `northwind/coder-4`. Haiku, Sonnet, Opus, and Fable are all one family, Claude, whichever provider serves them: through a router that serves many vendors, `relay/claude-haiku-5-5` is Claude and `relay/northwind/coder-4` is northwind.
 
 ## Resolve
 
