@@ -80,7 +80,20 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 ## Subagents
 
-You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. [roles.md](roles.md) says when a task runs in a subagent, and on which model.
+You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context.
+
+**Roles.** The fstack roles block in your context maps each role to a model. A project-level line beats a user-level line; a role with no line runs on your own model.
+
+| Role | Work |
+| --- | --- |
+| MECHANICAL | Scripted steps, and read-only search and digest |
+| BUILD | Code changes against a clear spec |
+| REVIEW | Running the real check, review, and triage |
+| PROSE | Text a person reads |
+| DEEP | Root causes, plans, design options, new rules and skills |
+| PANEL | The seats of a round table |
+
+When a task or recipe step matches a role whose line names a model other than yours or a higher effort, start a subagent on that model to do it, following the skill the step names. Also start one for a review of work you wrote, for parallel work, or for output that would flood your context. Otherwise do the work yourself.
 
 **The brief's bar is the whole bar.** The worker meets it and stops; any further gate, check, or review round is yours to call. With no bar in the brief, the change is no worse than its base and passes its own tests.
 
