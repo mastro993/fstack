@@ -73,7 +73,7 @@ The following table groups the 34 skills by the part of the work they cover:
 
 Skills that start subagents ask for each one by role: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none.
 
-To map roles, run `/fstack:setup-chef`. It lists the models your agent can start, asks for a low, balanced, or high budget, proposes a model for each role, and writes the block once you confirm. You can also add the block by hand to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
+To map roles, run `/fstack:setup-chef`. It lists the models your agent can start, proposes for each role the model best at its work, asks for a low, balanced, or high budget that sets how much effort each role spends, and writes the block once you confirm. Inside a project without a verification skill, it then offers to create one with verification-skill. You can also add the block by hand to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
 
 ```markdown
 <!-- fstack roles -->
