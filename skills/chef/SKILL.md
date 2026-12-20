@@ -15,6 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message, or any rough request → **clarify**, then proceed. Put the goal it agreed right after each subagent brief's worker.md line, and open each PR `## Why` with it.
+- No fstack roles block in your context, or one without its rule line → once per session, before starting work, ask the user to run `/fstack:setup-chef`; if they'd rather go on, run every role on your own model.
 - Starting work in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase the working branch onto the up-to-date default branch.
 - Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow.
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
