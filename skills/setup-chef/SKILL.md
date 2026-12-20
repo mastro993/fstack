@@ -1,6 +1,6 @@
 ---
 name: setup-chef
-description: Choose the model and effort each fstack subagent role runs on, and save them to AGENTS.md or CLAUDE.md.
+description: Choose the model and effort each fstack subagent role runs on, save them to AGENTS.md or CLAUDE.md, and offer to create the project's verification skill.
 disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Reads the models on offer from the harness's subagent tool and its cross-provider tool, such as T3 Code's orchestrator_capabilities.
 ---
@@ -44,9 +44,12 @@ Map each [role](../chef/roles.md) to the model this harness can start that is be
 
 5. **Write** the block once the user confirms, in the [format roles.md gives](../chef/roles.md#roles-block), with its `## fstack roles` heading inside the markers. Replace the block between `<!-- fstack roles -->` and `<!-- /fstack roles -->` in place, or else append it at the end of the file after a blank line, creating the file when missing; every other line stays as it was. Read the file back. Done when it holds exactly one block, and every line between the heading and the closing marker is `- ROLE: [provider/]model[:effort]` with a role name from roles.md, or for PANEL a comma-separated list of them.
 
-6. **Reply** with:
+6. **Offer the verification skill** when setup-chef runs inside a project. Look for the project's verification skill: `.agents/skills/verify-*/`, or a project skill with launch and drive sections and a feature map. When there is none, ask in one question, through the question tool, else in chat, whether to create one now, since verify drives the app through it to check changes on the real surface. On yes, load [`../verification-skill/SKILL.md`](../verification-skill/SKILL.md) and follow it. Done when the project's verification skill is found, created, or declined, or there is no project.
+
+7. **Reply** with:
    - the file path and the final table;
    - the unmapped roles, which run on the session's model;
    - that the block applies to new sessions;
    - that each harness reads its own user-level file, as Claude Code and Codex do, so running setup-chef there writes that harness's block;
-   - when `CLAUDE_CODE_EFFORT_LEVEL` is set, where, and that it overrides every role's effort in Claude Code until the user removes it.
+   - when `CLAUDE_CODE_EFFORT_LEVEL` is set, where, and that it overrides every role's effort in Claude Code until the user removes it;
+   - inside a project, whether its verification skill was found, created, or declined, and when declined, that the user can run verification-skill later.
