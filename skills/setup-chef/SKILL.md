@@ -7,7 +7,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 # Setup chef
 
-Map each [role](../chef/roles.md) to the model this harness can start that is best at its work, at an effort from a budget the user picks, and save the mapping as the fstack roles block in the user's AGENTS.md or CLAUDE.md. roles.md defines the roles, the block, and model families.
+Map each [role](../chef/roles.md) to the model this harness can start that is best at its work, at an effort from a budget the user picks, and save the mapping as the fstack roles block in the user's AGENTS.md or CLAUDE.md. roles.md defines the roles and the block. A model's family is its vendor, read from the model name (Haiku, Sonnet, Opus, and Fable are all Claude, even through a router), or from the provider when the name leaves the maker out.
 
 ## Steps
 
@@ -18,11 +18,7 @@ Map each [role](../chef/roles.md) to the model this harness can start that is be
 
    When the harness lists none, ask the user which models they can use and from which provider. For each model, note its family and what it is best at, such as fast scripted work, code, review and triage, prose, or deep reasoning, from what you know about it, asking the user about any you can't place. Done when you hold every reachable model with its provider, effort levels, strengths, and family.
 
-2. **Read the current state:**
-   - the fstack roles block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex), and in the project's AGENTS.md and CLAUDE.md;
-   - where `CLAUDE_CODE_EFFORT_LEVEL` is set: the shell environment, the `env` block of `~/.claude/settings.json`, and the project's `.claude/settings.json` and `.claude/settings.local.json`.
-
-   Done when every file and setting above is checked.
+2. **Read the current state:** the fstack roles block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex), and in the project's AGENTS.md and CLAUDE.md. Done when every file above is checked.
 
 3. **Ask the budget** in one question, through the question tool, else in chat. The budget sets each role's effort; each role's model stays the one best at its work.
    - **Low budget:** `low` for MECHANICAL, BUILD, and PROSE; `medium` for REVIEW, DEEP, and PANEL.
@@ -51,5 +47,4 @@ Map each [role](../chef/roles.md) to the model this harness can start that is be
    - the unmapped roles, which run on the session's model;
    - that the block applies to new sessions;
    - that each harness reads its own user-level file, as Claude Code and Codex do, so running setup-chef there writes that harness's block;
-   - when `CLAUDE_CODE_EFFORT_LEVEL` is set, where, and that it overrides every role's effort in Claude Code until the user removes it;
    - inside a project, whether its verification skill was found, created, declined, or stopped; when stopped, that report's failing command and its error; when declined, that the user can run verification-skill later.

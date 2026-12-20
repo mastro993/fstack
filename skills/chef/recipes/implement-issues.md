@@ -201,7 +201,7 @@ The integration tip is **known-good** when its checks match or beat the baseline
    Bar: <the baseline's checks> match or beat <baseline> on the merged tip; when they fall short, leave <integration branch> at its previous tip and report ISSUES. Leave every other branch alone.
    ```
 
-   A merge that falls short goes back to the task's runner, fresh, with the failing check as a decision. After each merge, collect again and go back to step 4 for the tasks it made ready. Review feedback on a merged task goes back to the task's runner while the harness can still reach it, as [roles.md](../roles.md#escalate)'s Escalate section says. A request from the user, and feedback whose runner is gone, go to a fresh runner. Either runner takes the request as a decision and works on a new branch from the integration tip. If the user drops a task, name the later tasks it blocks; they wait for the user's call.
+   A merge that falls short goes back to the task's runner, fresh, with the failing check as a decision. After each merge, collect again and go back to step 4 for the tasks it made ready. Review feedback on a merged task goes back to the task's runner while the harness can still reach it. A request from the user, and feedback whose runner is gone, go to a fresh runner. Either runner takes the request as a decision and works on a new branch from the integration tip. If the user drops a task, name the later tasks it blocks; they wait for the user's call.
 
    Done when every task is merged, or waits on the user's answer, an outside blocker, or a gap. With any task waiting, the run ends here and the reply says what each one waits on.
 
