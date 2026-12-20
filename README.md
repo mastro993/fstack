@@ -46,6 +46,14 @@ To install fstack in Claude Code, run the following command:
 
 </details>
 
+Before you use fstack, run the setup skill once:
+
+```text
+/fstack:setup-chef
+```
+
+It maps each subagent role to a model your agent can start, and saves that mapping. See [Subagent models](#-subagent-models).
+
 A skill runs only when you call it. Call one by name, or hand the whole task to chef and let it pick the skills:
 
 ```text
@@ -71,22 +79,9 @@ The following table groups the 34 skills by the part of the work they cover:
 
 ## 🧂 Subagent models
 
-Skills that start subagents ask for each one by role: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none.
+Chef maps each task to one of six roles: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. Skills name a role for each subagent they start. PANEL seats several models for the [round-table](skills/round-table/SKILL.md) skill. A skill's own work runs on your current model.
 
-To map roles, run `/fstack:setup-chef`. It lists the models your agent can start, proposes for each role the model best at its work, asks for a low, balanced, or high budget that sets how much effort each role spends, and writes the block once you confirm. Inside a project without a verification skill, it then offers to create one with verification-skill. You can also add the block by hand to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
-
-```markdown
-<!-- fstack roles -->
-## fstack roles
-- MECHANICAL: claude-haiku-5-5:medium
-- BUILD: claude-sonnet-5-5:medium
-- REVIEW: northwind/coder-4:high
-- DEEP: claude-opus-5-5:high
-- PANEL: claude-opus-5-5:high, northwind/coder-4:high
-<!-- /fstack roles -->
-```
-
-Each line is `- ROLE: [provider/]model[:effort]`. Leave out the provider for your agent's own provider, and the effort to pass none. A model from another provider runs where your agent can start one, such as T3 Code. For reviews by another model family, map REVIEW to a model from that family. PANEL takes a list, one model per seat, for the [round-table](skills/round-table/SKILL.md) skill; seats from different families judge each other's work.
+`/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It saves the roles block once you confirm. Inside a project without a verification skill, it then offers to create one with verification-skill. Run it again after you update fstack or when your models change. A role with no model runs on your current model.
 
 ## 📦 Install
 
@@ -212,7 +207,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | round-table | workspace |
 | chef | every other fstack skill |
 
-Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on the caller's model.
+Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on your current model. A skill's own work runs on your current model.
 
 Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 
