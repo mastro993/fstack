@@ -25,4 +25,8 @@ Find the block by its markers, or by its `## fstack roles` heading where the har
 
 ## Starting a subagent
 
-When a task or recipe step matches a role whose line names a model other than yours or a higher effort, start a subagent on that model to do it, following the skill the step names. Also start one for a review of work you wrote, for parallel work, or for output that would flood your context. Otherwise do the work yourself. A model from another provider goes through the harness's cross-provider tool (T3 Code: `delegate_task`). When the harness can't start the model, do the work on your own model and say so.
+Whoever starts a subagent, chef or a skill, starts it on its role's model. A skill's own work stays on your model.
+
+In chef, when a task or recipe step matches a role whose line names a model other than yours or a higher effort, start a subagent on that model to do it, following the skill the step names. Also start one for a review of work you wrote, for parallel work, or for output that would flood your context. Otherwise do the work yourself.
+
+A model from another provider goes through the harness's cross-provider tool (T3 Code: `delegate_task`). When the harness can't start the model, run the role on your own model and say so.

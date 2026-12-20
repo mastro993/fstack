@@ -33,7 +33,7 @@ Capture a CPU profile, heap snapshot, or trace from the process, reduce it to th
 
 ## Existing capture
 
-When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only subagent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
+When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only [MECHANICAL](../chef/roles.md) agent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
 
 ## Reply
 

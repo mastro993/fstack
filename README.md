@@ -71,7 +71,7 @@ The following table groups the 34 skills by the part of the work they cover:
 
 ## 🧂 Subagent models
 
-Chef maps each task to a role: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none. Every other skill runs on your current model, except round-table, which seats the models you map to PANEL.
+Chef maps each task to a role, and skills that start subagents name a role for each: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. [roles.md](skills/chef/roles.md) says what work each role covers. fstack sets no models of its own: a role runs on the model you map it to, and on your current model when you map none. A skill's own work runs on your current model.
 
 To map roles, run `/fstack:setup-chef`. It lists the models your agent can start, proposes for each role the model best at its work, asks for a low, balanced, or high budget that sets how much effort each role spends, and writes the block once you confirm. Inside a project without a verification skill, it then offers to create one with verification-skill. You can also add the block by hand to an AGENTS.md or CLAUDE.md, your own or the project's. Where both have one, the project's lines win.
 
@@ -211,6 +211,8 @@ Most skills work alone. A few load others, so install each of these together wit
 | verification-skill | writing-for-agents (installed separately) |
 | round-table | workspace |
 | chef | every other fstack skill |
+
+Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on your current model. A skill's own work runs on your current model.
 
 Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 
