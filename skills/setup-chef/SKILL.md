@@ -43,7 +43,7 @@ Map each role to the model this harness can start that is best at its work, at a
    ```markdown
    <!-- fstack roles -->
    ## fstack roles
-   Start each subagent on its role's model. A model from another provider goes through the harness's cross-provider tool; when it can't start, start it on your own model and say so.
+   Start each subagent on its role's model and effort. A project-level line beats a user-level line. A model from another provider goes through the harness's cross-provider tool; when it can't start, start it on your own model and say so.
    - BUILD: claude-sonnet-5-5:medium
    - REVIEW: northwind/coder-4:high
    - PANEL: claude-opus-5-5:high, northwind/coder-4:high
