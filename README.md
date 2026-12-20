@@ -78,7 +78,7 @@ To map roles, run `/fstack:setup-chef`. It lists the models your agent can start
 ```markdown
 <!-- fstack roles -->
 ## fstack roles
-Start each subagent on its role's model. A model from another provider goes through the harness's cross-provider tool; when it can't start, use your own model and say so.
+Start each subagent on its role's model. A model from another provider goes through the harness's cross-provider tool; when it can't start, start it on your own model and say so.
 - MECHANICAL: claude-haiku-5-5:medium
 - BUILD: claude-sonnet-5-5:medium
 - REVIEW: northwind/coder-4:high
