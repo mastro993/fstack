@@ -18,7 +18,7 @@ The Principles below ground every trigger. In your reply, name each principle th
 - Once per session, before work → read `~/.fstack/models.toml` and use this app's table (see Subagents). When it is missing, invalid, or has no table for this app, ask the user to run `/fstack:setup-chef`; if they'd rather go on, run every role on the session's model.
 - Starting in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase onto the up-to-date default branch.
 - Starting any agent, subagent, or fresh session → its kickoff's first line is `Read <path>/worker.md before anything else.`, with `<path>` this skill's absolute folder. When the app's table has role entries, the second line is `Models: <those entries>`. Chef loads only from a slash command, so its rules reach another agent no other way. The rest of the kickoff is the goal, the task, the bar for done with the command, test, or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill to follow.
-- Routing a task → large (several units or PRs), cross-cutting, or unattended work, or work no recipe fits, goes to [plan.md](recipes/plan.md) first. A unit of a plan goes to its recipe, else **implement**. Otherwise match a recipe. A recipe's result that another recipe takes, such as filed issues, is routed again. A task one trigger answers alone follows that trigger.
+- Routing a task → large (several units or PRs), cross-cutting, or unattended work, or work no recipe fits, goes to [plan.md](recipes/plan.md) first. A unit of a plan goes to its recipe, else **implement**. Otherwise match a recipe, and copy its steps into the todo list before starting. A recipe's result that another recipe takes, such as filed issues, is routed again. A task one trigger answers alone follows that trigger.
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
 - A feature idea to shape → **feature-design**. A technical design question → **design**. A result one attempt could lock into the wrong shape, or a model bakeoff → **round-table**. Naming a concept or drawing module boundaries → **domain-driven-design**. An undecided screen or flow → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work wanted as issues → **create-issues**.
 - A clean branch or worktree, or old worktrees to clean up → **workspace**. Pausing or resuming work → **handoff**. A long or unattended run → plan it with [plan.md](recipes/plan.md), then run it as [unattended.md](references/unattended.md) says. Decisions to record, or a logbook to check → **logbook**. "Where are we" or a status update → **status**.
@@ -101,7 +101,7 @@ Write every message to the user, questions included, with **writing**. Name who 
 
 ## Recipes
 
-Read the matching file and copy its steps into the todo list before starting.
+Read the matching file.
 
 | Recipe | When the task |
 | --- | --- |
