@@ -148,7 +148,7 @@ Requires OpenCode 2.0.4 or newer. Track `main` to [receive automatic updates](ht
 opencode plugin add 'github:mastro993/fstack#main'
 ```
 
-OpenCode loads the fstack skills and adds each one as a `/fstack:<name>` command, such as `/fstack:setup-chef` and `/fstack:chef`.
+OpenCode loads the fstack skills as native skills. Select them from the `@` suggestions, or let OpenCode invoke them automatically when relevant.
 
 </details>
 
