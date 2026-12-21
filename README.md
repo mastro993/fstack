@@ -46,13 +46,13 @@ To install fstack in Claude Code, run the following command:
 
 </details>
 
-Before you use fstack, run the setup skill once:
+Before you use fstack, run the setup skill in each app you use:
 
 ```text
 /fstack:setup-chef
 ```
 
-It maps each subagent role to a model your agent can start, and saves that mapping. See [Subagent models](#-subagent-models).
+It maps each subagent role to a model your agent can start, and saves that mapping for the app in `~/.fstack/models.toml`. See [Subagent models](#-subagent-models).
 
 A skill runs only when you call it. Call one by name, or hand the whole task to chef and let it pick the skills:
 
@@ -81,7 +81,18 @@ The following table groups the 34 skills by the part of the work they cover:
 
 Chef maps each task to one of six roles: MECHANICAL, BUILD, REVIEW, PROSE, DEEP, or PANEL. Skills name a role for each subagent they start. PANEL seats several models for the [round-table](skills/round-table/SKILL.md) skill. A skill's own work runs on your current model.
 
-`/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It saves the roles block once you confirm. Inside a project without a verification skill, it then offers to create one with verification-skill. Run it again after you update fstack or when your models change. A role with no model runs on your current model.
+Subagent models live in `~/.fstack/models.toml`, one table per app, named for the app in lowercase with hyphens (`claude-code`, `codex`, `opencode`, `t3-code`). Chef reads the table for the app it runs in and hands that mapping to the subagents it starts; skills called without chef and roles with no entry still run their subagents on your current model.
+
+```toml
+[claude-code]
+BUILD = "claude-sonnet-5-5:medium"
+REVIEW = "northwind/coder-4:high"
+PANEL = ["claude-opus-5-5:high", "northwind/coder-4:high"]
+```
+
+`/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It writes only the current app's table, leaving other tables as they were. Run it in each app you use, and again after you update fstack or when your models change. Inside a project without a verification skill, it then offers to create one with verification-skill.
+
+Upgrading from an older fstack version? Delete any old `<!-- fstack roles -->` ... `<!-- /fstack roles -->` block from your user-level and project `AGENTS.md` or `CLAUDE.md` files, run `/fstack:setup-chef` in each app, and start a new session.
 
 ## 📦 Install
 
@@ -220,7 +231,7 @@ Most skills work alone. A few load others, so install each of these together wit
 | round-table | workspace |
 | chef | every other fstack skill |
 
-Skills that start subagents take each one's model from your [roles block](#-subagent-models); without one, their subagents run on your current model. A skill's own work runs on your current model.
+Chef starts subagents on the app's table in `~/.fstack/models.toml`; a skill called directly, or a role with no entry, runs its subagent on your current model. A skill's own work runs on your current model.
 
 Skills that end by offering a next step, such as opening issues or building from a spec, name the skill they hand it to; install that skill too for the full procedure.
 
