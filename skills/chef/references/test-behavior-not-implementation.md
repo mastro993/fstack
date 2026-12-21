@@ -16,6 +16,6 @@ Keep the tests that catch the first edit and survive the second; rewrite or dele
 - When the change adds behaviors that can meet (two options, a flag and a mode, a retry and a timeout), test them together as well as alone.
 - Where the code already raises an error type or code that callers branch on, assert that rather than the message text.
 - Watch a new test fail before the code it checks exists or is fixed, and read the failure: it fails for the reason the test names, not an import error or a typo.
-- A failing test is evidence. Change the code to pass it. Change, skip, or delete the test only when the requirement it encodes changed, and say which requirement and who changed it.
+- A failing test is evidence. When it checks behavior, change the code to pass it; loosen, skip, or delete it only when the requirement it encodes changed, and say which requirement and who changed it. A test pinned to the implementation is rewritten to check the same behavior through the interface, or deleted when another test already catches that behavior breaking; say which.
 
-**Test:** for each test in the diff, name the behavior change that would make it fail. When only an internal rename would, rewrite it. No assertion, expected value, or test was loosened, skipped, or deleted without a named requirement change.
+**Test:** for each test in the diff, name the behavior change that would make it fail. When only an internal rename would, rewrite it. Every behavior a changed or deleted test caught is still caught by a test, and no assertion or expected value was loosened without a named requirement change.
