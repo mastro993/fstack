@@ -1,7 +1,8 @@
 ---
 name: chef
 description: An agent style for small, verified changes, clean branches, draft pull requests, and plain replies. Use for /chef or requests to work in this style.
-credits: "Inspired by https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+metadata:
+  credits: "Adapted from https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
 disable-model-invocation: true
 ---
 
