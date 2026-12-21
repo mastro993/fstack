@@ -14,11 +14,12 @@ Map each role to the model this harness can start that is best at its work, at a
 1. **Inventory** the models this harness can start as subagents:
    - its own subagent tool's model and effort options, as Claude Code's Agent tool lists them;
    - each provider its cross-provider tool reaches, such as T3 Code's `orchestrator_capabilities`, leaving out providers that aren't signed in or are turned off;
-   - Codex's `spawn_agent` model options.
+   - Codex's `spawn_agent` model options;
+   - OpenCode's `models` tool, or `opencode api model.list` once its server has loaded providers, with each model's `variants[].id` as its effort levels (`opencode models` prints only model IDs); OpenCode's subagent tool takes a model reference as `provider/model#variant`.
 
    When the harness lists none, ask the user which models they can use and from which provider. For each model, note its family and what it is best at, such as fast scripted work, code, review and triage, prose, or deep reasoning, from what you know about it, asking the user about any you can't place. Done when you hold every reachable model with its provider, effort levels, strengths, and family.
 
-2. **Read the current state:** the fstack roles block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex), and in the project's AGENTS.md and CLAUDE.md. Done when every file above is checked.
+2. **Read the current state:** the fstack roles block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex, `~/.config/opencode/AGENTS.md` in OpenCode), and in the project's AGENTS.md and CLAUDE.md. Done when every file above is checked.
 
 3. **Ask the budget** in one question, through the question tool, else in chat. The budget sets each role's effort; each role's model stays the one best at its work.
    - **Low budget:** `low` for MECHANICAL, BUILD, and PROSE; `medium` for REVIEW, DEEP, and PANEL.
@@ -58,5 +59,5 @@ Map each role to the model this harness can start that is best at its work, at a
    - the file path and the final table;
    - the unmapped roles, which run on the session's model;
    - that the block applies to new sessions;
-   - that each harness reads its own user-level file, as Claude Code and Codex do, so running setup-chef there writes that harness's block;
+   - that each harness reads its own user-level file, as Claude Code, Codex, and OpenCode do, so running setup-chef there writes that harness's block;
    - inside a project, whether its verification skill was found, created, declined, or stopped; when stopped, that report's failing command and its error; when declined, that the user can run verification-skill later.

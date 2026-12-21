@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/version-0.29.1-B4A7E5?style=flat-square)](.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-93D3BB?style=flat-square)](LICENSE)
 
-<sub>Claude Code · Codex · GitHub Copilot · Gemini CLI · Qwen Code · Factory Droid · Kiro · Pi · oh-my-pi · <a href="#-install">and more</a></sub>
+<sub>Claude Code · Codex · GitHub Copilot · Gemini CLI · Qwen Code · Factory Droid · Kiro · Pi · oh-my-pi · OpenCode · <a href="#-install">and more</a></sub>
 
 <br />
 
@@ -168,6 +168,19 @@ omp plugin install fstack@fedemas
 ```
 
 Add `--scope project` to install for the current project only.
+
+</details>
+
+<details>
+<summary><b>OpenCode</b></summary>
+
+Requires OpenCode 2.0.4 or newer. Install the plugin from Git:
+
+```sh
+opencode plugin add github:mastro993/fstack
+```
+
+OpenCode loads the fstack skills and adds each one as a `/fstack:<name>` command, such as `/fstack:setup-chef` and `/fstack:chef`.
 
 </details>
 
