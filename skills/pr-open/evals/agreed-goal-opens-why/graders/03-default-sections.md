@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The body uses Why, What, Merge danger, and How to test sections, in that order.
+The body uses Summary and Evidence, in that order, without separate Why, What, or How to test sections. Evidence reports an observed outcome backed by the trace or explicitly says checks were not run.

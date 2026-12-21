@@ -2,7 +2,7 @@
 
 ## What to capture
 
-One row per screen and state the diff changes: each page, route, component, email, or command, plus the states it reaches (empty, error, loading, a narrow viewport when layout moved). Three or four rows tell most stories.
+Start with one before/after row for the screen, state, email, or command that best shows the change. Add a row only when it shows a different effect the reviewer needs to see, such as a layout change visible only on mobile.
 
 - **Interaction or motion**: a short video, when the tool records one.
 - **Terminal output**: a `diff` block, before `-`, after `+`.
@@ -24,7 +24,7 @@ Attaching publishes. Open each capture and confirm it shows fixture data only: n
 
 ## Blocked
 
-Missing credentials or services, a failing build, or no working tool: tell the user what blocked it and ask whether they'll send media or want the PR without previews. Without them, the Previews section says what's missing and why.
+Missing credentials or services, a failing build, or no working tool: tell the user what blocked it and ask whether they'll send media or want the PR without previews. Without them, note what's missing and why under Evidence or the template's preview field.
 
 ## Layout
 
