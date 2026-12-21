@@ -15,7 +15,7 @@ Map each role to the model this harness can start that is best at its work, at a
    - its own subagent tool's model and effort options, as Claude Code's Agent tool lists them;
    - each provider its cross-provider tool reaches, such as T3 Code's `orchestrator_capabilities`, leaving out providers that aren't signed in or are turned off;
    - Codex's `spawn_agent` model options;
-   - OpenCode's `models` tool or `opencode models` command, with each model's variants as its effort levels; OpenCode's subagent tool takes a model reference as `provider/model#variant`.
+   - OpenCode's `models` tool, or `opencode api model.list` once its server has loaded providers, with each model's `variants[].id` as its effort levels (`opencode models` prints only model IDs); OpenCode's subagent tool takes a model reference as `provider/model#variant`.
 
    When the harness lists none, ask the user which models they can use and from which provider. For each model, note its family and what it is best at, such as fast scripted work, code, review and triage, prose, or deep reasoning, from what you know about it, asking the user about any you can't place. Done when you hold every reachable model with its provider, effort levels, strengths, and family.
 

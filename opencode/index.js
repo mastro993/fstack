@@ -35,34 +35,34 @@ function readSkills() {
       const path = join(skillsDirectory, entry.name, "SKILL.md")
       const { data, content } = parseFrontmatter(readFileSync(path, "utf8"))
       const skill = {
-        id: Skill.ID.make(entry.name),
+        id: Skill.ID.make(`fstack-${entry.name}`),
         name: Skill.Name.make(typeof data.name === "string" && data.name ? data.name : entry.name),
         autoinvoke: data["disable-model-invocation"] !== "true",
         path: Skill.Info.fields.path.make(path),
         content,
       }
       if (typeof data.description === "string") skill.description = data.description
-      return Skill.Info.make(skill)
+      return { skill: Skill.Info.make(skill), commandName: entry.name }
     })
-    .filter((skill) => skill.description)
-    .sort((left, right) => left.id.localeCompare(right.id))
+    .filter(({ skill }) => skill.description)
+    .sort((left, right) => left.skill.id.localeCompare(right.skill.id))
 }
 
 export default Plugin.define({
   id: "fstack",
   async setup(ctx) {
-    const skills = readSkills()
+    const entries = readSkills()
 
     await ctx.skill.transform((editor) => {
-      for (const skill of skills) {
+      for (const { skill } of entries) {
         if (!editor.get(skill.id)) editor.add(skill)
       }
     })
 
     await ctx.command.transform((editor) => {
-      for (const skill of skills) {
+      for (const { skill, commandName } of entries) {
         editor.add({
-          name: `fstack:${skill.id}`,
+          name: `fstack:${commandName}`,
           description: skill.description,
           execute: async ({ sessionID, prompt, delivery }) => {
             const attached = prompt.skills ?? []

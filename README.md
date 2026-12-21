@@ -174,7 +174,7 @@ Add `--scope project` to install for the current project only.
 <details>
 <summary><b>OpenCode</b></summary>
 
-Requires OpenCode V2. Install the plugin from Git:
+Requires OpenCode 2.0.4 or newer. Install the plugin from Git:
 
 ```sh
 opencode plugin add github:mastro993/fstack
