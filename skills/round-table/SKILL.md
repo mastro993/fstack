@@ -18,12 +18,12 @@ Without subagents, say the round table needs them and stop.
 1. **Frame.**
    - Name what each candidate produces, such as a doc or a branch, and where the result goes: the location the task names, else the base's place.
    - Write 3 to 6 criteria for success on this task, each one a judge can mark pass, partial, or fail from a candidate's work with evidence. Save them as `criteria.md` in a round-table folder made with `mktemp -d`; only you and the judges read it.
-   - Use the PANEL entries from the models mapping chef loaded for this app. When no mapping with PANEL reached you, including when this skill is called directly without chef, run three seats on the session's own model. A seat from another provider starts through the harness's cross-provider tool; when it can't start, run that seat on your own model and say so. A seat's family is the vendor of the model it actually runs on, read from the model name (Haiku, Sonnet, Opus, and Fable are all Claude, even through a router), or from the provider when the name leaves the maker out.
+   - Use the PANEL entries from the models mapping chef loaded for this app. When no mapping with PANEL reached you, including when this skill is called directly without chef, run three seats on the session's own model. A seat from another provider starts through the harness's cross-provider tool. Any seat's model the harness cannot start runs on the session's own model, and the reply names it. A seat's family is the vendor of the model it actually runs on, read from the model name (Haiku, Sonnet, Opus, and Fable are all Claude, even through a router), or from the provider when the name leaves the maker out.
    - Give each candidate its own place to work: a worktree made as the Parallel agents section of the workspace skill says when the result is code, else its own folder made with `mktemp -d`.
 
    Done when `criteria.md` holds 3 to 6 criteria, and every seat has a model, a family, and a place to work.
 
-2. **Fan out.** Start every seat in one message with the brief below. Seats here and judges in step 3 get their brief and nothing more, under any first line your rules put at the top of every kickoff, such as chef's `worker.md` line; that line reads the same for everyone, so the candidates stay independent.
+2. **Fan out.** Start every seat in one message with the brief below. Seats here and judges in step 3 get their brief and nothing more, under the shared header your rules put at the top of every kickoff, such as chef's `worker.md` line and its `Models:` line; that header reads the same for every seat and judge, so the candidates stay independent.
 
    ```text
    <the task in the user's or caller's words, with any location it names for the result swapped for this candidate's place>

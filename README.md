@@ -92,6 +92,8 @@ PANEL = ["claude-opus-5-5:high", "northwind/coder-4:high"]
 
 `/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It writes only the current app's table, leaving other tables as they were. Run it in each app you use, and again after you update fstack or when your models change. Inside a project without a verification skill, it then offers to create one with verification-skill.
 
+Upgrading from an older fstack version? Delete any old `<!-- fstack roles -->` ... `<!-- /fstack roles -->` block from your user-level and project `AGENTS.md` or `CLAUDE.md` files, run `/fstack:setup-chef` in each app, and start a new session.
+
 ## 📦 Install
 
 Open the section for your agent.
