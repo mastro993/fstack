@@ -1,7 +1,6 @@
 ---
 name: pr-open
 description: Open a pull request, or write its title and description, so a reviewer understands it in a minute.
-disable-model-invocation: true
 compatibility: Needs git and the gh CLI (authenticated, new enough for `gh pr create --attach`). Captures previews with the harness's browser or preview tool, or an installed headless browser (playwright-cli, browser-use, Chrome). Writes the title, body, and commit messages with the technical-writing skill from the same plugin.
 metadata:
   credits: "Adapted from Matt Pocock's pr skill: https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
