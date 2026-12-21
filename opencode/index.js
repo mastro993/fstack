@@ -42,41 +42,20 @@ function readSkills() {
         content,
       }
       if (typeof data.description === "string") skill.description = data.description
-      return { skill: Skill.Info.make(skill), commandName: entry.name }
+      return Skill.Info.make(skill)
     })
-    .filter(({ skill }) => skill.description)
-    .sort((left, right) => left.skill.id.localeCompare(right.skill.id))
+    .filter((skill) => skill.description)
+    .sort((left, right) => left.id.localeCompare(right.id))
 }
 
 export default Plugin.define({
   id: "fstack",
   async setup(ctx) {
-    const entries = readSkills()
+    const skills = readSkills()
 
     await ctx.skill.transform((editor) => {
-      for (const { skill } of entries) {
+      for (const skill of skills) {
         if (!editor.get(skill.id)) editor.add(skill)
-      }
-    })
-
-    await ctx.command.transform((editor) => {
-      for (const { skill, commandName } of entries) {
-        editor.add({
-          name: `fstack:${commandName}`,
-          description: skill.description,
-          execute: async ({ sessionID, prompt, delivery }) => {
-            const attached = prompt.skills ?? []
-            const selected = attached.some((item) => item.id === skill.id)
-              ? attached
-              : [...attached, { id: skill.id }]
-            await ctx.session.prompt({
-              ...prompt,
-              sessionID,
-              skills: selected,
-              delivery,
-            })
-          },
-        })
       }
     })
   },
