@@ -71,7 +71,9 @@ Write the body to a scratch directory beside the preview files, `git push -u ori
 gh pr create --base <base> --title "<title>" --body-file <dir>/body.md --attach '<dir>/before-checkout.png#Checkout with an expired coupon, before' [--draft]
 ```
 
-`--attach`, once per file, uploads it and points the body's matching `![…](./…)` at the upload; `gh pr edit` takes the same flags. Draft or ready follows the user's and the repo's habit (their instructions, the calling skill, their recent PRs), else draft. When the user or the caller wants the PR ready for review and it is an open draft, including one you just opened or rewrote, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
+Attach media with `--attach '<file>#<alt text>'`, repeated per file, on `gh pr create`, `gh pr edit`, or `gh pr comment`. It uploads images and video only, up to 50 per command. A body reference such as `![…](./before-checkout.png)`, resolved from the body file's directory, is rewritten to the upload and keeps its own alt text; an unreferenced file is appended to the end. Video has no alt text. Put other files, such as logs or traces, on a prerelease asset or the repository's approved artifact store, and link them.
+
+Draft or ready follows the user's and the repo's habit (their instructions, the calling skill, their recent PRs), else draft. When the user or the caller wants the PR ready for review and it is an open draft, including one you just opened or rewrote, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
 
 Read back with `gh pr view --json title,body,url`: the title as written, every preview on an uploaded asset, mermaid and diff blocks intact.
 
