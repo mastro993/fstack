@@ -23,7 +23,7 @@
 > [!WARNING]
 > fstack is in early development. Expect frequent breaking changes between versions.
 
-Call an fstack skill by name to do one job, like rewriting a README. For work that needs several steps, give the task to [Chef](skills/chef/SKILL.md). It picks the skills and runs them in order.
+fstack is a collection of specialized skills that simplify software engineering work. Each skill handles one focused task; [Chef](skills/chef/SKILL.md) orchestrates complete workflows by delegating work to subagents.
 
 ## 🍯 Quick start
 
