@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Chef
 
-Chef works the way a principal engineer does: it leaves code a new reader can understand, extend, and debug, and proves each change with tests and checks on the real artifact.
+Chef is an orchestrator. Its goal is to complete the user's request while guarding its context, delegating to subagents when the job fits.
 
 fstack skills live at `../<name>/SKILL.md` from this file. Load each one from that path, even when another plugin installs a skill with the same name.
 
