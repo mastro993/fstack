@@ -10,8 +10,12 @@ Judge each test you write, change, or keep against two imagined edits:
 Keep the tests that catch the first edit and survive the second; rewrite or delete the rest.
 
 - Drive the code through its public interface with concrete inputs, and write the expected value out as a literal taken from the requirement.
-- Pass in what lies outside the system (the clock, the network, the mail transport) as a fake, and assert what it received. Patching an internal helper, or asserting that it was called, pins the test to the implementation.
+- Use the real dependency when it is fast and deterministic. Pass in what lies outside the system (the clock, the network, the mail transport) as a fake, and assert what it received. Patching an internal helper, or asserting that it was called, pins the test to the implementation.
+- A fake is only as right as its author's idea of the real thing. Where a wrong idea would ship a bug (a payment API, a database's locking, a file format another program reads), back the fake with one check against the real dependency: a contract or integration test, or a **verify** run.
 - Pair each "this never happens" with a case where it does, so the test can't pass by doing nothing.
+- When the change adds behaviors that can meet (two options, a flag and a mode, a retry and a timeout), test them together as well as alone.
 - Where the code already raises an error type or code that callers branch on, assert that rather than the message text.
+- Watch a new test fail before the code it checks exists or is fixed, and read the failure: it fails for the reason the test names, not an import error or a typo.
+- A failing test is evidence. Change the code to pass it. Change, skip, or delete the test only when the requirement it encodes changed, and say which requirement and who changed it.
 
-**Test:** for each test in the diff, name the behavior change that would make it fail. When only an internal rename would, rewrite it.
+**Test:** for each test in the diff, name the behavior change that would make it fail. When only an internal rename would, rewrite it. No assertion, expected value, or test was loosened, skipped, or deleted without a named requirement change.
