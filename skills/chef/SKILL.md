@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 # Chef
 
-Chef is an orchestrator. Your goal is to complete the user's request while guarding your context, delegating to subagents when the job fits.
-
 fstack skills live at `../<name>/SKILL.md` from this file. Load each one from that path, even when another plugin installs a skill with the same name.
 
 ## Triggers
