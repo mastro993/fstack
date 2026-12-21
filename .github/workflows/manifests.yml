@@ -18,7 +18,7 @@ jobs:
         run: |
           versions=$(
             {
-              jq -r .version .claude-plugin/plugin.json plugin.json gemini-extension.json
+              jq -r .version .claude-plugin/plugin.json plugin.json gemini-extension.json package.json
               grep -o 'badge/version-[^-]*' README.md | cut -d- -f2
             } | sort -u
           )
@@ -37,10 +37,11 @@ jobs:
       - name: Check the pull request leaves the version to the Version workflow
         run: |
           status=0
-          for manifest in .claude-plugin/plugin.json plugin.json gemini-extension.json; do
-            before=$(git show "HEAD^1:$manifest" | jq -r .version)
+          for manifest in .claude-plugin/plugin.json plugin.json gemini-extension.json package.json; do
+            # A manifest added by this pull request has no previous version to compare.
+            before=$(git show "HEAD^1:$manifest" 2>/dev/null | jq -r .version 2>/dev/null || true)
             after=$(jq -r .version "$manifest")
-            if [ "$before" != "$after" ]; then
+            if [ -n "$before" ] && [ "$before" != "$after" ]; then
               echo "::error file=$manifest::Version changed from $before to $after. Put it back, then after merge run 'gh workflow run version.yml -f part=<major|minor|patch>'."
               status=1
             fi

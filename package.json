@@ -1,0 +1,23 @@
+{
+  "name": "opencode-fstack",
+  "version": "0.29.1",
+  "description": "Federico Mastrini's agent skills for everyday software engineering work.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://www.fedemas.dev/fstack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mastro993/fstack.git"
+  },
+  "exports": {
+    ".": "./opencode/index.js",
+    "./server": "./opencode/index.js"
+  },
+  "files": [
+    "opencode",
+    "skills"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": "^2.0.0"
+  }
+}

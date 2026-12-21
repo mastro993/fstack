@@ -14,6 +14,6 @@ case ${1:-} in
 esac
 
 perl -pi -e "s/\"version\": \"\Q$current\E\"/\"version\": \"$next\"/" \
-  .claude-plugin/plugin.json plugin.json gemini-extension.json
+  .claude-plugin/plugin.json plugin.json gemini-extension.json package.json
 perl -pi -e "s/badge\/version-\Q$current\E-/badge\/version-$next-/" README.md
 echo "$next"
