@@ -90,7 +90,7 @@ REVIEW = "northwind/coder-4:high"
 PANEL = ["claude-opus-5-5:high", "northwind/coder-4:high"]
 ```
 
-`/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It writes only the current app's table, leaving other tables as they were, and removes any old `<!-- fstack roles -->` blocks from the current app's user-level file and the project's AGENTS.md or CLAUDE.md files. Run it in each app you use, and again after you update fstack or when your models change. Inside a project without a verification skill, it then offers to create one with verification-skill.
+`/fstack:setup-chef` lists the models your agent can start, proposes for each role the model best at its work, and asks for a low, balanced, or high budget that sets how much effort each role spends. It writes only the current app's table, leaving other tables as they were. Run it in each app you use, and again after you update fstack or when your models change. Inside a project without a verification skill, it then offers to create one with verification-skill.
 
 ## 📦 Install
 

@@ -19,7 +19,7 @@ Map each role to the model this harness can start that is best at its work, at a
 
    When the harness lists none, ask the user which models they can use and from which provider. For each model, note its family and what it is best at, such as fast scripted work, code, review and triage, prose, or deep reasoning, from what you know about it, asking the user about any you can't place. Done when you hold every reachable model with its provider, effort levels, strengths, and family.
 
-2. **Read the current state:** the `[<app>]` table in `~/.fstack/models.toml` when that file exists, and any old `<!-- fstack roles -->` block in the user-level file this harness loads for every project (`~/.claude/CLAUDE.md` in Claude Code, `~/.codex/AGENTS.md` in Codex, `~/.config/opencode/AGENTS.md` in OpenCode) and in the project's AGENTS.md and CLAUDE.md. Done when every file above is checked.
+2. **Read the current state:** the `[<app>]` table in `~/.fstack/models.toml` when that file exists. Done when the file is checked.
 
 3. **Ask the budget** in one question, through the question tool, else in chat. The budget sets each role's effort; each role's model stays the one best at its work.
    - **Low budget:** `low` for MECHANICAL, BUILD, and PROSE; `medium` for REVIEW, DEEP, and PANEL.
@@ -35,7 +35,7 @@ Map each role to the model this harness can start that is best at its work, at a
    - PANEL: three seats from the models best at DEEP's work, leaving room for one dropout. Take one per reachable family first and the rest from the family with the strongest such model. With one family reachable, say the round table's judging won't be cross-family.
    - A role can stay unmapped to run on the session's own model; say which and why.
 
-   Show a table of Role, Model, Effort, and Why, where Why names what the model is best at, and name `~/.fstack/models.toml` and its `[<app>]` table as where the mapping is saved. When step 2 found old roles blocks, say you will remove them.
+   Show a table of Role, Model, Effort, and Why, where Why names what the model is best at, and name `~/.fstack/models.toml` and its `[<app>]` table as where the mapping is saved.
 
    Ask whether to change a role's model or effort, or the budget, and show the table again after each change. Done when the user confirms the table.
 
@@ -48,7 +48,7 @@ Map each role to the model this harness can start that is best at its work, at a
    PANEL = ["claude-opus-5-5:high", "northwind/coder-4:high"]
    ```
 
-   When `~/.fstack/models.toml` exists but does not parse as TOML, stop and report the parse error, asking the user before rewriting the file. Otherwise replace the `[<app>]` table in `~/.fstack/models.toml` in place, preserving every other table and line, or append it, creating `~/.fstack` and the file when missing. Also remove every old `<!-- fstack roles -->` ... `<!-- /fstack roles -->` block, markers included, from the user-level and project AGENTS.md and CLAUDE.md files from step 2, leaving every other line as it was. Read the file back and check it parses as TOML and holds exactly one `[<app>]` table, with only roles from chef's Roles table, model references in this app's syntax, and PANEL an array of strings. Done when the checks pass and no old block remains in the step 2 files.
+   When `~/.fstack/models.toml` exists but does not parse as TOML, stop and report the parse error, asking the user before rewriting the file. Otherwise replace the `[<app>]` table in `~/.fstack/models.toml` in place, preserving every other table and line, or append it, creating `~/.fstack` and the file when missing. Read the file back and check it parses as TOML and holds exactly one `[<app>]` table, with only roles from chef's Roles table, model references in this app's syntax, and PANEL an array of strings. Done when the checks pass.
 
 6. **Offer the verification skill** when setup-chef runs inside a project. Look for the project's verification skill: `.agents/skills/verify-*/`, or a project skill with launch and drive sections and a feature map. When there is none, ask in one question, through the question tool, else in chat, whether to create one now, since verify drives the app through it to check changes on the real surface. On yes, load [`../verification-skill/SKILL.md`](../verification-skill/SKILL.md) and follow it. Done when the project's verification skill is found, created, declined, or stopped with verification-skill's report, or there is no project.
 
@@ -56,5 +56,4 @@ Map each role to the model this harness can start that is best at its work, at a
    - the file path and the final table;
    - the unmapped roles, which run on the session's model;
    - that chef reads the table for its app in new sessions, and skills called without chef run their subagents on the session's model;
-   - any old roles blocks removed, with their files;
    - inside a project, whether its verification skill was found, created, declined, or stopped; when stopped, that report's failing command and its error; when declined, that the user can run verification-skill later.

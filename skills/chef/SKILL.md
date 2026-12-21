@@ -83,7 +83,7 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context.
 
-**Roles.** The app's table in `~/.fstack/models.toml` maps each role to a model. The table is named for the app you run in, in lowercase with hyphens (`claude-code`, `codex`, `opencode`, `t3-code`): use `t3-code` when the tools include `orchestrator_capabilities`, otherwise the app named in your system prompt. Any old `<!-- fstack roles -->` block in AGENTS.md or CLAUDE.md is ignored. A role with no entry runs on the session's model. A model from another provider goes through the harness's cross-provider tool, and when it can't start, start it on your own model and say so.
+**Roles.** The app's table in `~/.fstack/models.toml` maps each role to a model. The table is named for the app you run in, in lowercase with hyphens (`claude-code`, `codex`, `opencode`, `t3-code`): use `t3-code` when the tools include `orchestrator_capabilities`, otherwise the app named in your system prompt. A role with no entry runs on the session's model. A model from another provider goes through the harness's cross-provider tool, and when it can't start, start it on your own model and say so.
 
 | Role | Work |
 | --- | --- |
