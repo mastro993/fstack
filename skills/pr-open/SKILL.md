@@ -50,6 +50,8 @@ Use the repo's template when present. Keep its headings, order, and checkboxes; 
 <optional: potential ramifications of merge>
 ```
 
+Link the issue in the body, whichever template you use: for a GitHub issue this PR resolves, put `Closes #<n>` when the base is the default branch and `Refs #<n>` otherwise; link another tracker's ticket when a URL is available.
+
 ## Sections
 
 Skip preambles and keep prose brief. Use the project's terms. Every behavior claim comes from the diff, a test, or a command you ran; when only the diff gives the why, describe what it shows instead of guessing.
