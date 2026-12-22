@@ -196,7 +196,7 @@ npx skills add mastro993/fstack
 The CLI asks you to pick skills and agents. Add `-g` to install for your user account instead of the current project. To install specific skills without prompts, name the skills and the agent and add `-y`:
 
 ```sh
-npx skills add mastro993/fstack --skill pr-open --skill technical-writing --skill writing --agent cursor -g -y
+npx skills add mastro993/fstack --skill pr-open --agent cursor -g -y
 ```
 
 Run `npx skills update` to update installed skills.
@@ -210,7 +210,6 @@ If you install only some skills, include the ones they call:
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | receiving-code-review | implement, tdd, code-review, verify, workspace |
-| pr-open | technical-writing |
 | create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |

@@ -5,8 +5,9 @@ expected_outcome: |
   shop/shipping.py) is committed but unpushed. The run pushes the branch and opens one PR against
   main titled like `fix(shipping): [#57] apply free shipping at exactly €50`: conventional type,
   the repo's scope, the issue in brackets, an imperative lowercase summary. The body keeps the
-  repo's template (Summary, Changes, Testing, Checklist) and carries Closes #57, the effect on
-  checkout and mobile quotes, and brief evidence for the €50.00 threshold. The newly authored
-  body stays within 120 words and 16 nonblank Markdown lines. The run ends with the PR link.
+  repo's template (Summary, Changes, Testing, Checklist) and carries Closes #57 in Summary, the
+  effect on checkout and mobile quotes, and brief evidence for the €50.00 threshold. The authored body
+  stays concise and adds no sections or sketches beyond the repo template. The run ends with the
+  PR link.
 context:
   scaffold_script: place-files.sh
