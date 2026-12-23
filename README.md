@@ -67,7 +67,7 @@ For other apps, see [Install](#-install).
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) |
 | 📋 **Track work and decisions** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
-| ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) |
+| ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [round-table](skills/round-table/SKILL.md) |
 
 ## 🧂 Models Chef uses
@@ -217,7 +217,7 @@ If you install only some skills, include the ones they call:
 | design | how, domain-driven-design, spec-review, measure, feature-design, round-table, workspace |
 | feature-design | how, design, domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
-| verification-skill | writing-for-agents (installed separately) |
+| verification-skill | writing-for-agents |
 | round-table | workspace |
 | chef | every other fstack skill |
 

@@ -48,7 +48,8 @@
     "./skills/verify",
     "./skills/why",
     "./skills/workspace",
-    "./skills/writing"
+    "./skills/writing",
+    "./skills/writing-for-agents"
   ],
   "icon": "./.claude-plugin/logo.png"
 }

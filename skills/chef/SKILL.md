@@ -26,7 +26,7 @@ The Principles below ground every trigger. In your reply, name each principle th
 - Before calling done a change a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes its verdict. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. Conflicts → **resolve-merge-conflicts**.
-- Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
+- Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**. A skill, AGENTS.md, or CLAUDE.md → **writing-for-agents**.
 
 ## Principles
 
