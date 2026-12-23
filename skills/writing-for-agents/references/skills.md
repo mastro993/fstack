@@ -2,15 +2,15 @@
 
 ## Description
 
-The description is the skill's context pointer, and it loads in every session whether the skill runs or not, so every word counts. It says what the skill is and when to use it, in 1,024 characters at most.
+The description tells the agent when to use the skill, and nothing else. It loads in every session whether the skill runs or not, so keep it to one short sentence that starts with "Use when".
 
-- **When to use it**: categories of situations, in the words people use for them. A growing list of synonyms adds length without adding a situation: "import fails, import broken, import error, import not working" → "when an import fails or loads the wrong rows".
-- **No summary of the steps**, since a reader may act on the summary and skip the body: "Checks the file, splits it, and loads each part" → "Load a CSV file into the catalog".
+- **Situations**, in the words people use for them. A growing list of synonyms adds length without adding a situation: "import fails, import broken, import error, import not working" → "when an import fails or loads the wrong rows".
+- **Not what the skill is or does**, since the body says that, and a reader may act on the summary and skip the body: "Checks a CSV file, splits it, and loads each part into the catalog" → "Use when loading a CSV file into the catalog".
 
 ## Who can start it
 
 - **Model-invoked**, the default: the agent recognizes the situation and loads the skill itself.
-- **By name only**, with `disable-model-invocation: true`: a person types the name, and the description costs no context. Apps that don't read that field need their own switch, so also set `allow_implicit_invocation: false` under `policy:` in the skill's `agents/openai.yaml`. Other skills can still read the file by path. The description's reader is then the person picking from a list, so one line on what the skill does is enough.
+- **By name only**, with `disable-model-invocation: true`: a person types the name, and the description costs no context. Apps that don't read that field need their own switch, so also set `allow_implicit_invocation: false` under `policy:` in the skill's `agents/openai.yaml`. Other skills can still read the file by path. The description's reader is then the person picking from a list, so here it does say what the skill does, in one line.
 
 ## Frontmatter
 

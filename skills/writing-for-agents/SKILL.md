@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Write or edit the instructions another agent follows, in a SKILL.md, a skill's reference files, AGENTS.md, or CLAUDE.md. Use when creating, changing, trimming, or reviewing any of these, or when someone says an agent ignores or over-applies its instructions. Not for text people read, such as READMEs, docs, and pull requests.
+description: Use when writing, editing, or reviewing a SKILL.md, a skill's reference files, AGENTS.md, or CLAUDE.md.
 metadata:
   credits: "Adapted from Matt Pocock's writing-for-agents skill: https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md"
 ---
