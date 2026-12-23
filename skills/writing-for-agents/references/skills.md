@@ -10,7 +10,7 @@ The description is the skill's context pointer, and it loads in every session wh
 ## Who can start it
 
 - **Model-invoked**, the default: the agent recognizes the situation and loads the skill itself.
-- **By name only**, with `disable-model-invocation: true`: a person types the name, and the description costs no context. Other skills can still read the file by path. The description's reader is then the person picking from a list, so one line on what the skill does is enough.
+- **By name only**, with `disable-model-invocation: true`: a person types the name, and the description costs no context. Apps that don't read that field need their own switch, so also set `allow_implicit_invocation: false` under `policy:` in the skill's `agents/openai.yaml`. Other skills can still read the file by path. The description's reader is then the person picking from a list, so one line on what the skill does is enough.
 
 ## Frontmatter
 
