@@ -35,10 +35,14 @@ Anything else: plan it yourself, riskiest unknown first, each step ending in som
 ## Skills
 
 - Shaping: **clarify** a rough request; **feature-design** a feature idea into a spec; **design** a technical decision; **domain-driven-design** for concepts and module boundaries; **ux-brainstorm** an undecided screen; **design-system** for a UI kit or tokens; **round-table** when the user wants several competing attempts; **spec-review** a spec, plan, or claim others will act on.
-- Building: **implement** a code change; **diagnose** a cause when no fix is asked; **tdd** when the user wants test-first; **measure** a number; **verify** a change on the real app; **deslop** a branch that needs cleaning; **workspace** for a separate branch or worktree.
+- Building: **implement** a code change; **diagnose** a cause when no fix is asked; **tdd** when the user wants test-first; **measure** a number; **verify** a change on the real app; **deslop** a branch, as Cleanup below says; **workspace** for a separate branch or worktree.
 - Reviewing and shipping: **code-review**; **receiving-code-review**; **pr-open**; **pr-babysit**; **resolve-merge-conflicts**.
 - Tracking: **create-issues**; **handoff** to pause or resume; **status** for where things stand; **logbook** for decisions the user wants on record.
 - Writing: **writing** for text people read; **technical-writing** for docs; **writing-for-agents** for skills, AGENTS.md, and CLAUDE.md.
+
+## Cleanup
+
+Whether a branch needs **deslop** is your call, made from its diff and not from a habit of running it. Before the branch's review, including the one inside implement, read the diff against the code around it. When you can name slop in it, such as a helper the repo already has, an option nobody uses, or comments that narrate the edit, run [deslop](../deslop/SKILL.md) and commit its edits, so the review sees the final code. When you can't, skip it and go on to the review: a cleanup that finds nothing only costs time. Expect slop more often in code you didn't write this session, in work joined from several agents, and in code from a smaller model.
 
 ## Autonomy
 
