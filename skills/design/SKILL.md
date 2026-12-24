@@ -21,13 +21,13 @@ Other fstack skills this one names live at `../<name>/SKILL.md` from this file; 
 ## Match the care to the cost of being wrong
 
 - A decision you can undo gets your judgment and nothing more.
-- A **one-way** decision, one that fixes a stored data format, a public API, or a migration, goes to the spec-review skill before anything is built on it. When its shape is also open, with no precedent and strong alternatives, offer the round-table skill to the user first, since it runs several full attempts.
+- A **one-way** decision, one that fixes a stored data format, a public API, or a migration, goes to the spec-review skill before anything is built on it. When its shape is also open, with no precedent and strong alternatives, still decide, and mention in the reply that the round-table skill can run several full attempts if the user wants more certainty.
 - One that breaks a caller outside the repo is the user's to make: give the options, the cost of each, and your recommendation.
 - One that adds a module or service, moves a boundary, or changes an aggregate follows the architecture part of the domain-driven-design skill as its "Inside another workflow" section says.
 
 ## Record
 
-When a real alternative existed, write an ADR in the project's place and format, else as the ADR section of `../feature-design/references/formats.md` says, with the rejected shapes under Considered. One that replaces an earlier ADR marks it superseded and links both ways. Link the ADR from the spec's Design section when there is a spec.
+When a real alternative existed, write an ADR in the project's place and format, else as the ADR section of `../feature-design/references/formats.md` says, with the rejected shapes under Considered. When a question for the user is still open, write it anyway with your recommended answer as an assumption, so the reasoning outlives the session. One that replaces an earlier ADR marks it superseded and links both ways. Link the ADR from the spec's Design section when there is a spec.
 
 ## Inside another workflow
 

@@ -205,12 +205,12 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | code-review, workspace |
+| implement | code-review, verify, workspace |
 | handoff | workspace, verify, logbook |
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace, writing, verify |
-| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace |
-| receiving-code-review | implement, code-review, workspace |
-| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace |
+| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
+| receiving-code-review | implement, code-review, verify, workspace |
+| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |
 | diagnose | measure, verify |

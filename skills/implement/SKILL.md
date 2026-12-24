@@ -7,7 +7,7 @@ compatibility: Needs git and the project's own checks. Uses the workspace, code-
 
 # Implement
 
-Take a code change from request to a reviewed commit on its own branch. The change is done when what was asked for holds in every case it covers, a check that failed before the change passes after it, and the project's checks are no worse than before.
+Take a code change from request to a reviewed commit on its own branch. The change is done when what was asked for holds in every case it covers, a check that failed before the change passes after it (for a change that must keep behavior, the same check passes on both sides), and the project's checks are no worse than before.
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there. When another skill called this one, its rules win for scope, branch, commits, review, and the reply.
 
@@ -24,7 +24,7 @@ The user can ask for test-first work throughout; then follow the tdd skill.
 
 ## Checks
 
-Know which checks already fail before you start. Run what covers the code you are changing as you go, and everything once on the final tree. When the caller or the user gave a **done-check**, run it last, on the committed tree, and quote its output.
+Know which checks already fail before you start. Run what covers the code you are changing as you go, and everything once on the final tree. When people or programs reach what changed through a UI, a CLI, or an API, see it work there too, since tests can pass while the change isn't wired in; use the verify skill when starting the app takes setup. When the caller or the user gave a **done-check**, run it last, on the committed tree, and quote its output.
 
 ## Review
 
