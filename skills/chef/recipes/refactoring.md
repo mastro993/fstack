@@ -16,6 +16,6 @@ Ends with a simpler structure on a branch and proof that behavior held. A bug or
 
 7. **Review** the branch as implement's Review section says. Done when every finding is fixed or declined with a reason.
 
-8. **Prove it held.** Run the pin and the project's checks on the final commit; when steps 5 to 7 changed nothing, implement's last run counts. When a user touches what moved, also run [**verify**](../../verify/SKILL.md) on the final branch against its base. A failure goes back to step 4. Done when the pin passes, the checks are no worse than before, and any verdict is in the reply.
+8. **Prove it held.** Run the pin and the project's checks on the final commit; when steps 5 to 7 changed nothing, implement's last run counts. When a user touches what moved, also run [**verify**](../../verify/SKILL.md) on the final branch against its base. A failure goes back to step 4. Done when the pin passes, the checks are no worse than before, and you hold verify's verdict when it ran.
 
 9. **Reply:** the structure that changed, the pin it held against, what got simpler, what was reverted, and the follow-ups. When the run ended at issues, their links in order.

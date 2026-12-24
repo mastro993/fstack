@@ -16,6 +16,6 @@ Ends with a number that moved past the noise and the behavior unchanged. Correct
 
 7. **Review** the kept diff once, as implement's Review section says. Done when every finding is fixed or declined with a reason.
 
-8. **Prove it.** Run the tests on the final commit, and measure it against the baseline; when steps 6 and 7 changed nothing and one attempt was kept, its number counts. Done when the tests are green and the final number has its verdict.
+8. **Prove it.** Run the tests on the final commit, and measure it against the baseline; when steps 6 and 7 changed nothing and one attempt was kept, its number counts. When a cleanup or review edit lost the gain, take that edit back to step 5's keep-or-revert decision. Done when the tests are green and the final number is faster than the baseline and still meets step 3's target, or the run ended short of it and the reply will say so.
 
 9. **Reply:** the baseline, the final number, the percent change, the attempts kept and reverted, and the next idea worth trying.

@@ -17,6 +17,6 @@ For work of several units or PRs, or a goal to run unattended. Ends with a done-
 
 5. **Split into units.** Each ends in a state someone can check and can be kept on its own, sized to what one session carries from start to finish. Put the one most likely to change the plan first. Done when every unit is in order with its check.
 
-6. **Put the plan where it will be read.** When the user wants issues or a plan file, use [**create-issues**](../../create-issues/SKILL.md); it asks where the plan lives. An unattended run keeps its plan where a restart finds it, on the tracker or in a plan file; a one-unit plan goes into the run's first logbook entry. Otherwise the reply holds it. Done when the plan is in that place.
+6. **Put the plan where it will be read.** When the user wants issues or a plan file, use [**create-issues**](../../create-issues/SKILL.md); it asks where the plan lives. An unattended run keeps its plan where a restart finds it, on the tracker or in a plan file; a one-unit plan goes into the run's first logbook entry. Otherwise the reply holds it, and there is nothing to write here. Done when the plan is written to the tracker, file, or logbook, or is ready for the reply.
 
 7. **Reply:** the goal; the done-check with its failing output; the decisions, one-way ones marked; the units in order, each with its check; where the plan lives; and what comes next.
