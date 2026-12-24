@@ -45,7 +45,7 @@ Done when you hold the criteria, the scope (in and out), and every linked doc an
 
 ## 2. Check the ground
 
-- **Dependencies.** Every issue this one is blocked by (its Dependencies section, "after #n" or "depends on PROJ-7" in the text, and the tracker's native blocked-by links) must be closed or done, with its work merged into the base: a merged PR (found the way trackers.md finds an existing one, filtered to merged) or commits on the base carrying its reference. An open one is `BLOCKED`, naming it. One closed as won't-do or cancelled may have left its work undone: the drift check below settles whether the code has it.
+- **Dependencies.** Every issue this one is blocked by (its Dependencies section, "after #n" or "depends on PROJ-7" in the text, and the tracker's native blocked-by links) must have its work in the base: a merged PR (found the way trackers.md finds an existing one, filtered to merged) or commits on the base carrying its reference. On the default branch it must also be closed or done. On a base the caller named, such as the branch below in a stack, the work being there is enough: that issue stays open until the user merges, whatever trackers.md's Blocked by row asks. Any other blocker is `BLOCKED`, naming it. One closed as won't-do or cancelled may have left its work undone: the drift check below settles whether the code has it.
 - **Drift.** Check each thing the issue assumes (a file, function, behavior, data shape, documented decision) against the up-to-date base. Where they disagree, stop with `NEEDS_CONTEXT` and this report:
 
   ```text
@@ -91,7 +91,7 @@ A precise stop beats a branch built on a guess. When one fires, leave the branch
 | The issue and the code or docs disagree | the drift report (step 2) | `NEEDS_CONTEXT` |
 | A breaking change (public API, schema, config, CLI, behavior other callers rely on) or a change outside the issue's scope | the change, why the criteria need it, the options with your recommendation | `NEEDS_CONTEXT` |
 | The same failure after two different attempts | the exact error, each attempt and why it failed, your best hypothesis, and an offer of [diagnose](../../diagnose/SKILL.md) to find the cause | `BLOCKED` |
-| A dependency isn't merged | the issue, and its open PR or branch if it has one | `BLOCKED` |
+| A dependency's work isn't in the base | the issue, and its open PR or branch if it has one | `BLOCKED` |
 
 An attempt is one hypothesis, changed and run; rerunning the same thing is not a second attempt. A small ambiguity the code settles is not a stop: decide it and record it in the logbook.
 
