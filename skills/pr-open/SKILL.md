@@ -12,7 +12,7 @@ metadata:
 
 Open or update one only when the user authorized it. When they asked for the text only, write nothing to git or GitHub and put the title and body in the reply.
 
-1. **Read the change.** The base is the branch the user named, else an open PR's base, else the default. Run `git fetch origin`, then read `git log --format='%h %s%n%b' origin/<base>..HEAD`, `git diff origin/<base>...HEAD`, and `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. With nothing ahead of the base, say so and stop. Leave uncommitted changes alone and mention them.
+1. **Read the change.** The base is the branch the user named, else an open PR's base, else the default. Run `git fetch origin`, then read `git log --format='%h %s%n%b' origin/<base>..HEAD`, `git diff origin/<base>...HEAD`, and `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. On the base branch, or with nothing ahead of it, say so, push nothing, and stop. Leave uncommitted changes alone and mention them.
 2. **Read the context:** the issue named by the user, branch, or commits; the repo's PR template; and its title rules (a title lint, commitlint, CONTRIBUTING, recent merged titles).
 3. **Write the body**, short, with every claim from the diff, a test, or a command you ran. Fill the repo's template in its order, delete its HTML comments, and mark empty required fields `n/a`. Without one, use the default below.
 4. **Write the title** in the repo's format, else `<type>(<domain>): [<ticket>] <summary>`: a Conventional Commits type (`!` when breaking), the module most of the diff touches, the ticket when there is one (`[#42]`), and a lowercase imperative summary of about 70 characters with no period: `fix(auth): [#42] reject expired refresh tokens`.

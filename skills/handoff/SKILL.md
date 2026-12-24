@@ -2,7 +2,7 @@
 name: handoff
 description: Pause work so another session or person can continue it, or resume work a previous session left.
 disable-model-invocation: true
-compatibility: Needs git. Uses the workspace skill's Baseline step, the verify skill for claims about the running app, and the logbook skill when the work has a logbook.
+compatibility: Needs git. Uses the verify skill for claims about the running app, and the logbook skill when the work has a logbook.
 ---
 
 # Handoff
