@@ -20,7 +20,7 @@ The lines the branch adds or changes since its merge-base with the default branc
 Remove a thing only when you can say what it costs, and look for its users first (code, tests, docs, configs, strings). When you can't tell what it is for, leave it and report it.
 
 - **Code**: reinvented helpers and near-copies; wrappers, options, and interfaces with one use; shims for APIs this branch introduced; guards for impossible states; casts and suppressions added to quiet a tool; debug output, dead code, and scratch files; reformatting and refactors the task didn't need.
-- **Comments**: ones that restate the code, narrate the edit, or talk to the reviewer; commented-out code; TODOs already done; statements that are no longer true. Where a rename says it better, rename and drop the comment.
+- **Comments**: ones that restate the code, narrate the edit, or talk to the reviewer; commented-out code; TODOs already done; notes the code or history shows are obsolete. Where a rename says it better, rename and drop the comment.
 
 ## What stays
 
@@ -30,7 +30,7 @@ Remove a thing only when you can say what it costs, and look for its users first
 
 ## Report, don't fix
 
-Anything that changes what a caller, user, or operator sees goes in the reply with its proposed fix: a swallowed error, a missing boundary check, a bug, a weakened or deleted test, an API that doesn't exist, a comment that contradicts the code. Untracked TODOs that are still open are listed there too.
+Anything that changes what a caller, user, or operator sees goes in the reply with its proposed fix: a swallowed error, a missing boundary check, a bug, a weakened or deleted test, an API that doesn't exist, a comment that contradicts the code where the code may be the wrong one. Untracked TODOs that are still open are listed there too.
 
 Finish with the project's checks no worse than before, using only what the project has set up. Leave the edits uncommitted unless a caller says otherwise.
 
