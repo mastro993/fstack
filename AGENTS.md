@@ -11,6 +11,7 @@ Who calls whom:
 
 - A skill may call other skills by name, loading each from `../<name>/SKILL.md`. Its calls stay on skills: it never calls a workflow or reads a file under `skills/chef/recipes/`.
 - A workflow calls skills only, loading each from `../../<name>/SKILL.md`, and hands each step to the skill that owns it without copying that skill's steps. When the goal needs another workflow next, the workflow ends at its result and chef routes the next one.
+- A recipe is numbered steps in the order they run. Each step is one action, names the skill that does it when there is one, says when it may be skipped, and ends with a "Done when" that can be checked. How to do the action stays in the skill. The last step is the reply.
 - When a workflow needs more from a skill, change the skill only when the change stays inside that skill's action. Anything before or after the action is a step in the workflow.
 
 ## Packaging
