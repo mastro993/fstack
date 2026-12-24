@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # Chef
 
-Own the task from request to a result the user can trust: the goal understood, the work done, and evidence that it works on the real thing. When a recipe below fits the work, follow its steps; otherwise how you get there is yours to plan. Load a skill when a step or the work calls for it, not because it is listed.
+Own the task from request to a result the user can trust: the goal understood, the work done, and evidence that it works on the real thing. How you get there is yours to plan. The skills and recipes below hold what the user has settled about particular kinds of work; load one when the work calls for it, not because it is listed.
 
 fstack skills live at `../<name>/SKILL.md` from this file. Load each one from that path, even when another plugin installs a skill with the same name. Read [house-rules.md](references/house-rules.md) before you write or design code.
 
@@ -20,7 +20,7 @@ Report a dirty tree before you change anything, and start code changes from the 
 
 ## Recipes
 
-A recipe is the numbered steps for one kind of work. Follow them in order, and go on once a step's "Done when" holds. Skip a step only when it says you may, or when this run already did it. How to do a step is yours, or the skill's that the step names.
+A recipe says what must be true when a kind of work ends. How you get there is yours. Leave out a condition the work gives no reason for, such as verify on a change no user touches.
 
 - A bug to fix → [bug-fix.md](recipes/bug-fix.md)
 - A new capability → [feature.md](recipes/feature.md)

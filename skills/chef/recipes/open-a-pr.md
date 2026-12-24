@@ -1,10 +1,15 @@
 # Open a PR
 
-Ends with a pull request ready for the user's merge and a watch on it. A PR that is already open and only has to ship keeps its content as its author left it: mark it ready unless the user asked for a draft, then go straight to step 5.
+Done when all of this is true:
 
-1. **Branch.** Commit the files that belong to the change on their own branch, named the repo's way, asking when it's unclear which belong. Leave unrelated changes in the tree and mention them. Done when the branch holds the whole change and nothing else.
-2. **Clean up, then review**, in that order so the review sees the final code. Skip both when this run already cleaned up and reviewed the branch. Otherwise, decide on [**deslop**](../../deslop/SKILL.md) as Cleanup in [SKILL.md](../SKILL.md) says, then run [**code-review**](../../code-review/SKILL.md) on `<base>...<head commit ID>` and fix what holds. Leave uncommitted work that isn't part of the change out of both. Done when every finding is fixed or declined with a reason, and the fixes are committed.
-3. **Verify** with [**verify**](../../verify/SKILL.md) when a user touches what changed (a UI, a CLI, an API). Not verified goes back to implement, and without a fix the run ends there with no PR. Inconclusive is not a pass: what it couldn't check goes in the PR's Verification section. Done when the verdict is verified or inconclusive, or no user touches the change.
-4. **Open** it with [**pr-open**](../../pr-open/SKILL.md), ready for review unless the user asked for a draft. A draft that was already open and only gets new work stays a draft. Hand over the goal, the base, the issues it resolves, and the evidence. Done when the PR is open and you hold its link.
-5. **Babysit** it with [**pr-babysit**](../../pr-babysit/SKILL.md) right away, without waiting to be asked, and with review rounds when the user asked to ship or merge it. The watch runs in the background until the PR is merged or closed, or the user says stop. Done when the watch is running.
-6. **Reply** once the watch is running: the PR's link and title, what review and verify found, and what is left to the user. When another recipe built the branch in this run, its reply comes with it.
+- **The branch holds the whole change and nothing else**, named the repo's way. Ask when it's unclear which files belong. Unrelated changes stay in the tree, and the reply mentions them.
+- **The PR's code was cleaned up, then reviewed**, in that order so the review saw the final code, before the PR opened. A branch implement built this session already has both. Any other gets [**deslop**](../../deslop/SKILL.md) when Cleanup in [SKILL.md](../SKILL.md) calls for it, then [**code-review**](../../code-review/SKILL.md) on `<base>...<head commit ID>`, with what holds fixed.
+- **What a user touches** (a UI, a CLI, an API) **was verified** with [**verify**](../../verify/SKILL.md) before the PR opened. Inconclusive is not a pass: what it couldn't check is in the PR's Verification section.
+- **The PR is open**, through [**pr-open**](../../pr-open/SKILL.md) with the goal, the base, the issues it resolves, and the evidence. It is ready for review unless the user asked for a draft, or it was already a draft and only got new work.
+- **[pr-babysit](../../pr-babysit/SKILL.md) is watching it** in the background, without waiting to be asked, until the PR is merged or closed or the user says stop. It runs review rounds when the user asked to ship or merge.
+
+A PR that is already open and only has to ship keeps its content as its author left it: only the last two apply, and it is marked ready.
+
+**Ends early**, with no PR, when verify says not verified and implement can't fix it.
+
+**Reply**, once the watch is running: the PR's link and title, what review and verify found, and what is left to the user. When another recipe built the branch in this run, its reply comes with it.
