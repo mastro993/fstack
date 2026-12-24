@@ -23,7 +23,7 @@
 > [!WARNING]
 > fstack is in early development. Expect frequent breaking changes between versions.
 
-fstack is a collection of specialized skills that simplify software engineering work. Each skill handles one focused task; [Chef](skills/chef/SKILL.md) orchestrates complete workflows by delegating work to subagents.
+fstack is a collection of specialized skills that simplify software engineering work. Each skill handles one focused task; [Chef](skills/chef/SKILL.md) takes a whole task from request to a checked result, using them where they help.
 
 ## 🍯 Quick start
 
@@ -64,7 +64,7 @@ For other apps, see [Install](#-install).
 | 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
-| 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [comment-sweep](skills/comment-sweep/SKILL.md) · [deslop](skills/deslop/SKILL.md) · [how](skills/how/SKILL.md) · [why](skills/why/SKILL.md) |
+| 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
 | 📋 **Track work and decisions** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
@@ -72,7 +72,7 @@ For other apps, see [Install](#-install).
 
 ## 🧂 Models Chef uses
 
-Chef can start a separate agent, called a subagent, for work like building or reviewing a change. `/fstack:setup-chef` shows the models your app can start, asks how much effort to use, and lets you confirm a model for each role.
+Chef does most work in your session. It starts a separate agent, called a subagent, for a fresh review, for parallel work, or to keep long output out of the way. `/fstack:setup-chef` shows the models your app can start, asks how much effort to use, and lets you confirm a model for each role.
 
 Setup saves one table per app in `~/.fstack/models.toml`. `PANEL` lists the models that take part in a [round table](skills/round-table/SKILL.md):
 
@@ -205,17 +205,17 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | tdd, code-review, verify, workspace |
+| implement | code-review, workspace |
 | handoff | workspace, verify, logbook |
-| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, workspace, writing, verify |
-| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
-| receiving-code-review | implement, tdd, code-review, verify, workspace |
-| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, tdd, code-review, verify, workspace |
+| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace, writing, verify |
+| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace |
+| receiving-code-review | implement, code-review, workspace |
+| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace |
 | technical-writing | writing |
 | clarify | feature-design, design, diagnose, implement |
-| diagnose | how, why, measure, spec-review, verify |
-| design | how, domain-driven-design, spec-review, measure, feature-design, round-table, workspace |
-| feature-design | how, design, domain-driven-design, ux-brainstorm, spec-review |
+| diagnose | measure, verify |
+| design | domain-driven-design, spec-review, measure, feature-design, round-table, workspace |
+| feature-design | design, domain-driven-design, ux-brainstorm, spec-review |
 | ux-brainstorm | domain-driven-design |
 | verification-skill | writing-for-agents |
 | round-table | workspace |
