@@ -46,7 +46,7 @@ A **unit** is one branch of work with what hangs off it: its pull request, its l
    With no logbook and no note, the commits, pull request, and issues are the trail. Done when every unit has a state and every source it has was read, or is named with its read error.
 
 3. **Sort** every finding into one bucket:
-   - **Waiting on the person**: a call only they can make. An open question in the trail, an assumption logged in place of their answer, a merge or approval, a product call, a contradicted claim, a runner's `NEEDS_CONTEXT`.
+   - **Waiting on the person**: a call only they can make. An open question in the trail, an assumption logged in place of their answer, a merge or approval, a product call, a contradicted claim, an owner's `BLOCKED`.
    - **Blocked**: a failing check, a conflict, a blocker issue whose work is unmerged.
    - **Changed**: what is different for a person using the product.
    - **Unchecked**: anything the trail claims that nobody checked. A logbook claim labeled "not run" or an entry with no verifier verdict, a line under handoff's "Unverified or claimed", a "Verified" line that ran on an older commit than the tip, a pull request checklist tick with no test or check run behind it, anything about the running app.

@@ -17,7 +17,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 4. Make the change everywhere it reaches: callers, docs, stored data. Leave out what nobody asked for. Never loosen a test to pass.
 5. After two failed attempts at the same failure, stop and report both.
 6. Run every check on the final commit, the caller's done-check last, and see the change work where users reach it, with **verify** when starting the app takes setup.
-7. Read the whole diff once and fix what you find. Add one fresh reviewer only when it touches what someone pays, stored data, permissions, or concurrent work: give it the diff and the request, not your reasoning, and ask for bugs and missed requirements. Use **code-review** when the diff is too large for one reader.
+7. Read the whole diff once and fix what you find. Add one fresh reviewer only when it touches what someone pays, stored data, permissions, or concurrent work: give it the diff and the request, not your reasoning, and ask for bugs and missed requirements. Use **code-review** when the diff is too large for one reader. After a fix, repeat step 6.
 
 Stop at the committed branch.
 
