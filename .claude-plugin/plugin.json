@@ -18,7 +18,6 @@
     "./skills/chef",
     "./skills/clarify",
     "./skills/code-review",
-    "./skills/comment-sweep",
     "./skills/create-issues",
     "./skills/logbook",
     "./skills/design",
@@ -28,7 +27,6 @@
     "./skills/domain-driven-design",
     "./skills/feature-design",
     "./skills/handoff",
-    "./skills/how",
     "./skills/implement",
     "./skills/measure",
     "./skills/pr-babysit",
@@ -46,7 +44,6 @@
     "./skills/ux-stress-test",
     "./skills/verification-skill",
     "./skills/verify",
-    "./skills/why",
     "./skills/workspace",
     "./skills/writing",
     "./skills/writing-for-agents"
