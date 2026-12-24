@@ -2,7 +2,7 @@
 name: clarify
 description: Turn a rough request into an agreed goal and done-check before work starts.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design, design, diagnose, and implement skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Hands off to the feature-design, design, diagnose, and implement skills from the same plugin, and confirms with same-page.
 ---
 
 # Clarify
@@ -20,7 +20,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
    - It turns on product behavior → **feature-design**.
    - It turns on how to build it, with no precedent → **design**, whose reply replaces the brief.
 3. Send the brief in chat, with the pushback, what each probe showed, and your assumptions. Make every choice that can be undone yourself. Write no files.
-4. When the brief changes what was asked or holds an open question, wait for agreement before any code. Ask one question at a time through the question tool, your recommendation first, pushback before the rest.
+4. When the brief changes what was asked or holds an open question, wait for agreement before any code. Ask one question at a time through the question tool, your recommendation first, pushback before the rest. After the last answer, confirm with **same-page**.
 5. Hand code to **implement** with the brief. A request asked as a question ends at the brief.
 
 **Reply:** the brief as a list: Goal, Change, Out of scope, Done when, Pushback, Assumptions; then the first question, if any. A small request gets only Goal and Done when.

@@ -2,7 +2,7 @@
 name: ux-brainstorm
 description: Explore a new screen, flow, or component with prototypes, then settle a plan to build from.
 disable-model-invocation: true
-compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, create-issues, and implement skills from the same plugin, and to chef for issues.
+compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, same-page, create-issues, and implement skills from the same plugin, and to chef for issues.
 ---
 
 # UX brainstorm
@@ -20,7 +20,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
    - Without it, ask the user where to look: their links, apps they admire, galleries, or a web search.
 4. **Pick a direction**, only when there is no component library or theme, or the user wants a new look. Show two or three that differ in structure, each with a name, a one-line thesis, linked references, and its trade-off, on one board (`RUN/directions.html`). Ask them to pick or mix, and wait.
 5. **Prototype** each area as `RUN/<area>.html`, with 2 to 4 variants, as [references/prototyping.md](references/prototyping.md) says, and check each with its Review checklist before showing it. Every variant obeys the decisions.
-6. **Let the user pick.** Render the prototypes without describing them. Reply with what they can't show (**Things to weigh**), the paths, and a one-line prompt: "1. Library: A popover · B side panel". Add a mix or change as a new letter, and ask again until each area has a pick. Record it in `decisions.md` and in `<body data-first-variant>`.
+6. **Let the user pick.** Render the prototypes without describing them. Reply with what they can't show (**Things to weigh**), the paths, and a one-line prompt: "1. Library: A popover · B side panel". Add a mix or change as a new letter, and ask again until each area has a pick. Record it in `decisions.md` and in `<body data-first-variant>`. Then confirm the decisions and picks together with **same-page**, unless the calling skill does it later.
 7. **Hand off.** Copy the approved files to `OUT`. In the project's own format, else `OUT/spec.md`, write: the decisions and picks in words with a screenshot; each state and its trigger; each element's project component; each token, or **new**; every string, icon, and aria-label; interactions with keyboard and focus; open questions. `OUT` is local, so nothing may depend on it. File issues with **create-issues** when the project uses them, with the area's screenshot.
 
 Ask before creating a component or icon that doesn't exist.

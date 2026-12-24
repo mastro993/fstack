@@ -35,6 +35,7 @@
     "./skills/resolve-merge-conflicts",
     "./skills/retrospective",
     "./skills/round-table",
+    "./skills/same-page",
     "./skills/setup-chef",
     "./skills/spec-review",
     "./skills/status",
