@@ -1,30 +1,22 @@
 # Handoff
 
-Follow the part for the user's pick, once they have made it.
-
-Other fstack skills this file names live at `../../<name>/SKILL.md` from this file; load them from there.
+Follow the part for the user's pick. Other fstack skills live at `../../<name>/SKILL.md` from this file.
 
 ## Build here
 
-This session runs the build and keeps its context for decisions; subagents write the code. Build from the commit that holds the docs, one slice at a time in the spec's order:
+From the commit that holds the docs, one slice at a time in the spec's order:
 
-1. **Build** in a fresh BUILD agent. Its brief opens with the brief's goal, then gives the absolute path of the implement skill to follow, the spec as its spec file, the slice and its acceptance checks as the done-check, and the branch: the first slice creates it, the others build on it. It follows implement up to its commit and reports the commits, the checks against the baseline, and the done-check's output. A report with a failing check gets a fresh BUILD agent with the same brief and that report.
-2. **Review** the whole branch once the last slice is in, as implement's step 7 says, from this session. Findings that hold go to one BUILD agent.
+1. **Build** each slice in a fresh BUILD agent. Its brief opens with the goal, then gives the absolute path of the implement skill, the spec as its spec file, the slice and its acceptance checks as the done-check, and the branch: the first slice creates it, the others build on it. It follows implement up to its commit and reports the commits, the checks against the baseline, and the done-check's output. On a failing check, start a fresh one with the same brief and that report.
+2. **Review** the whole branch after the last slice, as implement's step 7 says, from this session. Findings that hold go to one BUILD agent.
 
 Without subagents, follow the implement skill here for each slice.
 
-The reply gives the branch, each slice's commits and done-check output, and the review findings you declined. Done when every slice is committed and reviewed on one branch, with its acceptance checks passing.
+**Reply:** the branch, each slice's commits and done-check output, and the review findings you declined.
 
 ## New session
 
-Start a new session with the harness's own means (a new thread, session, or background agent). Without one, give the user a prompt to paste. The prompt names the spec and the ADRs, and says to follow the implement skill to build the spec's slices in order, as decided.
-
-A new session sees only what is on disk in its checkout: start it in this checkout, or in one that has the commit.
-
-Done when the new session is running, or the user holds the prompt.
+Start a new session with the harness's own means, in this checkout or one that has the commit; without one, give the user a prompt to paste. The prompt names the spec and the ADRs, and says to follow the implement skill to build the spec's slices in order, as decided.
 
 ## Issues
 
-Follow the create-issues skill to open issues for the spec. The contract is the spec, with its ADRs, glossary, and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Once they are filed, the reply says how to build them: with chef (`/chef implement #<n>`), here or in a new session.
-
-Done when the issues are filed, or their plan waits on the user's yes.
+Follow the create-issues skill. The contract is the spec, with its ADRs, glossary, and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Once they are filed, the reply says how to build them: with chef (`/chef implement #<n>`), here or in a new session.
