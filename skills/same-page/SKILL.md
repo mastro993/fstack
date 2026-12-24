@@ -15,7 +15,7 @@ A calling skill's rules win over these.
 2. Tell it back in your own words, not the user's phrases or a log of the chat: the problem and who has it, the goal, what was decided and why, what is out of scope.
 3. Draw what is easier to see than to read: a flow, states, how parts connect, before and after, a chart for numbers.
 4. Set apart what the user never said: your assumptions, what is still open, and anything that contradicts itself.
-5. Ask whether this is what they mean, and wait. On a correction, restate the part that changed and ask again.
+5. Ask whether this is what they mean and how to settle each contradiction, and wait. A plain yes doesn't settle one. On a correction, restate the part that changed and ask again.
 
 Write no files and start no work until they confirm.
 

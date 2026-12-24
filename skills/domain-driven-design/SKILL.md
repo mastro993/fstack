@@ -19,7 +19,7 @@ Run only the part the caller needs, and hand back to it. **Language**: [referenc
 
 ## Steps
 
-Draft steps 2 to 6, then ask what only the expert knows and would change a term, boundary, or aggregate, in one round of at most five, with the draft. Ask with concrete scenarios and your recommendation first: "A sprint's committed items and the backlog disagree for a few seconds. Does anything go wrong?" Once they answer, confirm the model with **same-page**, then write the files.
+Draft steps 2 to 6, then ask what only the expert knows and would change a term, boundary, or aggregate, in one round of at most five, with the draft. Ask with concrete scenarios and your recommendation first: "A sprint's committed items and the backlog disagree for a few seconds. Does anything go wrong?" Once they answer, confirm the model with **same-page**, unless the calling skill does it later, then write the files.
 
 1. **Ground**: the glossary, context map, every ADR, and docs; how modules are grouped and named; where rules live; external models coming in; shared tables; wide transactions. Judge the code against [references/review.md](references/review.md), with `file:line`.
 2. **Language**: [references/language.md](references/language.md). A word with two right meanings goes to step 4.
