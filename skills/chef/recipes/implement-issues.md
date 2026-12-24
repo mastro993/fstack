@@ -109,7 +109,7 @@ Done when full verification is at or above the baseline, every item is met or ma
 
 ### 6. Hand back
 
-Leave the branch committed and checked out. When the task asks for a pull request, chef routes the branch next, before the reply. Done when `git status` is clean on the issue's branch.
+Leave the branch committed and checked out. Chef routes the branch to its pull request next, before the reply, unless a caller takes the branch. Done when `git status` is clean on the issue's branch.
 
 **Reply:** in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped, and end the run there:
 
