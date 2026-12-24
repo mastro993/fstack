@@ -29,7 +29,8 @@ A recipe says what a kind of work must end with. Skip any part the work doesn't 
 - Issues to build → [implement-issues.md](recipes/implement-issues.md)
 - A pull request to open, ready, ship, or merge → [open-a-pr.md](recipes/open-a-pr.md)
 - Work of several PRs, or more than one session can finish → [plan.md](recipes/plan.md). A list one session can finish is ordinary work, also while the user is away: do its items in one run, each in its own commit, and settle its questions as Run until done says
-- A planned goal the user leaves to run on its own → [unattended.md](recipes/unattended.md)
+- One goal the user leaves to run until it's done → [unattended.md](recipes/unattended.md)
+- Planned work in several PRs the user leaves to run → [autopilot.md](recipes/autopilot.md)
 
 Anything else: plan it yourself, riskiest unknown first, each step ending in something you can check.
 
