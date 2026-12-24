@@ -7,6 +7,6 @@
 3. Assign it, and give each criterion a test, or a manual check when no test can prove it.
 4. Build with [**implement**](../../implement/SKILL.md), one commit per criterion.
 5. Check the diff against each criterion, take out anything the issue doesn't ask for, and rerun the checks after a change.
-6. Open its pull request, with the recipe chef routes for it.
+6. Open its pull request, with the recipe chef routes for it. An owner stops at its pushed draft instead.
 
 **Reply:** each criterion with its proof, the manual checks left, and follow-ups.
