@@ -1,12 +1,9 @@
 # Fix a bug
 
-Done when all of this is true:
+Ends with the root cause fixed on a branch, the failing check that showed the bug committed before the fix, and a fresh review.
 
-- **The cause is confirmed** at `file:line`, by the reproduction or by [**diagnose**](../../diagnose/SKILL.md), before any fix is written.
-- **The fault is fixed where it is**, not where it surfaced: in the code that broke when the state that triggers the symptom is legitimate, in what produced that state when it should never exist. The same fault elsewhere is fixed too, and damage already done to stored data is repaired or reported.
-- **The reproduction failed before the fix and passes after it**, on a branch built with [**implement**](../../implement/SKILL.md), as its first failing test and its done-check. No part of a fix that evidence ruled out is left.
-- **The final code has had its review**, as implement says.
-
-**Ends early** without a confirmed cause: no speculative fix, only the strongest hypothesis and what you need from the user.
+- **Cause before fix.** Reproduce the bug and confirm its cause before you change code. When the cause isn't plain from the reproduction and the code, use [**diagnose**](../../diagnose/SKILL.md), which says what confirms one. Without a confirmed cause, the run ends with the strongest hypothesis and what you need from the user, not with a speculative fix.
+- **Fix the fault, not where it surfaced.** When the state that triggers the symptom is legitimate, handle it where the code broke; when it should never exist, fix what produced it. Look for the same fault elsewhere, and for damage it already did to stored data.
+- **Build** with [**implement**](../../implement/SKILL.md), the reproduction as its first failing test and its done-check. A fix that evidence rules out is reverted whole before the next attempt. When implement stops after its two failed attempts, go back to the cause once with its report; a second stop ends the run with both reports.
 
 **Reply:** what was broken, the root cause at `file:line`, the fix with its branch, and the reproduction's output before and after.

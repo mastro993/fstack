@@ -10,9 +10,9 @@ fstack holds two kinds of document, and every change keeps each one its own kind
 Who calls whom:
 
 - A skill may call other skills by name, loading each from `../<name>/SKILL.md`. Its calls stay on skills: it never calls a workflow or reads a file under `skills/chef/recipes/`.
-- A workflow calls skills only, loading each from `../../<name>/SKILL.md`, and hands each part of the work to the skill that owns it without copying that skill's steps. When the goal needs another workflow next, the workflow ends at its result and chef routes the next one.
-- A recipe says what must be true when the work ends, as conditions that can be checked, and names the skill that owns each one. It leaves the route to the reader, who plans it better with the work in front of it, and states an order only where the result depends on it, such as a failing test committed before its fix. It ends with when to stop early and what the reply holds.
-- When a workflow needs more from a skill, change the skill only when the change stays inside that skill's action. Anything before or after the action belongs to the workflow.
+- A workflow calls skills only, loading each from `../../<name>/SKILL.md`, and hands each step to the skill that owns it without copying that skill's steps. When the goal needs another workflow next, the workflow ends at its result and chef routes the next one.
+- A recipe guides how skills and other models are coordinated toward one clear final goal. It opens with what the work ends with, says which skill does each part and what is handed over, and states an order only where the result depends on it. How a part is done stays in its skill, and the rest of the route is the reader's.
+- When a workflow needs more from a skill, change the skill only when the change stays inside that skill's action. Anything before or after the action is a step in the workflow.
 
 ## Packaging
 

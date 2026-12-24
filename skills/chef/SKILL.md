@@ -20,7 +20,7 @@ Report a dirty tree before you change anything, and start code changes from the 
 
 ## Recipes
 
-A recipe says what must be true when a kind of work ends. How you get there is yours. Leave out a condition the work gives no reason for, such as verify on a change no user touches.
+A recipe says what a kind of work must end with. Skip any part the work doesn't need.
 
 - A bug to fix → [bug-fix.md](recipes/bug-fix.md)
 - A new capability → [feature.md](recipes/feature.md)
