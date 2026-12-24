@@ -14,7 +14,7 @@ A table, an endpoint, a heart button, and a sort: about 300 non-test lines over 
 
 Contract: slots at checkout; 20 orders per slot; full slots unavailable; reschedule until 2 hours before; couriers see orders by slot; at most 150 ms added to checkout at p95. About 900 lines across checkout, ordering, and the courier app. Triggers: size, feature flag. Parent "Scheduled deliveries" with
 
-1. "Customers can book a delivery slot at checkout": tracer bullet behind `scheduled_delivery`, slots shown to couriers as a plain list. Real app: pick tomorrow's 10:00 slot and pay, and the order page shows it. Performance: checkout p95 on the 500-order seed, baseline on main first, fails above baseline plus 150 ms.
+1. "Customers can book a delivery slot at checkout": tracer bullet behind `scheduled_delivery`, slots shown to couriers as a plain list. Real app: pick tomorrow's 10:00 slot and pay, and the order page shows it. Performance: checkout p95 on the 500-order seed, baseline on main first, fails above baseline plus 150 ms. Trigger: size.
 2. "Full slots can't be booked". Blocked by 1. Trigger: size, business rule.
 3. "Customers can reschedule until 2 hours before". Blocked by 1; parallel with 2 (order page, not slot service). Trigger: size, path.
 4. "Couriers see orders grouped by slot". Blocked by 1; parallel with 2 and 3 (courier app only). Trigger: size, interface.

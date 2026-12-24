@@ -37,6 +37,8 @@ Result:           The command returns <result>. / You see <result>.
 
 ## Example
 
+This procedure follows the rules:
+
 ```md
 ## Rotate the signing key
 

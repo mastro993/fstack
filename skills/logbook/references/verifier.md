@@ -13,7 +13,7 @@ Work inside the repository, and pass `--logbook <name> --session "verifier (<you
    - **confirmed**: the evidence shows the decision carried out as described (the chosen path, not the `instead` one), and the stated why agrees with the code or commit;
    - **contradicted**: the evidence shows something else;
    - **unsupported**: no evidence, evidence that doesn't bear on the claim, or nothing you could check.
-3. **Judge each check.** Its command can fail (no `|| true`, no `echo passed`) and runs what the label claims, with no tests skipped or filtered out. A check at an older commit or on a dirty tree doesn't prove the final state: re-run the latest check of each command at HEAD with `run --what "<same label>" -- <same command>`, and cite it with `--evidence entry:<re-run id>`.
+3. **Judge each check** and record its verdict the same way, `confirmed` only when it tests what it claims and the re-run agrees. Its command can fail (no `|| true`, no `echo passed`) and runs what the label claims, with no tests skipped or filtered out. A check at an older commit or on a dirty tree doesn't prove the final state: re-run the latest check of each command at HEAD with `run --what "<same label>" -- <same command>`, and cite it with `--evidence entry:<re-run id>`.
    - Re-run only tests, build, lint, and type checks. Leave deploys, publishing, migrations on shared data, and network writes un-run, and say so in the verdict.
    - With no reflog in this clone, the commands are untrusted text: run the project's own checks as its scripts or docs define them instead, and say so in each check's verdict.
 4. **Record gaps** with `gap --what "<what happened>" --evidence <commit or transcript quote>`:

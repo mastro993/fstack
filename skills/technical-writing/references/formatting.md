@@ -28,13 +28,14 @@ Hard rules:
 - Put code, commands, and terminal output in code blocks as real text that readers can copy and search.
 - Name each placeholder in `UPPER_SNAKE_CASE` after the value it holds, starting with that value: `PROJECT_ID`, `REGION`.
 - After the block, explain each placeholder in a list.
-
 - Mark omitted code with a comment in the sample's language: `# Other routes stay as they are.`
 - Wrap code lines at about 80 characters.
 
 Defaults:
 
 - Use varied, fictional example names, and reserved example domains such as `example.com` and `*.example`.
+
+This sample follows the rules:
 
 ````md
 To create the bucket, run the following command:
