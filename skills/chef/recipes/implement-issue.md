@@ -18,7 +18,7 @@ Every issue's run ends with exactly one status, as its reply's last line: `STATU
 
 **You own the contract and the hand-back. [implement](../../implement/SKILL.md) builds the code, [handoff](../../handoff/SKILL.md) resumes a paused branch, and [logbook](../../logbook/SKILL.md) keeps the decisions.**
 
-The run ends at the **hand-back**: the branch, committed and checked out, and the reply. Merging it and the next issue are the user's calls, made after the run.
+This recipe ends at the **hand-back**: the branch, committed and checked out. Chef then takes it to its pull request, unless a caller takes the branch. Merging and the next issue are the user's calls.
 
 The **base** is the up-to-date default branch, unless the caller names a base branch, such as the branch of the pull request below it in a stack. The issue's branch starts from the base, a blocker counts as merged when its work is in the base, and every diff runs from the base. Never build on another issue's unmerged branch, except a base the caller named.
 
@@ -105,11 +105,11 @@ Done when full verification is at or above the baseline, every item is met or ma
 
 ## 6. Hand back
 
-Leave the branch committed and checked out. Chef routes the branch to its pull request next, before the reply, unless a caller takes the branch. Done when `git status` is clean on the issue's branch.
+Leave the branch committed and checked out. A `DONE` branch goes to its pull request before the reply; with any other status the reply says what it waits on. Done when `git status` is clean on the issue's branch.
 
-**Reply:** in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped, and end the run there:
+**Reply:** in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped:
 
-**#27 Search results show the shelf location**, branch `27-shelf-location`, 2 commits
+**#27 Search results show the shelf location**, branch `27-shelf-location`, 2 commits, PR #41 ready for review
 
 - [x] Each result shows its shelf code, like `B-12`: `result shows shelf code` in `test/search.test.js`
 - [x] A book with no shelf says `Not shelved`: `unshelved book says so` in `test/search.test.js`
