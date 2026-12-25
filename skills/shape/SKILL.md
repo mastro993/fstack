@@ -13,7 +13,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 
 The user decides scope, behavior, and UX. A product choice you make for them is an **assumption**, listed for them to overrule. Write no project docs before step 7.
 
-With nobody to answer, take your recommendation at every question, make the technical choices yourself, and skip **recap**. A choice that can't be undone goes under the spec's open questions.
+With nobody to answer, take your recommendation at every question, make the technical choices yourself, skip **recap**, and stop at the reply. A choice that can't be undone goes under the spec's open questions.
 
 1. **Ground.** Before replying, read every ADR, the glossary, the README, the docs and code the idea touches (`file:line`), and tracker issues about it. Research how established products solve it, with Exa, else web search, saying so. Use MECHANICAL agents in parallel.
 2. **Challenge.** Open with the brief: the problem, who has it, what counts as success, what is out of scope, in the glossary's words. Then what is wrong with the idea as stated, each point with its evidence, and the shape you would give it instead.
