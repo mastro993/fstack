@@ -210,7 +210,6 @@ If you install only some skills, include the ones they call:
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | receiving-code-review | implement, code-review, verify, workspace |
-| create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | technical-writing | writing |
 | clarify | shape, design, diagnose, implement, recap |
 | diagnose | measure, verify |
