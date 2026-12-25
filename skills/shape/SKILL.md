@@ -17,11 +17,12 @@ With nobody to answer, take your recommendation at every question, make the tech
 
 1. **Ground.** Before replying, read every ADR, the glossary, the README, the docs and code the idea touches (`file:line`), and tracker issues about it. Research how established products solve it, with Exa, else web search, saying so. Use MECHANICAL agents in parallel.
 2. **Challenge.** Open with the brief: the problem, who has it, what counts as success, what is out of scope, in the glossary's words. Then what is wrong with the idea as stated, each point with its evidence, and the shape you would give it instead.
-3. **Interview** about the product, in rounds of up to five questions through the question tool, the first in the same reply. Go from the problem to the edge cases, and keep going until no open question would change the spec, or the user stops you: what is left becomes an assumption. The first question is your shape (Recommended) against theirs.
+3. **Interview** about the product through the question tool, starting in the same reply, from the problem to the edge cases. Keep going until no open question would change the spec, or the user stops you: what is left becomes an assumption. The first question is your shape (Recommended) against theirs.
+   - Keep the questions few: only what would change the spec and only the user knows. When the shaping is very big, propose splitting it into several rounds, naming what each settles.
    - Say what people will see, gain, or lose, with two to four options, your recommendation first. For a fact, offer the likely answers and "I don't know". Flag an option that changes today's behavior or a recorded decision.
    - Show what the options mean: an example with real-looking data, a diagram, or a mockup. Use **shape-ux** when the user is unsure how a screen or flow should work.
    - Number the decisions.
-4. **Model the domain** during the interview with **domain-driven-design**: its language part from the first round, its architecture part once the rules are clear. Its questions join your rounds.
+4. **Model the domain** during the interview with **domain-driven-design**: its language part from the first round, its architecture part once the rules are clear. Its questions join yours.
 5. **Make the technical choices** with **design**, each tied to the numbered decision or constraint behind it. First ask whether to make them together or leave them to you, unless the user already said.
    - **Together:** decide the obvious ones, and ask about the rest as in step 3, with what each option costs.
    - **Yours:** decide them all.
