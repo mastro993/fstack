@@ -17,7 +17,7 @@ Depth, per subdomain: **full** (its own context, aggregates, events, hexagonal),
 
 ## Inside another workflow
 
-Run only the part the caller needs, and hand back to it. **Language**: [references/language.md](references/language.md), its questions joining the caller's round. **Architecture**: steps 1 and 3 to 6, reusing its grounding; write the ADRs, and return the depths, contexts, architecture, and aggregates with their reasons. Return glossary and context map changes as proposals: **shape** and **shape-ux** write them once approved, any other caller puts them in its reply.
+Run only the part the caller needs, and hand back to it. **Language**: [references/language.md](references/language.md), its questions joining the caller's round. **Architecture**: steps 1 and 3 to 6, reusing its grounding; write the ADRs, and return the depths, contexts, architecture, and aggregates with their reasons. Return glossary and context map changes as proposals.
 
 ## Steps
 
@@ -31,4 +31,4 @@ Draft steps 2 to 6, then ask what only the expert knows and would change a term,
 6. **Model**, full depth only: [references/tactical.md](references/tactical.md). Group only what one invariant must change together. Each aggregate names its invariants, references others by identity, and lists its events. Check it against review.md.
 7. **Record**, in the project's places, else as [references/formats.md](references/formats.md) says: `GLOSSARY.md`, `docs/context-map.md` with a Mermaid diagram, and an ADR where a real alternative existed. Write no production code.
 
-**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, Files; then an offer of **shape**, or **implement** in a new session.
+**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, the glossary and context map text to approve (outside the 800 words), Files; then an offer of **shape**, or **implement** in a new session.
