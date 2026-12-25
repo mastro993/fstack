@@ -21,7 +21,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 
 The project's own numbers win. **Split triggers**, each named on the issue it creates:
 
-- **Size** above S: thin end-to-end slices, happy path first.
+- **Size** above S, or near its limit as step 2 says: thin end-to-end slices, happy path first.
 - **Refactor first**: a behavior-preserving refactor the change needs.
 - **Variants** with their own acceptance criteria.
 - **Release ordering**: expand, migrate, contract.
@@ -31,7 +31,7 @@ The project's own numbers win. **Split triggers**, each named on the issue it cr
 Never issues of their own: a layer with nothing to check, "write tests", "update docs", or anything that breaks main when merged alone. A bug is one issue, failing test first, unless a mitigation, refactor, data repair, or observability has to ship before the fix.
 
 1. Read the contract and number its requirements (R1, R2, …) with their sources. Note every doc the work adds or changes: ADRs, glossary, context map, `DESIGN.md`, `SECURITY.md`, docs pages. Find the tracker, its labels, and open issues that already cover the work. With no tracker, or when the user asks, the output is a plan file ([references/plan-file.md](references/plan-file.md)).
-2. Estimate the diff, code the repository doesn't have yet included, and take the high end. At three quarters of the S limit, or when an open question could push it past the limit, the tier is M. Pick the tier, and list the triggers that fire, against [references/examples.md](references/examples.md).
+2. Estimate the diff, code the repository doesn't have yet included, and take the high end. At three quarters of the S limit, or when an open question could push it past the limit, the tier is at least M. Pick the tier, and list the triggers that fire, against [references/examples.md](references/examples.md).
 3. Draft the issues with the template below, for someone who never saw this conversation. For M and L, the first is the **tracer bullet**, the thinnest path through every layer. Next, as early as its blockers allow, the one that commits to something that can't be undone: a stored format, a public API, a migration. L starts with its spikes.
    - The parent, or the only issue, holds the full spec. Link it instead when it is already on the default branch.
    - Each doc change goes in one issue, the first whose code needs it, with the exact text of an ADR, glossary, context map, `DESIGN.md`, or `SECURITY.md` change. The pull request that implements the issue writes it.
