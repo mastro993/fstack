@@ -11,14 +11,14 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
 
-The user decides scope, behavior, and UX. A product choice you make for them is an **assumption**, listed for them to overrule. Write no project docs before step 7.
+The user decides scope, behavior, and UX. A product choice you make for them, or a part of their request you leave out, is an **assumption**, listed for them to overrule. Write no project docs before step 7.
 
 With nobody to answer, take your recommendation at every question, make the technical choices yourself, skip **recap**, and stop at the reply. A choice that can't be undone goes under the spec's open questions.
 
 1. **Ground.** Before replying, read every ADR, the glossary, the README, the docs and code the idea touches (`file:line`), and tracker issues about it. Research how established products solve it, with Exa, else web search, saying so. Use MECHANICAL agents in parallel.
 2. **Challenge.** Open with the brief: the problem, who has it, what counts as success, what is out of scope, in the glossary's words. Then what is wrong with the idea as stated, each point with its evidence, and the shape you would give it instead.
 3. **Interview** about the product through the question tool, starting in the same reply, from the problem to the edge cases. Keep going until no open question would change the spec, or the user stops you: what is left becomes an assumption. The first question is your shape (Recommended) against theirs.
-   - Keep the questions few: only what would change the spec and only the user knows. When the shaping is very big, propose splitting it into several rounds, naming what each settles.
+   - Keep the questions few: only what would change the spec and only the user knows. When the shaping is very big, propose splitting it into several rounds, naming what each settles, and ask now only what could change the split.
    - Say what people will see, gain, or lose, with two to four options, your recommendation first. For a fact, offer the likely answers and "I don't know". Flag an option that changes today's behavior or a recorded decision.
    - Show what the options mean: an example with real-looking data, a diagram, or a mockup. Use **shape-ux** when the user is unsure how a screen or flow should work.
    - Number the decisions.
