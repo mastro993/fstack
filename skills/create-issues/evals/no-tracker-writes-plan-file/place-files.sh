@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 here="$(dirname "$0")"
-fd="$here/../../../shape-feature/evals"
+fd="$here/../../../shape/evals"
 a="$here/../splits-spec-and-waits-for-approval/files"
 cp -R "$fd/challenges-idea-before-interview/files/." .
 mkdir -p bin

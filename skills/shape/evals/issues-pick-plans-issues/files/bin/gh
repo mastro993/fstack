@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stub gh CLI for shape-feature evals: issues and pull requests for millbrook/readwell.
+"""Stub gh CLI for shape evals: issues and pull requests for millbrook/readwell.
 
 `git push` to origin lands in ./remote/readwell.git (see place-files.sh). A pull request is merged by
 a simulated maintainer on the second time its state is read after it was opened: its head is merged

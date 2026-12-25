@@ -1,5 +1,5 @@
 interface:
   display_name: "Shape UX"
-  short_description: "Explore a UI with prototypes before building"
+  short_description: "Settle how a UI should work, with prototypes"
 policy:
   allow_implicit_invocation: false
