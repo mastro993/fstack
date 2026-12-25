@@ -41,6 +41,7 @@ fstack skills live at `../<name>/SKILL.md` from this file; load them from there.
 ## Rules
 
 - Do reversible work without asking. Pause before force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
+- The glossary, the context map, and any other domain model doc change only while shaping with the user, who approves the wording first. In any other work, leave them as they are and propose the change in the reply. ADRs are yours to write.
 - An issue or pull request link alone is something to read, not a request to build.
 - Implementing an issue ends in a pull request. Any other change ends at its branch, and the reply asks whether to open one, unless the user already said.
 - A pull request is ready for review only when you are convinced it is; until then it is a draft. Once ready, babysit it.

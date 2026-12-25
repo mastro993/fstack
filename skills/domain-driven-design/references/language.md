@@ -11,4 +11,4 @@ Run it whenever domain words come up: in step 2 of this skill, or during another
    - **Hidden events** behind "when…", "after…", "if that happens…", "notify…": name them.
    - **Implicit concepts** behind a flag, a status code, a cluster of conditionals, or an awkward method name: give them the experts' term.
 3. Settle each term from the code and docs when you can. When the user's word differs from the project's, name the project's term and use it from then on. When only the user can say, ask a concrete scenario with realistic names and two to four answers: "Ana returns one item from a shipped order. Is that a *cancellation*, a *return*, or something else?"
-4. Write each term into `GLOSSARY.md` in the turn it is settled, per [formats.md](formats.md#glossary), with its code name and the words to avoid.
+4. Draft the entry for each settled term, per [formats.md](formats.md#glossary), with its code name and the words to avoid, for the user to approve before it goes into `GLOSSARY.md`.

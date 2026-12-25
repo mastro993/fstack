@@ -22,4 +22,4 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 
 Start from the caller's grounding, and hand back each decision with its reasons and its ADR path or precedent.
 
-**Reply:** the decision, the data shape, a short table of the shapes against the constraints, why the others lost, what a prototype or review showed, the ADR path, and an offer to file issues with **create-issues** or build with **implement**.
+**Reply:** the decision, the data shape, a short table of the shapes against the constraints, why the others lost, what a prototype or review showed, the ADR path, proposed glossary or context map changes, and an offer to file issues with **create-issues** or build with **implement**.
