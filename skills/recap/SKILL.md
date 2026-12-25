@@ -1,11 +1,11 @@
 ---
-name: read-back
+name: recap
 description: Restate everything agreed so far in the agent's own words, with diagrams where they help, so you can confirm you both mean the same thing.
 disable-model-invocation: true
 compatibility: Works best with a harness that renders Mermaid or HTML inline.
 ---
 
-# Read-back
+# Recap
 
 **Goal:** the user can tell at a glance whether you understood them, and corrects you before anything is built on a misunderstanding.
 

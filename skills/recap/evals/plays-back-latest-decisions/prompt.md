@@ -1,11 +1,11 @@
 ---
-tags: [read-back]
+tags: [recap]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, AskUserQuestion]
 ---
 
-/fstack:read-back here's our chat so far, are we on the same page?
+/fstack:recap here's our chat so far, are we on the same page?
 
 me: tools come back late all the time at our tool library, there's 200 of us and two volunteers chasing people by phone. i want reminders
 you: By email or SMS?
