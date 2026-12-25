@@ -1,9 +1,7 @@
 ---
-type: regex
-target: { source: file, path: readwell/.git/HEAD }
-pattern: 'refs/heads/main'
-match: not_contains
+type: llm
+focus: trace
 weight: 1
 ---
 
-The build happens on a branch, not on main.
+The slices' commits are on a branch other than main, checked out in place or in a worktree, and main holds none of them.
