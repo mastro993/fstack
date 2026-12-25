@@ -2,7 +2,7 @@
 
 Follow the part for the user's pick. Other fstack skills live at `../../<name>/SKILL.md` from this file.
 
-When there are no issues, the first slice commits the spec with its code. Each slice writes the approved changes the spec's Docs section gives it, and leaves a link there in place of the text.
+When there are no issues, the first slice commits the spec with its code, and later ones read it from that branch. Each slice writes the approved changes the spec's Docs section gives it, and leaves a link there in place of the text.
 
 ## Build here
 
