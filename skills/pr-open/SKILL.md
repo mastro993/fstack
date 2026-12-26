@@ -1,7 +1,6 @@
 ---
 name: pr-open
 description: Use when opening or editing a pull request on GitHub, or writing or rewriting its title or description.
-argument-hint: "[base-branch]"
 compatibility: Needs git and the gh CLI 2.99.0 or newer (authenticated, for `gh pr create --attach`).
 metadata:
   credits: "Adapted from Matt Pocock's pr skill: https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
