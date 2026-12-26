@@ -1,7 +1,6 @@
 ---
 name: spec-review
 description: Get an independent review of a spec, plan, or claim before anyone builds from it or acts on it.
-argument-hint: "[file]"
 disable-model-invocation: true
 compatibility: Uses fresh read-only subagents as reviewer and verifier when the harness has them, else reviews as one agent and says so.
 ---
