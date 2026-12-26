@@ -15,6 +15,7 @@
     "workflow"
   ],
   "skills": [
+    "./skills/10x-win-hunt",
     "./skills/chef",
     "./skills/clarify",
     "./skills/code-review",

@@ -63,7 +63,7 @@ For other apps, see [Install](#-install).
 | --- | --- |
 | 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [shape](skills/shape/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [shape-ux](skills/shape-ux/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
-| 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
+| 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [10x-win-hunt](skills/10x-win-hunt/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
 | 📋 **Track work and decisions** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
 | 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
@@ -219,6 +219,7 @@ If you install only some skills, include the ones they call:
 | domain-driven-design | recap |
 | verification-skill | writing-for-agents |
 | round-table | workspace |
+| 10x-win-hunt | workspace, implement, measure, pr-open, code-review, verify |
 | chef | every other fstack skill |
 
 Some skills offer a next step, such as opening issues or building from a spec. Install the skill they name if you want to take that step.
