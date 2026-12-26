@@ -9,7 +9,7 @@ The project's own instructions and the style of the code beside your change win 
 - Make each decision once, where the input arrives, and pass the result down as a plain value.
 - Test through the public interface, with expected values from the requirement. Pass the clock, the network, and the mail transport in; don't patch them.
 - Read a library's installed source or types before you first call it. A check that passes only on a rerun is a finding to report.
-- Credit only people in commits and PRs: no AI co-author trailer, no "Generated with …".
+- Each commit passes the checks, except a fix's failing test. Credit only people in commits and PRs: no AI co-author trailer, no "Generated with …".
 
 ## By what the change touches
 
