@@ -2,7 +2,7 @@
 name: domain-driven-design
 description: 'Settle a project''s shared language and decide its module and service boundaries.'
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the shape-feature, recap, and implement skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the shape, recap, and implement skills from the same plugin.
 ---
 
 # Domain-driven design
@@ -29,4 +29,4 @@ Draft steps 2 to 6, then ask what only the expert knows and would change a term,
 6. **Model**, full depth only: [references/tactical.md](references/tactical.md). Group only what one invariant must change together. Each aggregate names its invariants, references others by identity, and lists its events. Check it against review.md.
 7. **Record**, in the project's places, else as [references/formats.md](references/formats.md) says: `GLOSSARY.md`, `docs/context-map.md` with a Mermaid diagram, and an ADR where a real alternative existed. Write no production code.
 
-**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, Files; then an offer of **shape-feature**, or **implement** in a new session.
+**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, Files; then an offer of **shape**, or **implement** in a new session.
