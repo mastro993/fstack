@@ -38,7 +38,7 @@ Use the code-review skill in its place, run from this session, when the diff is 
 
 Findings are claims to check: fix the ones that hold, decline the others with a reason, and rerun the checks after the fixes. One round is enough. When a change needed a fresh reviewer and none could start, say the review wasn't independent.
 
-Stop at the committed branch: pushing, opening a pull request, and merging are the user's call.
+Stop at the committed branch: pushing, opening a pull request, and merging belong to the user, or to the workflow that called.
 
 ## Reply
 
