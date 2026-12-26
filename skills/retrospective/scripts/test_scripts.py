@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for sessions.py on hand-written transcripts and prs.py with a stand-in for gh: python3 test_scripts.py"""
+"""Tests for sessions.py and waits.py on hand-written transcripts and prs.py with a stand-in for gh: python3 test_scripts.py"""
 
 import json
 import os
@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -108,6 +109,65 @@ class SessionsTest(unittest.TestCase):
     def test_match_keeps_only_sessions_in_matching_folders(self):
         index, _ = self.run_script({"a/s1.jsonl": CLAUDE, "b/rollout-a.jsonl": CODEX}, "--match", "/work/api")
         self.assertEqual([r["cwd"] for r in index], ["/work/api"])
+
+
+def at(second):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3600 + second))
+
+
+def call(id_, second, command, name="Bash"):
+    return {**agent({"type": "tool_use", "id": id_, "name": name, "input": {"command": command}}),
+            "cwd": "/work/shop", "timestamp": at(second)}
+
+
+def result(id_, second, text="ok", error=False):
+    return user([{"type": "tool_result", "tool_use_id": id_, "content": text, "is_error": error}], timestamp=at(second))
+
+
+class WaitsTest(unittest.TestCase):
+    def run_script(self, transcripts, *args):
+        root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, root, True)
+        for name, records in transcripts.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("\n".join(json.dumps(r) for r in records) + "\n{cut off mid-line")
+        out = subprocess.run([sys.executable, str(HERE / "waits.py"), "--root", str(root), *args],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        header, *rows = out.stdout.strip().split("\n")
+        return [dict(zip(header.split("\t"), row.split("\t"))) for row in rows]
+
+    def test_runs_of_one_command_add_up_across_sessions_and_subagents(self):
+        first = [call("a", 0, "cd /work/shop && CI=1 npm run test -- cart"), result("a", 60),
+                 call("b", 70, "git status"), result("b", 71)]
+        rows = self.run_script({
+            "p/s1.jsonl": first,
+            "p/s1-resumed.jsonl": first,
+            "p/s1/subagents/agent-1.jsonl": [call("c", 0, "npm run test"),
+                                             result("c", 120, "Exit code 137", error=True)]})
+        self.assertEqual([r["command"] for r in rows], ["npm run test", "git status"])
+        self.assertEqual([rows[0][k] for k in ("runs", "sessions", "total_s", "median_s", "longest_s", "exhausted")],
+                         ["2", "2", "180", "90.0", "120.0", "1"])
+        self.assertTrue(rows[0]["longest_file"].endswith("agent-1.jsonl"))
+
+    def test_waits_on_people_and_other_folders_are_left_out(self):
+        rows = self.run_script({"p/s1.jsonl": [
+            call("a", 0, "", name="AskUserQuestion"), result("a", 900),
+            call("b", 900, "npm publish"), result("b", 1800, REJECTION, error=True),
+            call("c", 1800, "cat build.log"), result("c", 1801, "the job timed out")]}, "--match", "/work/shop")
+        self.assertEqual([(r["command"], r["exhausted"]) for r in rows], [("cat build.log", "0")])
+        self.assertEqual(self.run_script({"p/s1.jsonl": [call("a", 0, "make"), result("a", 9)]}, "--match", "/work/api"), [])
+
+    def test_codex_calls(self):
+        rows = self.run_script({"rollout-a.jsonl": [
+            {"timestamp": at(0), "type": "session_meta", "payload": {"cwd": "/work/api"}},
+            {"timestamp": at(1), "type": "response_item", "payload": {
+                "type": "function_call", "name": "shell", "call_id": "x",
+                "arguments": json.dumps({"command": ["bash", "-lc", "cargo build --release"]})}},
+            {"timestamp": at(41), "type": "response_item", "payload": {
+                "type": "function_call_output", "call_id": "x", "output": "Finished"}}]}, "--match", "/work/api")
+        self.assertEqual([(r["command"], r["total_s"]) for r in rows], [("cargo build --release", "40")])
 
 
 # gh for repo o/r, signed in as "me": `pr list` prints $GH_DATA's "prs" by the searched author
