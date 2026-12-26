@@ -28,6 +28,7 @@
     "./skills/handoff",
     "./skills/implement",
     "./skills/measure",
+    "./skills/perf-hunter",
     "./skills/pr-babysit",
     "./skills/pr-open",
     "./skills/receiving-code-review",
