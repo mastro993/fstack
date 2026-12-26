@@ -2,7 +2,7 @@
 name: implement
 description: Take a code change from request to a tested, reviewed commit on its own branch.
 disable-model-invocation: true
-compatibility: Needs git and the project's own checks. Uses the workspace, code-review, and verify skills from the same plugin when a change calls for them, and a fresh subagent for the review when the harness has one.
+compatibility: Needs git and the project's own checks. Uses the workspace, code-review, and verify skills from the same plugin when a change calls for them, and a fresh subagent for the review of a risky change when the harness has one.
 ---
 
 # Implement
@@ -28,11 +28,15 @@ Know which checks already fail before you start. Run what covers the code you ar
 
 ## Review
 
-Once the work is committed, one fresh subagent that didn't write it reviews `<base>...HEAD`. Give it the refs, the goal, the request in the user's words, and the spec's path when there is one, and none of your reasoning, so it doesn't share your blind spots. Ask for bugs with the input that triggers them and for requirements missed, in code the diff touches, and nothing on style.
+Once the work is committed, read `<base>...HEAD` yourself against the request, once, and fix what you find.
 
-Use the code-review skill in its place, run from this session, when the diff is too large for one reader, or when it changes who may do what or rewrites data that can't be restored. When a caller reviews the whole branch itself, leave the review to it.
+Add a fresh reviewer, one subagent that didn't write the change, only when a mistake would be hard to undo or hard for the checks to show: the change decides what someone pays or is owed, migrates or rewrites stored data, changes who may do what, or runs at the same time as something that shares its data. The user or a caller can also ask for one. For any other change a second reader costs about as much as the work and rarely finds what the checks missed.
 
-Findings are claims to check: fix the ones that hold, decline the others with a reason, and rerun the checks after the fixes. One round is enough. Without subagents, read the diff yourself and say the review wasn't independent.
+Give the reviewer the refs, the goal, the request in the user's words, and the spec's path when there is one, and none of your reasoning, so it doesn't share your blind spots. Ask for bugs with the input that triggers them and for requirements missed, in code the diff touches, and nothing on style.
+
+Use the code-review skill in its place, run from this session, when the diff is too large for one reader, or when it rewrites data that can't be restored. When a caller reviews the whole branch itself, leave the review to it.
+
+Findings are claims to check: fix the ones that hold, decline the others with a reason, and rerun the checks after the fixes. One round is enough. When a change needed a fresh reviewer and none could start, say the review wasn't independent.
 
 Stop at the committed branch: pushing, opening a pull request, and merging are the user's call.
 

@@ -1,6 +1,6 @@
 # Plan the work
 
-For work of several units or PRs, or a goal to run unattended. Ends with a done-check that fails today and units in order, each with its own check; chef routes the units next.
+For work of several PRs, or more than one session can finish. Ends with a done-check that fails today and units in order, each with its own check; chef routes the units next.
 
 - **Decisions.** List what the work turns on. A decision is **one-way** when it breaks something outside the repo relies on, deletes or rewrites stored data, or fixes a format or API others will build on. Settle one-way decisions before anything builds on them, with [**design**](../../design/SKILL.md), and open product decisions with [**feature-design**](../../feature-design/SKILL.md). Make the rest yourself and list them as assumptions.
 - **Done-check first.** Make it runnable and run it on today's code before any other work: a script or test committed on the branch that will carry the plan, a scenario through [**verify**](../../verify/SKILL.md), or a number through [**measure**](../../measure/SKILL.md). It fails, and that output is the **baseline**. One that passes means the work is done or the check is wrong: settle which with the user.
