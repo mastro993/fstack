@@ -206,7 +206,7 @@ If you install only some skills, include the ones they call:
 | Skill | Needs |
 | --- | --- |
 | implement | code-review, verify, workspace |
-| handoff | workspace, verify, logbook |
+| handoff | verify, logbook |
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | receiving-code-review | implement, code-review, verify, workspace |
