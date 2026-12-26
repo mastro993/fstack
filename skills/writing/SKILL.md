@@ -1,7 +1,6 @@
 ---
 name: writing
-description: Write or edit text people will read, such as emails, reports, and release notes, in plain, human language.
-disable-model-invocation: true
+description: Use when writing or rewriting text for people to read outside this chat, such as an email, announcement, report, release notes, or docs page.
 ---
 
 # Writing
