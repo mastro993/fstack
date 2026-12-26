@@ -1,6 +1,6 @@
 # Plan file
 
-A plan file plays the tracker: one markdown file in the repository whose header plays the parent issue and whose sections are the issues. Implementation runs read it from the default branch and take each task's state from git, so the file stays as it lands.
+One markdown file in the repository: its header is the parent issue, its sections are the issues. Runs read it from the default branch and take each task's state from git, so the file stays as it lands.
 
 ## Where it lives
 
@@ -8,14 +8,14 @@ In the project's own plans or specs folder when it has one (its docs, AGENTS.md,
 
 ## IDs
 
-Each task's ID is `<plan-slug>-<n>`, numbered from 1 in the order the tasks are planned: `loan-reminders-1`. Lowercase keeps it apart from a tracker's `ABC-123` keys. The ID stands wherever the template names an issue by number: Scope's Out, Dependencies, the order.
+Each task's ID is `<plan-slug>-<n>`, numbered from 1 in the order the tasks are planned: `loan-reminders-1`. The ID stands wherever the template names an issue by number: Scope's Out, Dependencies, the order.
 
 ## Shape
 
 1. **Header**, the parent: `# <goal>`, then `## Context` (what the plan delivers, the contract's links, the tier and why), `## Acceptance criteria` (the plan's own, checked once every task is done), and `## Order` (the tasks in landing order, the tracer bullet first, which run in parallel and why).
-2. **One section per task**: `## <id>: <outcome title>`, holding the issue template from SKILL.md with each heading one level down (`### Context`, …). Implementation notes name the **footprint**: the files the task touches, plus any shared state it changes (a migration, config, generated files, a lockfile, a fixture), since the runs batch tasks by it. Dependencies reads `Blocked by: <id>, … · Parallel with: <id>, …`.
+2. **One section per task**: `## <id>: <outcome title>`, holding the issue template from SKILL.md with each heading one level down (`### Context`, …). Implementation notes name the **footprint**: the files the task touches, plus any shared state it changes (a migration, config, generated files, a lockfile, a fixture). Dependencies reads `Blocked by: <id>, … · Parallel with: <id>, …`.
 
-Write the template's checklists as plain bullets: git carries each task's state, through the branches and commits that carry its ID. Link files in the repository by paths relative to the plan file.
+Write the template's checklists as plain bullets. Link files in the repository by paths relative to the plan file.
 
 ## Example
 

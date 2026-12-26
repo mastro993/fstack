@@ -1,6 +1,6 @@
 # File formats
 
-Use these when the project has no format of its own. When it does (an existing glossary, ADR folder, or spec folder), follow its location, numbering, and template instead. Create files and folders only when there is something to write.
+The project's own location, numbering, and template win. Create a file only when there is something to write.
 
 ## Glossary: `GLOSSARY.md`
 
