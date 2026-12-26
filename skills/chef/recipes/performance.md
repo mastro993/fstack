@@ -7,4 +7,4 @@ Ends with a number that moved past the noise and the behavior unchanged. Correct
 - **Prefer removing work to speeding it up.** Build each attempt with [**implement**](../../implement/SKILL.md), measure it, and keep it only when measure's verdict is faster and the tests stay green.
 - **A sustained climb**, when the user asks for one or single fixes fall short of the target, runs on one metric with a direction and a stop condition fixed at the start: the target plus a minimum number of attempts, so one lucky win can't end it. Freeze the script and judge attempts as measure's Climbs section says. Each attempt is one commit, dropped with `git revert` so its record stays, and logged with [**logbook**](../../logbook/SKILL.md). The kept diff gets one review at the end, in place of one per attempt.
 
-**Reply:** the baseline, the final number, the percent change, the attempts kept and reverted, and the next idea worth trying.
+**Reply:** the baseline, the final number, the percent change, the attempts kept and reverted, and the next idea worth trying. When the target wasn't met, how far short it fell and what limits it.
