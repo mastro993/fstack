@@ -32,7 +32,7 @@ fstack skills live at `../<name>/SKILL.md` from this file; load them from there.
 
 ## Skills
 
-- Shape: **clarify**, **feature-design**, **design**, **domain-driven-design**, **ux-brainstorm**, **design-system**, **recap** to confirm what was agreed, **round-table** for competing attempts, **spec-review**.
+- Shape: **clarify**, **shape-feature**, **design**, **domain-driven-design**, **shape-ux**, **design-system**, **recap** to confirm what was agreed, **round-table** for competing attempts, **spec-review**.
 - Build: **implement**, **diagnose**, **tdd** when the user wants test-first, **measure**, **verify**, **deslop** when the diff shows slop, **workspace**.
 - Ship: **code-review**, **receiving-code-review**, **pr-open**, **pr-babysit**, **resolve-merge-conflicts**.
 - Track: **create-issues**, **handoff**, **status**, **logbook**.
