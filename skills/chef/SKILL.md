@@ -28,7 +28,9 @@ A recipe says what a kind of work must end with. Skip any part the work doesn't 
 - Something to make faster or leaner → [performance.md](recipes/performance.md)
 - Issues to build → [implement-issues.md](recipes/implement-issues.md)
 - A pull request to open, ready, ship, or merge → [open-a-pr.md](recipes/open-a-pr.md)
-- Work of several PRs, or more than one session can finish → [plan.md](recipes/plan.md), then, when the user leaves it to run, [unattended.md](references/unattended.md). A list one session can finish is ordinary work, also while the user is away: do its items in one run, each in its own commit, and settle its questions as Run until done says
+- Work of several PRs, or more than one session can finish → [plan.md](recipes/plan.md). A list one session can finish is ordinary work, also while the user is away: do its items in one run, each in its own commit, and settle its questions as Run until done says
+- One goal the user leaves to run until it's done → [unattended.md](recipes/unattended.md)
+- Planned work in several PRs the user leaves to run → [autopilot.md](recipes/autopilot.md)
 
 Anything else: plan it yourself, riskiest unknown first, each step ending in something you can check.
 
@@ -77,4 +79,4 @@ Do the work in this session, where the whole context is. Start a subagent when i
 
 ## Reply
 
-Lead with where the task ended against the goal, then what the user does next. Back each claim with evidence (a command and its output, a `file:line`, a link) or label it a guess. "You" is the user, "I" is you, and every other agent goes by its role ("the review agent"). Leave out what the user has no use for: how the run went, which skills or models it used, and checks that simply passed. An unattended run's final reply opens as step 8 of [unattended.md](references/unattended.md) says.
+Lead with where the task ended against the goal, then what the user does next. Back each claim with evidence (a command and its output, a `file:line`, a link) or label it a guess. "You" is the user, "I" is you, and every other agent goes by its role ("the review agent"). Leave out what the user has no use for: how the run went, which skills or models it used, and checks that simply passed. A recipe's Reply line says what else goes in, and in what order.
