@@ -10,7 +10,7 @@ Each target replaces three parts of the kickoff: its first paragraph, the list o
 - Added:
 
 ```text
-Take the baseline from the default branch's successful runs of the last 30 days: median wall time, billed minutes, and number of runs. Take the after number from the pull request's own runs, 5 at most. Every check CI makes today, it still makes. Never start a release or deploy workflow. Under the 10WH line, give the time before and after and the minutes saved over 30 days. A win that needs a new paid service goes in the ranking with its price, not in a pull request.
+Compare runs of the same jobs under the same trigger. Take the baseline from the successful pull request runs of the last 30 days: median wall time, billed minutes, and number of runs. Take the after number from the new pull request's own runs, 5 at most. For a workflow that pull requests don't run, take the baseline from its own runs, call the after number an estimate, and leave the pull request a draft. Every check CI makes today, it still makes. Never start a release or deploy workflow. Under the 10WH line, give the time before and after and the minutes saved over 30 days. A win that needs a new paid service goes in the ranking with its price, not in a pull request.
 ```
 
 ## Costs
