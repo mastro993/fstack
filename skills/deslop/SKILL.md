@@ -1,13 +1,15 @@
 ---
 name: deslop
-description: Clean up the code and comments an agent wrote on your branch so they match the rest of the codebase before review.
+description: Clean up the code and comments an agent wrote on your branch so they match the rest of the codebase before review, or report what could go from the whole repository.
 disable-model-invocation: true
-compatibility: Needs git, and the project's own checks.
+compatibility: Needs git, and the project's own checks. A whole-repository report uses read-only subagents when the harness has them, else runs as one agent.
 ---
 
 # Deslop
 
 **Goal:** a branch that reads like the code around it, with the same behavior and no larger diff. Changing nothing is a valid result.
+
+For the whole repository, follow [references/audit.md](references/audit.md) instead: it reports and changes nothing.
 
 1. Take the lines the branch added or changed since its merge-base, uncommitted work included, or the paths the user names. Leave everything else, and generated, vendored, lock, and migration files, byte-identical.
 2. Remove what this codebase wouldn't have, after looking for its users:
