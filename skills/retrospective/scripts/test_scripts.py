@@ -138,18 +138,23 @@ class WaitsTest(unittest.TestCase):
         header, *rows = out.stdout.strip().split("\n")
         return [dict(zip(header.split("\t"), row.split("\t"))) for row in rows]
 
-    def test_runs_of_one_command_add_up_across_sessions_and_subagents(self):
+    def test_a_subagents_runs_count_for_its_session(self):
         first = [call("a", 0, "cd /work/shop && CI=1 npm run test -- cart"), result("a", 60),
                  call("b", 70, "git status"), result("b", 71)]
         rows = self.run_script({
             "p/s1.jsonl": first,
-            "p/s1-resumed.jsonl": first,
             "p/s1/subagents/agent-1.jsonl": [call("c", 0, "npm run test"),
                                              result("c", 120, "Exit code 137", error=True)]})
         self.assertEqual([r["command"] for r in rows], ["npm run test", "git status"])
         self.assertEqual([rows[0][k] for k in ("runs", "sessions", "total_s", "median_s", "longest_s", "exhausted")],
-                         ["2", "2", "180", "90.0", "120.0", "1"])
+                         ["2", "1", "180", "90.0", "120.0", "1"])
         self.assertTrue(rows[0]["longest_file"].endswith("agent-1.jsonl"))
+
+    def test_a_resumed_sessions_copied_records_count_once(self):
+        first = [call("a", 0, "npm test"), result("a", 60)]
+        rows = self.run_script({"p/s1.jsonl": first,
+                                "p/s2.jsonl": first + [call("b", 100, "npm test"), result("b", 130)]})
+        self.assertEqual([(r["runs"], r["sessions"], r["total_s"]) for r in rows], [("2", "2", "90")])
 
     def test_waits_on_people_and_other_folders_are_left_out(self):
         rows = self.run_script({"p/s1.jsonl": [
@@ -168,6 +173,28 @@ class WaitsTest(unittest.TestCase):
             {"timestamp": at(41), "type": "response_item", "payload": {
                 "type": "function_call_output", "call_id": "x", "output": "Finished"}}]}, "--match", "/work/api")
         self.assertEqual([(r["command"], r["total_s"]) for r in rows], [("cargo build --release", "40")])
+
+    def test_codex_polls_count_for_the_command_that_started_the_process(self):
+        def codex(second, kind, **payload):
+            return {"timestamp": at(second), "type": "response_item", "payload": {"type": kind, **payload}}
+        rows = self.run_script({"rollout-a.jsonl": [
+            codex(0, "function_call", name="exec_command", call_id="a", arguments='{"cmd": "cargo build"}'),
+            codex(10, "function_call_output", call_id="a", output="Process running with session ID 7\nOutput:\n"),
+            codex(10, "function_call", name="write_stdin", call_id="b", arguments='{"session_id": 7, "chars": ""}'),
+            codex(310, "function_call_output", call_id="b", output="Process exited with code 137\nOutput:\nKilled"),
+            codex(310, "function_call", name="exec_command", call_id="c", arguments='{"cmd": "rg timeout"}'),
+            codex(311, "function_call_output", call_id="c",
+                  output="Process exited with code 0\nOutput:\nlog: timed out, exit code 137")]})
+        self.assertEqual([(r["command"], r["runs"], r["total_s"], r["exhausted"]) for r in rows],
+                         [("cargo build", "1", "310", "1"), ("rg timeout", "1", "1", "0")])
+
+    def test_setup_and_redirections_do_not_change_the_command(self):
+        lines = ["npm test", "npm test 2>&1 | tail -50", "npm test > out.log", "npm test &> out.log",
+                 "source .venv/bin/activate && npm test", "set -o pipefail; npm test", "export CI=1 && npm test",
+                 "# Run tests\nnpm test", "timeout -k 5 60 npm test", 'cd "/work/my shop" && time npm test']
+        records = [r for i, line in enumerate(lines) for r in (call(str(i), i, line), result(str(i), i + 1))]
+        rows = self.run_script({"p/s1.jsonl": records})
+        self.assertEqual([(r["command"], r["runs"]) for r in rows], [("npm test", str(len(lines)))])
 
 
 # gh for repo o/r, signed in as "me": `pr list` prints $GH_DATA's "prs" by the searched author

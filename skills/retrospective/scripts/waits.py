@@ -12,9 +12,14 @@ from sessions import REJECTED, ROOTS, texts
 
 NOT_WAITS = {"AskUserQuestion", "ExitPlanMode", "Agent", "Task", "TaskOutput", "Skill",
              "request_user_input", "spawn_agent", "wait_agent", "wait"}
-EXHAUSTED = re.compile(r"exit(?:ed with)? code:? (?:137|124)\b|timed out|out of memory|cannot allocate memory|ENOMEM", re.I)
-# What comes before the command that does the work: `cd x &&`, `FOO=1`, `timeout 60`.
-PREFIX = re.compile(r"\s*(?:cd\s+(?:\"[^\"]*\"|'[^']*'|[^\s;&]+)\s*(?:&&|;|\n)|\w+=(?:\"[^\"]*\"|'[^']*'|[^\s\"']*)\s|timeout\s+\S+\s)\s*")
+EXHAUSTED = re.compile(r"\b(?:exit(?:ed with)? code:? (?:137|124)\b|timed out|out of memory|cannot allocate memory|ENOMEM)", re.I)
+# What comes before the command that does the work: a comment, `cd x &&`, `set -e;`, `FOO=1`, `timeout 60`.
+PREFIX = re.compile(r"""\s*(?:\#[^\n]*\n
+    |(?:cd|source|\.|set|export|unset|ulimit)\s(?:"[^"]*"|'[^']*'|[^"';&|\n])*(?:&&|;|\n)
+    |\w+=(?:"[^"]*"|'[^']*'|[^\s"']*)\s
+    |timeout\s+(?:(?:-[ks]\s+\S+|-\S+)\s+)*\S+\s
+    |time\s)\s*""", re.X)
+REDIRECT = re.compile(r"(?<!\S)(?:\d*>&\d|&>>?\s*[^\s;|&]+|\d*>>?\s*[^\s;|&]+)")
 
 
 def seconds(ts):
@@ -35,19 +40,28 @@ def command(name, args):
         return name, name
     while m := PREFIX.match(line):
         line = line[m.end():]
-    words = re.split(r"[;|&\n]", line.strip(), maxsplit=1)[0].split()
+    words = re.split(r"[;|&\n]", REDIRECT.sub("", line).strip(), maxsplit=1)[0].split()
     return " ".join(words[:3]) or name, re.sub(r"\s+", " ", line).strip()[:160]
 
 
+def codex_failed(out):
+    """Whether a Codex result reports a nonzero exit code, read from its header and not from what the command printed."""
+    try:
+        return bool(json.loads(out)["metadata"]["exit_code"])
+    except (ValueError, KeyError, TypeError):
+        return bool(re.search(r"exit(?:ed with)? code:? [1-9]", out.split("\nOutput:", 1)[0], re.I))
+
+
 def events(r):
-    """Yields ("call", id, name, args) and ("result", id, text, may_be_exhausted) from one transcript record."""
+    """Yields ("call", id, name, args) and ("result", id, text, failed) from one transcript record."""
     p = r.get("payload")
     if isinstance(p, dict):
         if p.get("type") in ("function_call", "custom_tool_call"):
             yield "call", p.get("call_id"), p.get("name", "?"), p.get("arguments") or p.get("input")
         elif p.get("type") in ("function_call_output", "custom_tool_call_output"):
             out = p.get("output")
-            yield "result", p.get("call_id"), out if isinstance(out, str) else json.dumps(out), True
+            out = out if isinstance(out, str) else json.dumps(out)
+            yield "result", p.get("call_id"), out, codex_failed(out)
         return
     content = (r.get("message") or {}).get("content")
     for b in content if isinstance(content, list) else []:
@@ -59,6 +73,9 @@ def events(r):
 
 def read(path, match, cutoff, seen, waits):
     cwd, calls = "", {}
+    # A subagent's waits belong to the session that started it.
+    session = re.sub(r"/subagents/.*|\.jsonl$", "", path)
+    running = {}  # Codex process ID -> the run that started it.
     with open(path, errors="replace") as f:
         for line in f:
             try:
@@ -68,6 +85,8 @@ def read(path, match, cutoff, seen, waits):
             if not isinstance(r, dict):
                 continue
             p = r.get("payload")
+            if r.get("type") == "session_meta" and isinstance(p, dict):
+                session = p.get("parent_thread_id") or p.get("id") or session
             cwd = r.get("cwd") or (p.get("cwd") if isinstance(p, dict) else None) or cwd
             if not r.get("timestamp"):
                 continue
@@ -82,8 +101,18 @@ def read(path, match, cutoff, seen, waits):
                 seen.add(id_)  # A resumed session copies the earlier one's records.
                 if name in NOT_WAITS or start < cutoff or REJECTED in a or (match and not any(m in where for m in match)):
                     continue
-                key, full = command(name, args)
-                waits.setdefault(key, []).append((at - start, path, full, b and bool(EXHAUSTED.search(a))))
+                # Codex returns from a long command early, then waits for it through write_stdin.
+                poll = re.search(r'"session_id":\s*"?(\d+)', str(args)) if name == "write_stdin" else None
+                run = running.get(poll.group(1)) if poll else None
+                if run is None:
+                    key, full = command(name, args)
+                    run = {"seconds": 0, "session": session, "path": path, "command": full, "exhausted": False}
+                    waits.setdefault(key, []).append(run)
+                run["seconds"] += at - start
+                run["exhausted"] |= b and bool(EXHAUSTED.search(a))
+                process = re.search(r"Process running with session ID (\d+)", a)
+                if process:
+                    running[process.group(1)] = run
 
 
 def main():
@@ -100,12 +129,12 @@ def main():
             if os.path.getmtime(path) >= cutoff:
                 read(path, a.match, cutoff, seen, waits)
     print("command\truns\tsessions\ttotal_s\tmedian_s\tlongest_s\texhausted\tlongest_file\tlongest_command")
-    rows = sorted(waits.items(), key=lambda kv: -sum(w[0] for w in kv[1]))
+    rows = sorted(waits.items(), key=lambda kv: -sum(w["seconds"] for w in kv[1]))
     for key, runs in rows[:a.top]:
-        times, longest = [w[0] for w in runs], max(runs, key=lambda w: w[0])
-        print("\t".join(map(str, [key, len(runs), len({w[1] for w in runs}), round(sum(times)),
-                                  round(statistics.median(times), 1), round(longest[0], 1),
-                                  sum(w[3] for w in runs), longest[1], longest[2].replace("\t", " ")])))
+        times, longest = [w["seconds"] for w in runs], max(runs, key=lambda w: w["seconds"])
+        print("\t".join(map(str, [key, len(runs), len({w["session"] for w in runs}), round(sum(times)),
+                                  round(statistics.median(times), 1), round(longest["seconds"], 1),
+                                  sum(w["exhausted"] for w in runs), longest["path"], longest["command"].replace("\t", " ")])))
 
 
 if __name__ == "__main__":
