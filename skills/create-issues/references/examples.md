@@ -8,7 +8,7 @@ About 40 lines in one module. Triggers: none. One issue, minimal template: "Rece
 
 ## S: favourite shops
 
-A table, an endpoint, a heart button, and a sort: about 300 non-test lines over 8 files in one deployable. Triggers: none. One issue, "Customers can favourite shops and see them first". Table, API, and button are layers, never issues of their own.
+A table, an endpoint, a heart button, and a sort: about 200 non-test lines over 6 files in one deployable. Triggers: none. One issue, "Customers can favourite shops and see them first". Table, API, and button are layers, never issues of their own.
 
 ## M: scheduled deliveries
 
