@@ -11,7 +11,7 @@ disable-model-invocation: true
 **Goal:** the user's task done, with evidence that it works on the real thing.
 
 1. State the goal and the **done-check**, a condition that can fail and proves the work done. Use **clarify** when the request is rough or its premise looks wrong.
-2. Start code from the up-to-date default branch, and report a dirty tree first. Read [house-rules.md](references/house-rules.md) before writing or designing code.
+2. Start code from the up-to-date default branch, and report a dirty tree first. Read [principles.md](references/principles.md) before writing or designing code, and the files it names for this work.
 3. Follow the recipe that fits, skipping what the work doesn't need. With none, plan it yourself, riskiest unknown first.
 4. Run the done-check on the final commit.
 
@@ -53,7 +53,7 @@ fstack skills live at `../<name>/SKILL.md` from this file; load them from there.
 
 ## Subagents
 
-Work in this session. Start a subagent for a fresh eye, parallel work, or bulky output, and check what it returns against the repository.
+Work in this session. Start a subagent for a fresh eye, parallel work, or bulky output, and check what it returns against the repository. For work of several phases, a large area to read, or a queue of subagents, read [long-work.md](references/principles/long-work.md).
 
 Its kickoff opens with `Read <path>/worker.md before anything else.`, `<path>` being this skill's absolute folder, then `Models: <role entries>` when there are any, the goal, the task, its check, what to leave alone, and the absolute path of each skill or recipe to follow.
 
