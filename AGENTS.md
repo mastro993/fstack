@@ -2,7 +2,7 @@
 
 ## Skills and recipes
 
-- A **skill** (`skills/<name>/SKILL.md`) does one specialized action. It may call other skills, loading each from `../<name>/SKILL.md`, and never a recipe.
+- A **skill** (`skills/<name>/SKILL.md`) does one specialized action. It may call other skills, never a recipe. It names a skill that agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
 - A **recipe** (`skills/chef/recipes/<name>.md`) coordinates skills and agents toward one goal. chef routes to it, and to the next one when the work needs it.
 - What comes before or after a skill's action goes in the recipe.
 

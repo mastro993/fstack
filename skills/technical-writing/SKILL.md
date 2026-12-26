@@ -1,7 +1,6 @@
 ---
 name: technical-writing
-description: Write or review technical text such as docs, READMEs, runbooks, specs, and commit messages.
-disable-model-invocation: true
+description: Use when writing, rewriting, or reviewing technical text for people, such as a docs page, README, runbook, RFC, or pull request description.
 compatibility: Builds on the writing skill from the same plugin for base language.
 ---
 
@@ -9,9 +8,9 @@ compatibility: Builds on the writing skill from the same plugin for base languag
 
 **Goal:** technical text a busy reader, maybe in a second language, gets right the first time.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The project's style guide wins over this skill. **Hard** rules hold unless breaking one is clearer; say why in the reply. **Defaults** bend for clarity or the kind of text.
+A calling skill's rules win over these. The project's style guide wins over this skill. **Hard** rules hold unless breaking one is clearer; say why in the reply. **Defaults** bend for clarity or the kind of text.
 
-1. Follow **writing**, with the rules here on top.
+1. Load the **writing** skill and follow it, with the rules here on top.
 2. Read the project's style guide, word list, templates, and prose linter config. A controlled-language standard supplies every general word.
 3. For a page, name the reader, what they know, and the page's one job, and follow its type in [references/pages.md](references/pages.md). A PR or commit follows the repo's format, and credits people only, never an AI tool.
 4. Draft. Read [references/formatting.md](references/formatting.md) before formatting, and [references/procedures.md](references/procedures.md) before steps, warnings, or a runbook.

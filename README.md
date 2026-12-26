@@ -211,6 +211,7 @@ If you install only some skills, include the ones they call:
 | pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | receiving-code-review | implement, code-review, verify, workspace |
 | technical-writing | writing |
+| pr-open | technical-writing, writing |
 | clarify | shape, design, diagnose, implement, recap |
 | diagnose | measure, verify |
 | design | domain-driven-design, recap, spec-review, measure, shape, round-table, workspace |

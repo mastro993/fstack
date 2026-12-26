@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Use when writing or rewriting text for people to read outside this chat, such as an email, announcement, report, release notes, or docs page.
+description: Use when writing or rewriting text for people to read outside this chat, such as an email, announcement, report, or release notes.
 ---
 
 # Writing
