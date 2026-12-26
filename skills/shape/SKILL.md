@@ -13,7 +13,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 
 The user decides scope, behavior, and UX. A product choice you make for them, or a part of their request you leave out, is an **assumption**, listed for them to overrule. Write no project docs before step 7.
 
-With nobody to answer, take your recommendation at every question, make the technical choices yourself, skip **recap**, and stop at the reply. A choice that can't be undone goes under the spec's open questions.
+With nobody to answer, take your recommendation at every question, make the technical choices yourself, skip **recap**, put glossary and context map changes in the spec as proposals, and stop at the reply. A choice that can't be undone goes under the spec's open questions.
 
 1. **Ground.** Before replying, read every ADR, the glossary, the README, the docs and code the idea touches (`file:line`), and tracker issues about it. Research how established products solve it, with Exa, else web search, saying so. Use MECHANICAL agents in parallel.
 2. **Challenge.** Open with the brief: the problem, who has it, what counts as success, what is out of scope, in the glossary's words. Then what is wrong with the idea as stated, each point with its evidence, and the shape you would give it instead.
@@ -26,9 +26,9 @@ With nobody to answer, take your recommendation at every question, make the tech
 5. **Make the technical choices** with **design**, each tied to the numbered decision or constraint behind it. First ask whether to make them together or leave them to you, unless the user already said.
    - **Together:** decide the obvious ones, and ask about the rest as in step 3, with what each option costs.
    - **Yours:** decide them all.
-6. **Confirm** the whole design with **recap**, the technical choices you made listed for the user to change, unless they already called it final.
-7. **Document**, in the project's places and formats, else [references/formats.md](references/formats.md): the spec in `docs/specs/<slug>.md` (decisions, assumptions, design with ADR links, acceptance checks, and end-to-end slices in order, each with its checks and dependencies), an ADR per non-trivial decision in `docs/adr/`, the glossary, the context map when a boundary changed, and any docs page the feature makes wrong. Mark a replaced ADR superseded.
-8. **Review** the spec with **spec-review**. Fix what it finds, and take what changes a product decision to the user.
+6. **Confirm** the whole design with **recap**, the technical choices you made listed for the user to change, unless they already called it final. The exact glossary and context map changes always need their approval; document the rest without waiting, and put the unapproved ones in the reply.
+7. **Document**, in the project's places and formats, else [references/formats.md](references/formats.md): the spec in `docs/specs/<slug>.md` (decisions, assumptions, design with ADR links, acceptance checks, and end-to-end slices in order, each with its checks and dependencies), an ADR per non-trivial decision in `docs/adr/`, the approved glossary and context map changes, and any docs page the feature makes wrong. Mark a replaced ADR superseded.
+8. **Review** the spec with **spec-review**. Fix what it finds, and take what changes a product decision, the glossary, or the context map to the user.
 9. **Close.** Commit the docs on a branch, then send the reply. When the user ran this skill, ask how to go on: build here, build in a new session, or open issues. A correction goes into the docs first. Then follow [references/handoff.md](references/handoff.md) for their pick. When another skill called, stop at the reply.
 
-**Reply:** what was agreed, with assumptions marked; how it will be built, each choice tied to a need they stated, in plain words, with the ones you made alone marked; what it costs; what the review found and left to them; the file paths.
+**Reply:** what was agreed, with assumptions marked; how it will be built, each choice tied to a need they stated, in plain words, with the ones you made alone marked; what it costs; glossary and context map changes still to approve; what the review found and left to them; the file paths.
