@@ -22,7 +22,7 @@ Read the issue, its links, and its comments on the tracker; the branch lives in 
 
 Each issue's record has three parts, read from its text and a glance at the code:
 
-- **State**: done (its work merged into the default branch, or into the integration branch when a run has one, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
+- **State**: done (its work merged into the default branch, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
 - **Blockers**: native links, plus "after #n" or "depends on" in the text. A blocker outside the issues at hand whose work isn't merged into the default branch leaves its dependents waiting.
 - **Footprint**: the files and modules it names or will clearly touch, plus any shared state it changes: a schema or migration, config, generated files, a lockfile, a fixture.
 

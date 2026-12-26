@@ -49,7 +49,7 @@ Use the repo's template when present. Keep its headings, order, and checkboxes; 
 <optional: potential ramifications of merge>
 ```
 
-Link the issue in the body, whichever template you use: for a GitHub issue this PR resolves, put `Closes #<n>` when the base is the default branch and `Refs #<n>` otherwise; link another tracker's ticket when a URL is available.
+Link the issue in the body, whichever template you use: for a GitHub issue this PR resolves, put `Closes #<n>` when the base is the default branch, or the PR is in a stack that lands on it, and `Refs #<n>` otherwise; link another tracker's ticket when a URL is available.
 
 ## Sections
 
@@ -93,6 +93,15 @@ gh pr create --base <base> --title "<title>" --body-file <dir>/body.md [--draft]
 ```
 
 Pass `--draft` unless the user or the caller asks for the PR ready. For an existing PR on the branch, rewrite it with `gh pr edit`; when it is a draft they want ready, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
+
+**Stacked.** A PR whose base is another open PR's branch joins that PR in a GitHub stack, a single line from the bottom up. Read the lower PR's stack with `gh api repos/<owner>/<repo>/pulls/<lower> --jq .stack.number`, then add the new PR on top, or start a stack when there is none:
+
+```bash
+gh api -X POST repos/<owner>/<repo>/stacks/<number>/add -F 'pull_requests[]=<new>'
+gh api -X POST repos/<owner>/<repo>/stacks -F 'pull_requests[]=<lower>' -F 'pull_requests[]=<new>'
+```
+
+Branches of a fork can't be stacked. When GitHub refuses, leave the base as it is and say in the reply that the PRs aren't linked.
 
 Read back with `gh pr view --json title,body,url`: the title as written, previews on uploaded assets, and mermaid and diff blocks intact.
 
