@@ -61,7 +61,7 @@ For other apps, see [Install](#-install).
 
 | Area | Skills |
 | --- | --- |
-| 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
+| 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [feature-design](skills/feature-design/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [ux-brainstorm](skills/ux-brainstorm/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [receiving-code-review](skills/receiving-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
@@ -212,11 +212,12 @@ If you install only some skills, include the ones they call:
 | receiving-code-review | implement, code-review, verify, workspace |
 | create-issues | pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
 | technical-writing | writing |
-| clarify | feature-design, design, diagnose, implement |
+| clarify | feature-design, design, diagnose, implement, recap |
 | diagnose | measure, verify |
-| design | domain-driven-design, spec-review, measure, feature-design, round-table, workspace |
-| feature-design | design, domain-driven-design, ux-brainstorm, spec-review |
-| ux-brainstorm | domain-driven-design |
+| design | domain-driven-design, recap, spec-review, measure, feature-design, round-table, workspace |
+| feature-design | design, domain-driven-design, ux-brainstorm, recap, spec-review |
+| ux-brainstorm | domain-driven-design, recap |
+| domain-driven-design | recap |
 | verification-skill | writing-for-agents |
 | round-table | workspace |
 | chef | every other fstack skill |
