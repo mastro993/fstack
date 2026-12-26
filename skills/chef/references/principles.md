@@ -7,6 +7,7 @@ The project's own instructions and the style of the code beside your change win 
 - Reach the design you would have built had the requirement been there from the start, in the smallest diff that gets there. Delete what the change makes unused. A type, helper, option, or layer stays only when it removes more than it adds.
 - Write it the way the code beside it does. A new pattern replaces the old one everywhere, or it waits. An improvement nobody asked for goes in the reply.
 - Make each decision once, where the input arrives, and pass the result down as a plain value.
+- Calls written before your change still work: a new parameter is optional and its default keeps today's behavior. Make it required only when a default could be wrong for a caller, and then update every caller.
 - Test through the public interface, with expected values from the requirement. Pass the clock, the network, and the mail transport in; don't patch them. Pair each "this never happens" with a case where it does, test behaviors that can meet together, and assert an error's type or code over its text.
 - Read a library's installed source or types before you first call it. A check that passes only on a rerun is a finding to report.
 - A mistake met a second time becomes a lint, check, or hook that fails on it.
