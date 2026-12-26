@@ -1,6 +1,7 @@
 ---
 name: pr-babysit
 description: Watch a pull request through CI and review until the user merges it, fixing what blocks it on the way.
+argument-hint: "[pr]"
 disable-model-invocation: true
 compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts and receiving-code-review skills from the same plugin.
 ---

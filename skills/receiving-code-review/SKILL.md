@@ -1,6 +1,7 @@
 ---
 name: receiving-code-review
 description: Check each piece of review feedback against the code, decide what to accept, and reply to every comment.
+argument-hint: "[pr] [report|pipeline|resume]"
 disable-model-invocation: true
 compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent that follows the implement skill from the same plugin, or the fixing skill the user names.
 ---

@@ -1,6 +1,7 @@
 ---
 name: perf-hunter
 description: Hunt a whole codebase for big wins in app speed, CI time, or running costs, and get each one as a measured pull request, ranked by win and risk.
+argument-hint: "[app|ci|costs]"
 disable-model-invocation: true
 compatibility: Needs git, the gh CLI (authenticated), and subagents or a way to start another session. Uses the workspace, implement, measure, and pr-open skills from the same plugin.
 metadata:

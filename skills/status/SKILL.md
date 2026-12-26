@@ -1,6 +1,7 @@
 ---
 name: status
 description: 'Catch up on work in two minutes: what waits on you, what changed, and what is blocked, with links to the evidence.'
+argument-hint: "[branch|pr|issue]"
 disable-model-invocation: true
 compatibility: Needs git, python3, and gh or the project's tracker CLI. Reads the logbook, handoff, pr-babysit, workspace, and writing skills from the same plugin, and offers the verify skill for claims nobody checked.
 ---

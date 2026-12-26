@@ -1,6 +1,7 @@
 ---
 name: setup-chef
 description: Choose the model and effort each fstack subagent role runs on, save them to ~/.fstack/models.toml for this app, and offer to create the project's verification skill.
+argument-hint: "[low|balanced|high]"
 disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent). Reads the models on offer from the harness's subagent tool and its cross-provider tool, such as T3 Code's orchestrator_capabilities.
 ---

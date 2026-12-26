@@ -1,6 +1,7 @@
 ---
 name: logbook
 description: Use when the user wants a long or unattended run's decisions kept on record and checked, or wants a logbook checked.
+argument-hint: "[name]"
 disable-model-invocation: true
 compatibility: Needs git and python3. Uses a fresh subagent as the verifier when the harness has them, else asks the user for a fresh session.
 ---

@@ -1,6 +1,7 @@
 ---
 name: deslop
 description: Clean up the code and comments an agent wrote on your branch so they match the rest of the codebase before review, or report what could go from the whole repository.
+argument-hint: "[paths|repo]"
 disable-model-invocation: true
 compatibility: Needs git, and the project's own checks. A whole-repository report uses read-only subagents when the harness has them, else runs as one agent.
 ---
