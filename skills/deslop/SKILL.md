@@ -12,7 +12,7 @@ compatibility: Needs git, and the project's own checks. Uses the workspace skill
 fstack skills live at `../<name>/SKILL.md` from this file.
 
 1. Take the whole repository. When the user or the calling skill names a branch, a diff, or paths, take only that: for a branch, the lines it added or changed since its merge-base, uncommitted work included. Leave everything else, and generated, vendored, lock, and migration files, byte-identical.
-2. Read all of it in full, and list what this codebase wouldn't have, after looking for its users. When it is too much for one agent, give each batch of files to a read-only agent, then look for logic repeated across batches yourself.
+2. Read all of it in full, and list what this codebase wouldn't have, after looking for its users, on the default branch and the current one. When it is too much for one agent, give each batch of files to a read-only agent, then look for logic repeated across batches yourself.
    - helpers the repo already has, near-copies, wrappers and options with one use, shims for APIs this branch introduced, support for old versions, formats, or flags nothing uses any more, guards for impossible states, casts that quiet a tool, debug output, dead code, unneeded reformatting;
    - tests that can't fail, repeat what the types prove, or test the framework;
    - comments that restate the code, narrate the edit, or talk to the reviewer, commented-out code, and TODOs already done.
@@ -22,4 +22,4 @@ fstack skills live at `../<name>/SKILL.md` from this file.
 6. Remove the rest. A branch's own lines, and paths the user named, are edited in place and left uncommitted unless the caller says otherwise. Everything else goes on a new branch from the default branch, set up with **workspace**, one commit per kind of slop.
 7. Run the project's checks, after each commit when there are several.
 
-**Reply:** what went, grouped, with where it is, how many lines, and what each cost; what was left and why; the bugs found; files nobody read; the checks run.
+**Reply:** what went, grouped, with where it is, how many lines, and why it could go; what was left and why; the bugs found; files nobody read; the checks run.
