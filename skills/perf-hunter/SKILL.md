@@ -1,13 +1,13 @@
 ---
-name: 10x-win-hunt
+name: perf-hunter
 description: Hunt a whole codebase for big performance wins, and get each one as a measured pull request, ranked by win and risk.
 disable-model-invocation: true
 compatibility: Needs git, the gh CLI (authenticated), and subagents or a way to start another session. Uses the workspace, implement, measure, and pr-open skills from the same plugin.
 metadata:
-  credits: "Adapted from a post on making a codebase faster, itself inspired by a prompt from @tobi"
+  credits: "Adapted from https://x.com/theo/status/2136193758953976207"
 ---
 
-# 10x win hunt
+# Perf hunter
 
 **Goal:** as many high-win, low-risk performance pull requests as the codebase holds, each with its numbers before and after.
 
