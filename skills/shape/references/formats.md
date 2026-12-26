@@ -41,7 +41,7 @@ Screens or surfaces touched, with the mockup, diagram, or prototype path that se
 
 ## Design
 How it is built, in plain words, with a diagram of the parts. Data that is added or changed,
-interfaces, and how it rolls out. Each technical decision in one line, linked to its ADR.
+interfaces, and how it rolls out. Each technical decision in one line, naming its ADR.
 
 ## Assumptions
 What was decided without asking, and what would change if it is wrong.
@@ -53,8 +53,13 @@ Checks that prove the feature works, written so a test or a person can run them.
 In implementation order. Each: what it delivers end to end, its acceptance checks, and what it
 depends on.
 
+## Docs
+What the build writes, each with its path and the slice that writes it: the exact text of new and
+changed ADRs, glossary and context map entries, `DESIGN.md`, and `SECURITY.md`, and what to change
+in any other page. Mark glossary and context map changes the user hasn't approved **proposed**.
+
 ## Open questions
 Ideally none. Anything here blocks the slice that needs it.
 ```
 
-Use the glossary's terms throughout, and link ADRs instead of repeating their reasoning.
+Use the glossary's terms throughout, and name ADRs instead of repeating their reasoning.

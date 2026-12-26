@@ -2,7 +2,7 @@
 
 **Goal:** the issue's acceptance criteria met, nothing more, in a pull request.
 
-1. Read the issue, its comments, and what it links, with the commands in [trackers.md](../../status/references/trackers.md). Continue its branch or pull request when it has one, with [**handoff**](../../handoff/SKILL.md).
+1. Read the issue, its parent, its comments, and what it links, with the commands in [trackers.md](../../status/references/trackers.md). Continue its branch or pull request when it has one, with [**handoff**](../../handoff/SKILL.md).
 2. Stop and ask when the criteria are missing or can't be checked, the issue and the code disagree, a blocker's work isn't in the base (an open blocker whose work is in the branch below is fine), it is closed or assigned to someone else, or it needs a breaking or out-of-scope change.
 3. Assign it, and give each criterion a test, or a manual check when no test can prove it.
 4. Build with [**implement**](../../implement/SKILL.md), one commit per criterion.

@@ -17,7 +17,7 @@ Depth, per subdomain: **full** (its own context, aggregates, events, hexagonal),
 
 ## Inside another workflow
 
-Run only the part the caller needs, and hand back to it. **Language**: [references/language.md](references/language.md), its questions joining the caller's round. **Architecture**: steps 1 and 3 to 6, reusing its grounding; write the ADRs, and return the depths, contexts, architecture, and aggregates with their reasons. Return glossary and context map changes as proposals.
+Run only the part the caller needs, and hand back to it. **Language**: [references/language.md](references/language.md), its questions joining the caller's round. **Architecture**: steps 1 and 3 to 6, reusing its grounding; return the exact text of the ADRs, for the caller to write, and the depths, contexts, architecture, and aggregates with their reasons. Return glossary and context map changes as proposals.
 
 ## Steps
 
