@@ -14,7 +14,7 @@ metadata:
 fstack skills live at `../<name>/SKILL.md` from this file.
 
 1. When the hunt covers costs, the app runs on paid services, and the repository holds no bills, ask the user once for read access or an export. Start without waiting for the answer, and pass it to the hunter when it comes.
-2. Start the **hunter**: a new session or subagent on the strongest model available, able to start its own subagents. Send it the kickoff below, with the absolute paths filled in any limit the user gave added, and any area they left out taken out. When the app has no agent that can start others, follow the kickoff yourself, and take each follow-up as your next instruction.
+2. Start the **hunter**: a new session or subagent on the strongest model available, able to start its own subagents. Send it the kickoff below, with the absolute paths filled in, any limit the user gave added, and any area they left out removed. When the app has no agent that can start others, follow the kickoff yourself, and take each follow-up as your next instruction.
 3. Check on it every 1 to 2 hours with the app's timer, and whenever it stops. While it makes progress, leave it alone.
 4. When it has stalled or says it is done, send the follow-up, without its first sentence when there is no pull request yet.
 5. Stop at the user's limit, or when two follow-ups in a row bring neither a new pull request nor a lower risk. Stop the hunter and its agents, and remove this run's own worktrees, as step 3 of [workspace's cleanup](../workspace/references/cleanup.md) says, keeping the branches.
