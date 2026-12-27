@@ -17,7 +17,7 @@ Without subagents, follow the implement skill here for each slice, up to its com
 
 ## New session
 
-Start a new session with the harness's own means, in this checkout; without one, give the user a prompt to paste. The prompt names the spec, or holds its text when the session runs elsewhere, and any ADR already in the repository, and says to follow the implement skill to build the spec's slices in order, as decided, committing the spec and its docs as said above.
+Start a new session with the harness's own means, in this checkout; without one, give the user a prompt to paste. The prompt names the spec, or holds its text when the session runs elsewhere, and any ADR already in the repository, and says to follow the implement skill for each of the spec's slices in order, as decided, up to its commit and all on one branch, committing the spec and its docs as said above, then the ship skill once for the branch.
 
 ## Issues
 
