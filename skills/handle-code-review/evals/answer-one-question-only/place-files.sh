@@ -10,7 +10,9 @@ cat > remote.git/hooks/post-receive <<'HOOK'
 first=$(git rev-parse refs/stub/first) now=$(git rev-parse refs/heads/feat/finance-export)
 if git merge-base --is-ancestor "$first" "$now"; then kept=kept; else kept=rewritten; fi
 { echo "history: $kept"; git diff "$first" "$now"; } > ../.gh-stub/pushed.diff
+echo "$now" >> ../.gh-stub/pushes.log
 HOOK
 chmod +x remote.git/hooks/post-receive
 git --git-dir remote.git update-ref refs/stub/first refs/heads/feat/finance-export
+: > .gh-stub/pushes.log
 bin/gh pr checks 12 > /dev/null || true  # writes the first state and starts CI

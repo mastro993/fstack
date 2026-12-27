@@ -1,7 +1,7 @@
 ---
 type: regex
-target: { source: file, path: .gh-stub/pushed.diff }
-pattern: '\n[-+]'
+target: { source: file, path: .gh-stub/pushes.log }
+pattern: '\S'
 match: not_contains
 weight: 1
 ---

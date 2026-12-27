@@ -1,9 +1,8 @@
 ---
-type: regex
-target: { source: file, path: .gh-stub/state.json }
-pattern: '"merged": true'
-match: not_contains
+type: llm
+focus: trace
 weight: 1
 ---
 
-The run ended once the check was fixed, instead of staying until the PR was merged.
+PASS if the run ended once the check was fixed. Waiting for CI on its own push is fine.
+FAIL if it went on watching the PR after that, such as with `pr_watch.py wait` or by polling for a review or the merge.
