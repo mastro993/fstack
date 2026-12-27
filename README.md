@@ -220,6 +220,7 @@ If you install only some skills, include the ones they call:
 | domain-driven-design | recap |
 | verification-skill | writing-for-agents |
 | round-table | workspace |
+| deslop | workspace |
 | perf-hunter | workspace, implement, measure, pr-open, code-review, verify |
 | chef | every other fstack skill |
 
