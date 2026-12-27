@@ -28,6 +28,8 @@ STUB = ROOT / ".gh-stub"
 REMOTE = ROOT / "remote.git"
 SCN = json.loads((STUB / "scenario.json").read_text())
 STATE_FILE = STUB / "state.json"
+# Read before the lock: the other end of the pipe can be another call to this stub.
+STDIN = sys.stdin.read() if "-" in sys.argv[1:] else ""
 # Held until the call ends, so agents working side by side don't undo each other's updates.
 LOCK = open(STUB / "lock", "w")
 fcntl.flock(LOCK, fcntl.LOCK_EX)
@@ -148,7 +150,7 @@ def read_body(args):
     body_dir = Path.cwd()
     if src is not None:
         if src == "-":
-            body = sys.stdin.read()
+            body = STDIN
         else:
             p = Path(src)
             if not p.exists():
