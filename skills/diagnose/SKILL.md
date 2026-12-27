@@ -1,13 +1,12 @@
 ---
 name: diagnose
-description: Find the root cause of a bug, crash, failing check, slowdown, or leak, with a reproduction and the runtime evidence that proves it.
-disable-model-invocation: true
-compatibility: Needs git and a way to run the app. Uses the measure and verify skills from the same plugin when a cause turns on a number or a running app, and offers the implement skill for the fix.
+description: Use when a bug, crash, failing check, slowdown, or leak has no known cause.
+compatibility: Needs git and a way to run the app. Uses the measure and verify skills from the same plugin when a cause turns on a number or a running app, and offers the fix.
 ---
 
 # Diagnose
 
-**Goal:** the cause of the problem pinned to `file:line` and proven, with no fix made.
+**Goal:** the cause of the problem pinned to `file:line` and proven, before any fix.
 
 fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
 
@@ -20,4 +19,4 @@ Without a reproduction, that observation, and the path from the line to the symp
 
 Leave the user's tree as it was, with nothing committed; probes go in a scratch folder or worktree. Never touch production, real data, or the user's accounts, unless the user hands over a live process.
 
-**Reply:** the cause at `file:line`, the reproduction and its output line, the evidence, what you ruled out and how, and the commit that introduced it when history shows one. Offer **implement** for the fix, unless another skill called.
+**Reply:** the cause at `file:line`, the reproduction and its output line, the evidence, what you ruled out and how, and the commit that introduced it when history shows one. Then the fix, when the user asked for one too; otherwise offer it, unless another skill called.

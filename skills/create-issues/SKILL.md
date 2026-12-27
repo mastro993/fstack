@@ -1,7 +1,6 @@
 ---
 name: create-issues
-description: Turn agreed work, such as a spec or plan, into issues on your tracker, split only where a split is needed.
-disable-model-invocation: true
+description: Use when the user asks to turn agreed work, such as a spec, plan, or diagnosed bug, into issues.
 compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent).
 ---
 
