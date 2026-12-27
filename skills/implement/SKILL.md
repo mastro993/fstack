@@ -29,4 +29,4 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 - Write the docs the issue or spec gives you, with its exact text, except changes marked proposed. Give an ADR the next free number when its own is taken.
 - Any other change to the glossary, the context map, or another domain model doc is a proposal in the reply. ADRs are yours to write.
 
-**Reply:** in a few lines, the pull request or branch, what changed, and the evidence before and after. Then only what the user has to decide or know: assumptions, declined findings, proposed domain doc changes, and follow-ups.
+**Reply:** in a few lines, the pull request or branch, what changed, a bug's cause at `file:line`, and the evidence before and after. Then only what the user has to decide or know: assumptions, declined findings, proposed domain doc changes, and follow-ups.
