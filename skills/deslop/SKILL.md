@@ -17,7 +17,7 @@ fstack skills live at `../<name>/SKILL.md` from this file.
    - tests that can't fail, repeat what the types prove, or test the framework;
    - comments that restate the code, narrate the edit, or talk to the reviewer, commented-out code, and TODOs already done.
 3. Keep guards where outside input enters, authorization, transactions, retries, timeouts, concurrency control, comments a tool reads, and comments that give a reason or constraint. When you can't tell what something is for, keep it and report it.
-4. For code already on the default branch, have a fresh read-only REVIEW agent try to prove each finding is needed: callers, config, entry points, build scripts, dynamic loading, anything other people install or fork, and the commit that added it. Without subagents, do it yourself and say so. What it proves needed stays, and what it can't settle is reported.
+4. For code already on the default branch, have a fresh read-only subagent try to prove each finding is needed: callers, config, entry points, build scripts, dynamic loading, anything other people install or fork, and the commit that added it. Without subagents, do it yourself and say so. What it proves needed stays, and what it can't settle is reported.
 5. Report instead of fixing anything that changes what a caller, user, or operator sees: a swallowed error, a bug, a weakened test, a comment that contradicts the code, an open TODO.
 6. Remove the rest. A branch's own lines, and paths the user named, are edited in place and left uncommitted unless the caller says otherwise. Everything else goes on a new branch from the default branch, set up with **workspace**, one commit per kind of slop.
 7. Run the project's checks, after each commit when there are several.

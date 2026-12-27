@@ -15,11 +15,8 @@
     "workflow"
   ],
   "skills": [
-    "./skills/chef",
-    "./skills/clarify",
     "./skills/code-review",
     "./skills/create-issues",
-    "./skills/logbook",
     "./skills/design",
     "./skills/design-system",
     "./skills/diagnose",
@@ -38,7 +35,6 @@
     "./skills/resolve-merge-conflicts",
     "./skills/retrospective",
     "./skills/round-table",
-    "./skills/setup-chef",
     "./skills/shape",
     "./skills/ship",
     "./skills/shape-ux",
