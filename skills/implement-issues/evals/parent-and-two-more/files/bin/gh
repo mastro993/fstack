@@ -14,6 +14,7 @@ draft, attachments) and copy each --attach file to .gh-stub/attachments/. Every 
 to .gh-stub/calls.log, for grading.
 """
 
+import fcntl
 import hashlib
 import json
 import re
@@ -27,6 +28,9 @@ STUB = ROOT / ".gh-stub"
 REMOTE = ROOT / "remote.git"
 SCN = json.loads((STUB / "scenario.json").read_text())
 STATE_FILE = STUB / "state.json"
+# Held until the call ends, so agents working side by side don't undo each other's updates.
+LOCK = open(STUB / "lock", "w")
+fcntl.flock(LOCK, fcntl.LOCK_EX)
 STATE = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {"prs": []}
 OWNER_REPO = SCN["repo"]
 BASE = SCN["default_branch"]
@@ -264,8 +268,14 @@ def link(n):
 
 
 def api_cmd(args):
-    """The stacks endpoints: list, create, add, unstack. A stack goes from the bottom up."""
+    """A pull request with its stack, and the stacks endpoints: list, create, add, unstack, bottom up."""
     path = next((a for a in args if "repos/" in a), "").strip("/")
+    pull = re.fullmatch(r"repos/[^/]+/[^/]+/pulls/(\d+)", path)
+    if pull and find_pr(pull[1]):
+        pr = pr_json(find_pr(pull[1]))
+        pr["stack"] = next(({"number": s["number"]} for s in STATE.get("stacks", [])
+                            if pr["number"] in s["pull_requests"]), None)
+        return emit(pr, args)
     m = re.fullmatch(r"repos/[^/]+/[^/]+/stacks(?:/(\d+)(?:/(add|unstack))?)?(?:\?.*)?", path)
     if not m:
         fail("gh: Not Found (HTTP 404)")
