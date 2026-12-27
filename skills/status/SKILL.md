@@ -8,7 +8,7 @@ compatibility: Needs git, python3, and gh or the project's tracker CLI. Reads th
 
 **Goal:** a report read in two minutes: what waits on the person, what changed, what is blocked, and what nobody checked, each claim linked to its evidence.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 This skill only reads. The tree, commits, branches, pull requests, and a `wip:` note stay as they are, and no app or check is run.
 
@@ -16,8 +16,8 @@ This skill only reads. The tree, commits, branches, pull requests, and a `wip:` 
 2. Read each unit:
    - its commits with bodies, and the `wip:` note, laid out as **handoff** says;
    - its issue and blockers, with the commands in [references/trackers.md](references/trackers.md);
-   - `python3 ../pr-babysit/scripts/pr_watch.py peek <PR>`, never `snapshot` or `wait`;
-   - `python3 ../workspace/scripts/worktrees.py list`.
+   - its checks and reviews, with `pr_watch.py peek <PR>` of **pr-babysit**, never `snapshot` or `wait`;
+   - its worktree, with `worktrees.py list` of **workspace**.
 3. Sort what you found: **waiting on the person** (open questions, assumptions made for them, merges, contradicted claims), **blocked** (failing checks, conflicts, unmerged blockers), **changed** for someone using the product, and **unchecked** (claimed but not run, or run on an older commit). Drop the rest.
 4. Write it with **writing**, in this order, leaving out empty parts:
    - First sentence: what waits on the person, or that nothing does.

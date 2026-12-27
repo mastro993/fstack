@@ -9,7 +9,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** one shared language and clear module boundaries, written into the repository, with no more structure than each part earns.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The user is the domain expert: they own the words, the rules, and what makes the product worth building. You own the model.
+A calling skill's rules win over these. The user is the domain expert: they own the words, the rules, and what makes the product worth building. You own the model.
 
 Write the glossary and the context map only after the user approves their exact text. With nobody to answer, leave both as they are and put the changes in the reply.
 

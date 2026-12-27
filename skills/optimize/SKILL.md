@@ -9,7 +9,7 @@ compatibility: Needs git and a way to run the code being measured. Uses the meas
 
 **Goal:** the number at its target, moved past the noise, with the behavior unchanged.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 1. Settle the number, the workload, and the target. With no target, stop when an attempt no longer moves the number past the noise. For wins anywhere in the codebase, propose **perf-hunter** instead.
 2. Take the baseline with **measure**, before any change to the code.

@@ -9,7 +9,7 @@ compatibility: Works best with the Mobbin MCP, subagents, and a harness that ren
 
 **Goal:** the user's doubts about the UX settled through prototypes, with a handoff an engineer can build from alone.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
+A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
 
 `OUT` holds what lasts: `<project>/.shape-ux/<YYYYMMDD>-<slug>/`, with `.shape-ux/` added to the file `git rev-parse --git-path info/exclude` prints. `RUN` holds working files: the harness's scratchpad, else `OUT`. An **area** is one screen, component, or flow; a **variant** is one structural answer for it. Give subagents this file's path and their part, `decisions.md`, and `references.md`: one for research, one per prototype, and a fresh one for the checks.
 

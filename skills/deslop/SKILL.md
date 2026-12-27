@@ -9,8 +9,6 @@ compatibility: Needs git, and the project's own checks. Uses the workspace skill
 
 **Goal:** a codebase where every line is needed and reads like the code around it, with the same behavior. Changing nothing is a valid result.
 
-fstack skills live at `../<name>/SKILL.md` from this file.
-
 1. Take the whole repository. When the user or the calling skill names a branch, a diff, or paths, take only that: for a branch, the lines it added or changed since its merge-base, uncommitted work included. Leave everything else, and generated, vendored, lock, and migration files, byte-identical.
 2. Read all of it in full, and list what this codebase wouldn't have, after looking for its users, on the default branch and the current one. When it is too much for one agent, give each batch of files to a read-only agent, then look for logic repeated across batches yourself.
    - helpers the repo already has, near-copies, wrappers and options with one use, shims for APIs this branch introduced, support for old versions, formats, or flags nothing uses any more, guards for impossible states, casts that quiet a tool, debug output, dead code, unneeded reformatting;

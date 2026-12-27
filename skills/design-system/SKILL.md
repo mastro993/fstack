@@ -9,7 +9,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** a design system and its spec, agreed with the user and written down so another session can build it. No production code here.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The user owns the look; you own how it is built. With a confirmed proposal and a delivery pick, go straight to step 8.
+A calling skill's rules win over these. The user owns the look; you own how it is built. With a confirmed proposal and a delivery pick, go straight to step 8.
 
 - **Module**: one flat, self-contained folder or package with the tokens, components, tests, and README. Components take plain props, read tokens, test alone, and import nothing from the app. A new outside library is a question for the user.
 - **Spec files**: `DESIGN.md` and the theme token files. You create a missing `DESIGN.md`; any other change waits for a yes.

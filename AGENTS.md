@@ -4,7 +4,8 @@
 
 - A **focused skill** (`skills/<name>/SKILL.md`) does one specialized action, plus the next one only when the user asked for it. What else comes before or after it goes in a workflow skill.
 - A **workflow skill** takes a request to its end through other skills: `implement`, `implement-issues`, `optimize`, `perf-hunter`, and `ship`. Only the user starts one, with `disable-model-invocation: true`.
-- A skill names the ones agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
+- A skill refers to another skill, its reference files and scripts included, by name and never by path.
+- A skill that another skill runs can't have `disable-model-invocation: true`: agents can't load it by name.
 - A step that needs another agent asks for a subagent, on the session's model unless the user names one.
 
 Write each as a goal and a path, and nothing else:

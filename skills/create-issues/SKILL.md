@@ -8,7 +8,7 @@ compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) 
 
 **Goal:** agreed work filed as issues that each merge, get reviewed, and are checked alone. One issue, unless a split trigger fires.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The contract (spec, plan, ADRs, diagnosis, conversation) settles what gets built: ask about a gap, never guess.
+A calling skill's rules win over these. The contract (spec, plan, ADRs, diagnosis, conversation) settles what gets built: ask about a gap, never guess.
 
 | Tier | Signals | Output |
 | --- | --- | --- |

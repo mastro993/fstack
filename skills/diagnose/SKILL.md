@@ -8,7 +8,7 @@ compatibility: Needs git and a way to run the app. Uses the measure and verify s
 
 **Goal:** the cause of the problem pinned to `file:line` and proven, before any fix.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 1. Reproduce it with one command, and keep the output line that shows it. Drive the app through the project's verification skill (`.agents/skills/verify-*/`), else in a fake world as **verify** describes.
 2. Test the user's explanation, and what already failed fixes assumed, like any other claim.

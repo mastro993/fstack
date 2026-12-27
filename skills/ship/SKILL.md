@@ -9,7 +9,7 @@ compatibility: Needs git and the gh CLI (authenticated). Uses the code-review, v
 
 **Goal:** a pull request you are convinced is ready for review, then watched until the user merges it.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 1. Commit only the files of this change, on its own branch. With no remote to push to, stop there and say so.
 2. Unless the calling skill already reviewed the change, run **code-review**, fix what holds, commit the fixes, and rerun the project's checks and the caller's done-check.

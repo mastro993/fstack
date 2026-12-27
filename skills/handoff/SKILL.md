@@ -8,7 +8,7 @@ compatibility: Needs git. Uses the verify skill for claims about the running app
 
 **Goal:** paused work that anyone can pick up from the branch alone, or paused work resumed without redoing it or trusting it unchecked.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 ## Resume note
 

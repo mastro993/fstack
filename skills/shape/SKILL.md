@@ -9,7 +9,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** a vision of the product you and the user share, in a spec someone can build from without reopening the conversation.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 The user decides scope, behavior, and UX. A product choice you make for them, or a part of their request you leave out, is an **assumption**, listed for them to overrule. The spec is the only project file you write.
 
