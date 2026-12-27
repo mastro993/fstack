@@ -15,7 +15,7 @@ metadata:
 2. Start the **hunter**: a new session or subagent on the strongest model available, able to start its own subagents. Send it the kickoff below, with the absolute path filled in, any limit the user gave added, and any area they left out removed. When the app has no agent that can start others, follow the kickoff yourself, and take each follow-up as your next instruction.
 3. Check on it every 1 to 2 hours with the app's timer, and whenever it stops. While it makes progress, leave it alone.
 4. When it has stalled or says it is done, send the follow-up, without its first sentence when there is no pull request yet.
-5. Stop at the user's limit, or when two follow-ups in a row bring neither a new pull request nor a lower risk. Stop the hunter and its agents, and remove this run's own worktrees with the Remove step of **workspace**'s cleanup, keeping the branches.
+5. Stop at the user's limit, or when two follow-ups in a row bring neither a new pull request nor a lower risk. Stop the hunter and its agents, and remove this run's own worktrees with the Remove step of the **workspace** skill's cleanup, keeping the branches.
 
 ## Kickoff
 

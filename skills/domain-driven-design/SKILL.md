@@ -1,6 +1,7 @@
 ---
 name: domain-driven-design
-description: Use when the user asks to settle a project's shared language or its module and service boundaries, or another skill needs one settled.
+description: 'Settle a project''s shared language and decide its module and service boundaries.'
+disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the shape, recap, and implement skills from the same plugin.
 ---
 
@@ -20,7 +21,7 @@ Run only the part the caller needs, and hand back to it. **Language**: [referenc
 
 ## Steps
 
-Draft steps 2 to 6, then ask what only the expert knows and would change a term, boundary, or aggregate, in one round of at most five, with the draft. Ask with concrete scenarios and your recommendation first: "A sprint's committed items and the backlog disagree for a few seconds. Does anything go wrong?" Once they answer, confirm the model with **recap**, with the glossary and context map text, unless the calling skill does it later, then write the files.
+Draft steps 2 to 6, then ask what only the expert knows and would change a term, boundary, or aggregate, in one round of at most five, with the draft. Ask with concrete scenarios and your recommendation first: "A sprint's committed items and the backlog disagree for a few seconds. Does anything go wrong?" Once they answer, confirm the model with the **recap** skill, with the glossary and context map text, unless the calling skill does it later, then write the files.
 
 1. **Ground**: the glossary, context map, every ADR, and docs; how modules are grouped and named; where rules live; external models coming in; shared tables; wide transactions. Judge the code against [references/review.md](references/review.md), with `file:line`.
 2. **Language**: [references/language.md](references/language.md). A word with two right meanings goes to step 4.
@@ -30,4 +31,4 @@ Draft steps 2 to 6, then ask what only the expert knows and would change a term,
 6. **Model**, full depth only: [references/tactical.md](references/tactical.md). Group only what one invariant must change together. Each aggregate names its invariants, references others by identity, and lists its events. Check it against review.md.
 7. **Record**, in the project's places, else as [references/formats.md](references/formats.md) says: `GLOSSARY.md`, `docs/context-map.md` with a Mermaid diagram, and an ADR where a real alternative existed. Write no production code.
 
-**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, the glossary and context map text to approve (outside the 800 words), Files; then an offer of **shape**, or **implement** in a new session.
+**Reply**, in about 800 plain words, explaining DDD terms once: Language (terms and code names to change), Map, Architecture, Model, Findings worst first with `file:line` and the change, Kept light, the glossary and context map text to approve (outside the 800 words), Files; then an offer of the **shape** skill, or the **implement** skill in a new session.
