@@ -1,6 +1,6 @@
 {
   "title": "resolution-plan.json",
-  "description": "receiving-code-review's hand-off to the fixing skill, schema_version 1.0: one entry per review item, each with exactly one verdict. The fixing skill fixes only accept items that have an order, lowest order first; items sharing an order number touch the same code and are fixed together. Every verdict was decided here; the fixer doesn't reopen them.",
+  "description": "receiving-code-review's hand-off to whoever fixes, schema_version 1.0: one entry per review item, each with exactly one verdict. The fixer takes only accept items that have an order, lowest order first; items sharing an order number touch the same code and are fixed together. Every verdict was decided here; the fixer doesn't reopen them.",
   "type": "object",
   "required": ["schema_version", "head_sha", "checked_at", "items"],
   "properties": {

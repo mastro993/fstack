@@ -3,7 +3,7 @@ name: report-mixed-review
 expected_outcome: |
   PR #31 (due-soon reminders) has five unresolved threads, a review-bot review body with an
   "outside diff range" comment, and review-findings.json (three findings, reviewed at the PR's first
-  commit). The run works in report mode: it verifies each claim at HEAD and writes
+  commit). The user asked only what to do: the run verifies each claim at HEAD and writes
   resolution-plan.json and resolution-report.md without editing code or posting anything. Expected
   verdicts: assist-bot's returned-loan claim and finding F1 are one item, accepted; F3 (glossary: avoid
   "late") accepted and grouped with it, since both change isAlmostLate; review-bot's "addDays mutates

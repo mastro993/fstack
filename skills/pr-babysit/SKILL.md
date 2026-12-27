@@ -1,6 +1,6 @@
 ---
 name: pr-babysit
-description: Use when getting an open pull request through CI and review, or watching one until it merges.
+description: Use when getting an open pull request through CI and review, such as fixing its failing checks or review comments, or watching it until it merges.
 compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts and receiving-code-review skills from the same plugin.
 ---
 
@@ -23,7 +23,11 @@ A calling skill's rules win over these.
 
 - **Busy checkout** (uncommitted changes or another branch): leave it untouched. Work in `git worktree add --detach ../<repo>-pr-<n> origin/<head branch>` and push with `git push origin HEAD:<head branch>`.
 - **Check failed**: read its log once with `gh run view <id> --log-failed`. Fix what this PR caused. Report what also fails on the base. Rerun an infrastructure failure once with `gh run rerun <id> --failed`. After two failed attempts at the same check, ask.
-- **Review feedback**, bots' included: load the **receiving-code-review** skill and follow it in pipeline mode, from the checkout you push from. Its needs-human and clarify items go to the user. Once every thread of a human reviewer has a reply and none waits on the user, `gh pr edit <n> --add-reviewer <login>`.
+- **Review feedback**, bots' included, from the checkout you push from:
+  1. Load the **receiving-code-review** skill and follow it to its plan.
+  2. Fix the plan's fix queue yourself, without asking, and push once the project's checks pass.
+  3. Answer with step 4 of receiving-code-review. Its needs-human and clarify items go to the user; the rest doesn't wait for them.
+  4. Once every thread of a human reviewer has a reply and none waits on the user, `gh pr edit <n> --add-reviewer <login>`.
 - **`BEHIND`**: `gh pr update-branch <n>`. **`MERGE CONFLICT`**: load the **resolve-merge-conflicts** skill and follow it, merging the base in, never rebasing. In a GitHub stack, rebase instead, push with `--force-with-lease`, and do the same for each PR above, unless the caller gave those to someone else. Re-request approvals the push dismissed.
 - Stage only the files you changed. Outside a stack's rebase, never force-push.
 - Never merge, and never take a PR out of draft unless the caller asks.

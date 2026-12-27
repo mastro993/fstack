@@ -207,9 +207,8 @@ If you install only some skills, include the ones they call:
 | --- | --- |
 | implement | code-review, verify, workspace |
 | handoff | verify, logbook |
-| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, implement, code-review, workspace, writing, verify |
-| pr-babysit | resolve-merge-conflicts, receiving-code-review, implement, code-review, verify, workspace |
-| receiving-code-review | implement, code-review, verify, workspace |
+| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, receiving-code-review, workspace, writing, verify |
+| pr-babysit | resolve-merge-conflicts, receiving-code-review |
 | technical-writing | writing |
 | pr-open | technical-writing, writing |
 | clarify | shape, design, diagnose, implement, recap |
