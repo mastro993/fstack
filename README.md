@@ -70,6 +70,8 @@ For other apps, see [Install](#-install).
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [round-table](skills/round-table/SKILL.md) |
 
+Your agent starts these on its own when the work calls for them: `create-issues`, `diagnose`, `handle-code-review`, `handoff`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `status`, `tdd`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
+
 ## 🧂 Models Chef uses
 
 Chef does most work in your session. It starts a separate agent, called a subagent, for a fresh review, for parallel work, or to keep long output out of the way. `/fstack:setup-chef` shows the models your app can start, asks how much effort to use, and lets you confirm a model for each role.

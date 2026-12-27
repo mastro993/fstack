@@ -1,7 +1,6 @@
 ---
 name: measure
-description: Measure a number such as speed, size, or an eval score, or check a number someone else reported.
-disable-model-invocation: true
+description: Use when a decision or claim rests on a number, such as speed, size, or an eval score, or when checking a number someone reported.
 ---
 
 # Measure

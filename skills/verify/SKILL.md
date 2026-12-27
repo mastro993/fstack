@@ -1,7 +1,6 @@
 ---
 name: verify
-description: Check on the real running app that a change or claim works, and return a verdict backed by evidence.
-disable-model-invocation: true
+description: Use when the user asks whether a change or claim really works in the running app.
 compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Starts a fresh checker subagent when the harness has one.
 ---
 

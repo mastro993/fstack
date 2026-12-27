@@ -1,7 +1,6 @@
 ---
 name: handoff
-description: Pause work so another session or person can continue it, or resume work a previous session left.
-disable-model-invocation: true
+description: Use when the user stops work for someone else or another session to continue, or asks to pick up work a previous session left.
 compatibility: Needs git. Uses the verify skill for claims about the running app, and the logbook skill when the work has a logbook.
 ---
 
