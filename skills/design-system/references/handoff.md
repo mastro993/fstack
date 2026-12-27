@@ -12,7 +12,7 @@ Other fstack skills live at `../../<name>/SKILL.md` from this file.
 
 ## Issues
 
-Follow the create-issues skill. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, atoms, molecules, organisms). The first issue carries `DESIGN.md`, the approved spec changes, and the plan file when there is one. Each issue also carries the components and call sites of [formats.md](formats.md#issue).
+Follow the create-issues skill, and wait for the yes it asks for. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, atoms, molecules, organisms). The first issue carries `DESIGN.md`, the approved spec changes, and the plan file when there is one. Each issue also carries the components and call sites of [formats.md](formats.md#issue).
 
 ## Building in a new session
 

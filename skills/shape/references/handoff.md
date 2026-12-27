@@ -21,4 +21,4 @@ Start a new session with the harness's own means, in this checkout; without one,
 
 ## Issues
 
-Follow the create-issues skill. The contract is the spec, with its Docs section and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Once they are filed, the reply says how to build them: with the implement skill for one, or the implement-issues skill for all of them, here or in a new session.
+Follow the create-issues skill, and wait for the yes it asks for. The contract is the spec, with its Docs section and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Once they are filed, the reply says how to build them: with the implement skill for one, or the implement-issues skill for all of them, here or in a new session.

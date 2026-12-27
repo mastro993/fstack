@@ -190,6 +190,12 @@ npx skills add mastro993/fstack --skill pr-open --agent cursor -g -y
 
 Run `npx skills update` to update installed skills.
 
+If you installed them before chef was retired, remove the skills that are gone, adding `-g` for your user account:
+
+```sh
+npx skills remove chef setup-chef clarify logbook
+```
+
 If you install only some skills, include the ones they call:
 
 | Skill | Needs |
