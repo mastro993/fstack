@@ -23,7 +23,7 @@
 > [!WARNING]
 > fstack is in early development. Expect frequent breaking changes between versions.
 
-fstack is a collection of specialized skills that simplify software engineering work. Each skill handles one focused task; [Chef](skills/chef/SKILL.md) takes a whole task from request to a checked result, using them where they help.
+fstack is a collection of specialized skills that simplify software engineering work. Most handle one focused task. [implement](skills/implement/SKILL.md) takes a whole code change from request to a pull request ready for review, using the others where they help.
 
 ## 🍯 Quick start
 
@@ -49,10 +49,10 @@ Try a skill on its own:
 /fstack:writing rewrite this README for a new contributor
 ```
 
-To use Chef, run `/fstack:setup-chef` in each app where you use it, then give Chef a task:
+Or hand over a whole change, and get back a tested pull request:
 
 ```text
-/fstack:chef fix the flaky checkout test
+/fstack:implement fix the flaky checkout test
 ```
 
 For other apps, see [Install](#-install).
@@ -61,31 +61,18 @@ For other apps, see [Install](#-install).
 
 | Area | Skills |
 | --- | --- |
-| 🧭 **Planning** | [clarify](skills/clarify/SKILL.md) · [shape](skills/shape/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
+| 🧭 **Planning** | [shape](skills/shape/SKILL.md) · [design](skills/design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [shape-ux](skills/shape-ux/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [implement-issues](skills/implement-issues/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [optimize](skills/optimize/SKILL.md) · [perf-hunter](skills/perf-hunter/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [handle-code-review](skills/handle-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
-| 📋 **Track work and decisions** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
+| 📋 **Track work** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) |
 | 🔀 **Pull requests** | [ship](skills/ship/SKILL.md) · [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
-| 👩‍🍳 **Agent coordination** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [round-table](skills/round-table/SKILL.md) |
+| 👩‍🍳 **Agent coordination** | [round-table](skills/round-table/SKILL.md) |
 
 Your agent starts these on its own when the work calls for them: `create-issues`, `diagnose`, `handle-code-review`, `handoff`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `status`, `tdd`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
 
-## 🧂 Models Chef uses
-
-Chef does most work in your session. It starts a separate agent, called a subagent, for a fresh review, for parallel work, or to keep long output out of the way. `/fstack:setup-chef` shows the models your app can start, asks how much effort to use, and lets you confirm a model for each role.
-
-Setup saves one table per app in `~/.fstack/models.toml`. `PANEL` lists the models that take part in a [round table](skills/round-table/SKILL.md):
-
-```toml
-[claude-code]
-BUILD = "claude-sonnet-5-5:medium"
-REVIEW = "northwind/coder-4:high"
-PANEL = ["claude-opus-5-5:high", "northwind/coder-4:high"]
-```
-
-When you call a skill directly or a role has no model configured, subagents use your session's model. Inside a project, setup also offers to create a skill for testing the app if one doesn't exist.
+Some skills start a separate agent, called a subagent, for a fresh review or for parallel work. It runs on your session's model, unless your app or your request picks another. [round-table](skills/round-table/SKILL.md) takes the models you name.
 
 ## 📦 Install
 
@@ -158,7 +145,7 @@ OpenCode loads the fstack skills as native skills. Select them from the `@` sugg
 <summary><b>Pi</b></summary>
 
 > [!WARNING]
-> Pi has no built-in subagents, and Chef needs them to work properly. Install [pi-subagents](https://pi.dev/packages/pi-subagents) first:
+> Pi has no built-in subagents. `round-table` needs them, and other skills use them for independent reviews and parallel work. Install [pi-subagents](https://pi.dev/packages/pi-subagents) first:
 >
 > ```sh
 > pi install npm:pi-subagents
@@ -182,7 +169,7 @@ omp plugin marketplace add mastro993/fstack
 omp plugin install fstack@fedemas
 ```
 
-Add `--scope project` to install for the current project only. oh-my-pi has built-in subagents, so Chef needs no extra package.
+Add `--scope project` to install for the current project only. oh-my-pi has built-in subagents, so it needs no extra package.
 
 </details>
 
@@ -211,12 +198,11 @@ If you install only some skills, include the ones they call:
 | implement-issues | implement, and what implement needs |
 | optimize | measure, diagnose, implement, and what implement needs |
 | ship | code-review, verify, pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, handle-code-review |
-| handoff | verify, logbook |
-| status | logbook, handoff, pr-babysit, resolve-merge-conflicts, handle-code-review, workspace, writing, verify |
+| handoff | verify, implement, and what implement needs |
+| status | handoff, pr-babysit, resolve-merge-conflicts, handle-code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, handle-code-review |
 | technical-writing | writing |
 | pr-open | technical-writing, writing |
-| clarify | shape, design, diagnose, implement, recap |
 | diagnose | measure, verify |
 | design | domain-driven-design, recap, spec-review, measure, shape, round-table, workspace |
 | shape | design, domain-driven-design, shape-ux, recap, spec-review |
@@ -226,7 +212,6 @@ If you install only some skills, include the ones they call:
 | round-table | workspace |
 | deslop | workspace |
 | perf-hunter | implement, and what implement needs |
-| chef | every other fstack skill |
 
 Some skills offer a next step, such as opening issues or building from a spec. Install the skill they name if you want to take that step.
 

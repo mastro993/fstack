@@ -18,7 +18,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
    - **A technical decision that can't be undone:** settle it with **design**.
    - **Too big for one session:** stop and propose **shape**.
 2. **Branch** from the up-to-date default branch, or use the one the caller set up, with **workspace** when the checkout holds other work. Note which checks already fail. Read [principles.md](references/principles.md), and the files it names for this work.
-3. **Build** with **tdd**, one commit per behavior or criterion, everywhere the change reaches: callers, docs, stored data. After two failed attempts at the same failure, stop and report both.
+3. **Build** with **tdd**, one commit per behavior or criterion, everywhere the change reaches: callers, docs, stored data. After two failed attempts at the same failure, stop and report both, leaving the work with **handoff**.
 4. **Sweep** the diff with **deslop**, take out what nobody asked for, and commit. Add one fresh reviewer only when the change touches what someone pays, stored data, permissions, or concurrent work: give it the diff and the request, not your reasoning, and ask for bugs and missed requirements. Use **code-review** when the diff is too large for one reader.
 5. **Prove** it on the final commit: every check, each criterion, the done-check last, and the change working where users reach it, with **verify** when starting the app takes setup.
 6. **Ship** it with **ship**. Stop at the committed branch when the user or the calling skill says so.

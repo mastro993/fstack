@@ -18,6 +18,6 @@ Follow the create-issues skill. The contract is `DESIGN.md` and the plan, or the
 
 Ask whether to start building now. On yes, start a new session with the harness's own means, in this checkout, or in any other once issues are filed; without one, give the user a prompt to paste. The prompt names the issues, or the plan and `DESIGN.md`, and the first slice, and says:
 
-- build the issues with chef (`/chef implement #<n>`, or every issue at once), or follow the implement skill for the plan's slices, one at a time in order, keeping the app working after each;
+- build the issues with the implement-issues skill, or follow the implement skill for the plan's slices, one at a time in order, keeping the app working after each;
 - write the module README from the plan's outline in the first slice, and add each component to its catalog as it lands;
 - ask before adding any dependency, or before changing a spec file beyond what the plan approved.
