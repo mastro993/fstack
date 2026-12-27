@@ -1,7 +1,6 @@
 ---
 name: domain-driven-design
-description: 'Settle a project''s shared language and decide its module and service boundaries.'
-disable-model-invocation: true
+description: Use when the user asks to settle a project's shared language or its module and service boundaries, or another skill needs one settled.
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the shape, recap, and implement skills from the same plugin.
 ---
 

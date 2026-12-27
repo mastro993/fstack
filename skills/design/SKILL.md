@@ -1,7 +1,6 @@
 ---
 name: design
-description: Decide how a change will be built, from an approved spec or a technical question, before any code is written.
-disable-model-invocation: true
+description: Use when the user asks how a change should be built, before any code, or another skill needs a technical decision settled.
 compatibility: Uses the domain-driven-design, spec-review, measure, and round-table skills from the same plugin when a decision calls for them, and offers the create-issues and implement skills for the build.
 ---
 

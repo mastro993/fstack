@@ -1,7 +1,6 @@
 ---
 name: deslop
-description: Clean the slop agents left in the whole repository, and in your branch, so every line is needed and reads like the code around it.
-disable-model-invocation: true
+description: Use when the user asks to clean up slop or unneeded code, or another skill calls for it on a diff.
 compatibility: Needs git, and the project's own checks. Uses the workspace skill from the same plugin, and read-only subagents to read a large repository when the harness has them, else runs as one agent.
 ---
 

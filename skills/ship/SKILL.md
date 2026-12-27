@@ -1,7 +1,6 @@
 ---
 name: ship
-description: Take finished work on a branch to a pull request that is reviewed, shown working, open, and watched until you merge it.
-disable-model-invocation: true
+description: Use when the user asks to ship finished work, or another skill hands over a branch to ship.
 compatibility: Needs git and the gh CLI (authenticated). Uses the code-review, verify, pr-open, and pr-babysit skills from the same plugin.
 ---
 
