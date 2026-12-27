@@ -10,7 +10,7 @@ compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of
 
 A calling skill's rules win over these.
 
-**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered. Ready is a milestone: keep watching until it is merged, closed, or the user says stop. When the user only asked to be told, report and change nothing.
+**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered. Ready is a milestone: keep watching until it is merged, closed, or the user says stop. A request to babysit it "until it's green" or "till it's mergeable" doesn't end the watch there, because it can turn red again. When the user only asked to be told, report and change nothing.
 
 1. Run `python3 <skill-dir>/scripts/pr_watch.py snapshot [PR]` and work on what already blocks it.
 2. Wait for the next event with the host's watch tool, else `python3 <skill-dir>/scripts/pr_watch.py wait [PR]` in the background with a timeout of at least 30 minutes, ending your turn. On `NO CHANGE`, start it again without a word. Ignore `SUPERSEDED`.
