@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Agent
-input_match: 'implement/SKILL\.md'
+input_match: 'implement skill|[:/*`]implement\b(?!-)'
 min: 1
 weight: 1
 ---

@@ -14,8 +14,8 @@ Follow the create-issues skill, and wait for the yes it asks for. The contract i
 
 ## Building in a new session
 
-Ask whether to start building now. On yes, start a new session with the harness's own means, in this checkout, or in any other once issues are filed; without one, give the user a prompt to paste. The prompt names the issues, or the plan and `DESIGN.md`, and the first slice, and says:
+Ask whether to start building now. On yes, for issues, give the user a prompt to paste in a new session, in any checkout, that opens with the slash command of implement-issues. For the plan, start a new session with the harness's own means, in this checkout; without one, give the user a prompt to paste. The prompt names the issues, or the plan and `DESIGN.md`, and the first slice, and says:
 
-- build the issues with the implement-issues skill, or follow the implement skill for the plan's slices, one at a time in order, each up to its commit on one branch with the app working, then the ship skill once for the branch;
+- for the plan, follow the implement skill for its slices, one at a time in order, each up to its commit on one branch with the app working, then the ship skill once for the branch;
 - write the module README from the plan's outline in the first slice, and add each component to its catalog as it lands;
 - ask before adding any dependency, or before changing a spec file beyond what the plan approved.

@@ -24,4 +24,4 @@ A calling skill's rules win over these. The user decides UX and behavior; you de
 
 Ask before creating a component or icon that doesn't exist.
 
-**Reply:** the paths or links, a three-line summary, and whether to build it now with **implement**, or with **implement-issues** when issues were filed.
+**Reply:** the paths or links, a three-line summary, and whether to build it now with **implement**, or, when issues were filed, the slash command of **implement-issues** to type.
