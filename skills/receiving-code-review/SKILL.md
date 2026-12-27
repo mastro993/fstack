@@ -1,7 +1,6 @@
 ---
 name: receiving-code-review
-description: Check each piece of review feedback against the code, decide what to accept, and reply to every comment.
-disable-model-invocation: true
+description: Use when checking, addressing, or answering review feedback on a change, such as the comments on a pull request.
 compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent that follows the implement skill from the same plugin, or the fixing skill the user names.
 ---
 
