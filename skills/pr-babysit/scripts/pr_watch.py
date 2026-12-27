@@ -163,6 +163,13 @@ def new_events(pr, state):
             state["passed"].append(head)
     elif any(c["bucket"] in FAILED for c in checks) and head in state["passed"]:
         state["passed"].remove(head)  # red again: report the next pass on this head too
+    if not checks or any(c["bucket"] not in DONE for c in checks):
+        state["finished"] = None  # still running or re-running: report the next finish
+    elif state.get("finished") != head:
+        failed = [c["name"] for c in checks if c["bucket"] in FAILED]
+        if failed:  # an all-green finish is CHECKS PASSED
+            events.append(f"CHECKS FINISHED on {head[:7]}, failed: {', '.join(failed)}")
+        state["finished"] = head
     if pr["mergeable"] == "CONFLICTING" and head not in state["conflicts"]:
         events.append(f"MERGE CONFLICT with {pr['baseRefName']}")
         state["conflicts"].append(head)
