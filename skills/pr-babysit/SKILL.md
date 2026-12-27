@@ -10,14 +10,16 @@ compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of
 
 A calling skill's rules win over these.
 
-**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered. Ready is a milestone: keep watching until it is merged, closed, or the user says stop. A request to babysit it "until it's green" or "till it's mergeable" doesn't end the watch there, because it can turn red again. When the user only asked to be told, report and change nothing.
+**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered.
+
+The watch ends only when the PR is merged or the user says stop. Ready doesn't end it, nor does a request to babysit it "until it's green", because it can turn red again. When the PR is closed without merging, say so, change nothing on it, and keep watching in case it is reopened. When the user only asked to be told, report and change nothing.
 
 1. Run `python3 <skill-dir>/scripts/pr_watch.py snapshot [PR]` and work on what already blocks it.
 2. Wait for the next event with the host's watch tool, else `python3 <skill-dir>/scripts/pr_watch.py wait [PR]` in the background with a timeout of at least 30 minutes, ending your turn. On `NO CHANGE`, start it again without a word. Ignore `SUPERSEDED`.
 3. Handle the event as below, tell the user in a line what changed after each push, and go back to 2.
 4. When it becomes ready, say so with the link, and go back to 2. Read whether it is a draft from the latest snapshot.
 5. When blocked on the user, ask, and keep a `wait` running.
-6. At the end, stop the `wait` and remove your worktree.
+6. When the watch ends, stop the `wait` and remove your worktree.
 
 ## Events
 
