@@ -66,7 +66,7 @@ For other apps, see [Install](#-install).
 | 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [perf-hunter](skills/perf-hunter/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [handle-code-review](skills/handle-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
 | 📋 **Track work and decisions** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) · [logbook](skills/logbook/SKILL.md) |
-| 🔀 **Pull requests** | [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
+| 🔀 **Pull requests** | [ship](skills/ship/SKILL.md) · [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [chef](skills/chef/SKILL.md) · [setup-chef](skills/setup-chef/SKILL.md) · [round-table](skills/round-table/SKILL.md) |
 
@@ -207,7 +207,8 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | code-review, verify, workspace |
+| implement | diagnose, measure, design, workspace, tdd, deslop, code-review, verify, status, handoff, ship, and what ship needs |
+| ship | code-review, verify, pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, handle-code-review |
 | handoff | verify, logbook |
 | status | logbook, handoff, pr-babysit, resolve-merge-conflicts, handle-code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, handle-code-review |
