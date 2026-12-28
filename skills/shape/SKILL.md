@@ -1,7 +1,6 @@
 ---
 name: shape
-description: Shape a rough feature idea with its owner, question by question, into a shared vision and a spec someone can build from.
-disable-model-invocation: true
+description: Use when the user brings up a rough idea for a product or feature, even as a question or a request to build it, and what it should do is still open. Not for a change whose behavior is already clear.
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the technical-design, domain-driven-design, shape-ux, recap, spec-review, create-issues, implement, and implement-issues skills from the same plugin.
 ---
 
@@ -31,6 +30,6 @@ With nobody to answer, take your recommendation at every question, make the tech
 6. **Confirm** the whole design with the **recap** skill, the technical choices you made listed for the user to change, unless they already called it final. The exact glossary and context map changes always need their approval; write the rest without waiting, and mark the unapproved ones proposed.
 7. **Write the spec** in the project's format, else [references/formats.md](references/formats.md): decisions, domain terms, assumptions, design, acceptance checks, and end-to-end slices in order, each with its checks and dependencies. Its Docs section holds what the build will write: the exact text of an ADR per non-trivial decision and of each glossary, context map, `DESIGN.md`, and `SECURITY.md` change, a replaced ADR marked superseded, and any docs page the feature makes wrong.
 8. **Review** the spec with the **spec-review** skill. Fix what it finds, and take what changes a product decision, the glossary, or the context map to the user.
-9. **Close.** Send the reply. When the user ran this skill, ask how to go on once the issues are filed: build here, build in a new session, or stop at the issues. A correction goes into the spec first. Then follow [references/handoff.md](references/handoff.md). When another skill called, stop at the reply.
+9. **Close.** Send the reply. Unless another skill called, ask how to go on once the issues are filed: build here, build in a new session, or stop at the issues. A correction goes into the spec first. Then follow [references/handoff.md](references/handoff.md). When another skill called, stop at the reply.
 
 **Reply:** what was agreed, with assumptions marked; how it will be built, each choice tied to a need they stated, in plain words, with the ones you made alone marked; what it costs; glossary and context map changes still to approve; what the review found and left to them; the spec's path.
