@@ -17,7 +17,6 @@
   "skills": [
     "./skills/code-review",
     "./skills/create-issues",
-    "./skills/design",
     "./skills/design-system",
     "./skills/diagnose",
     "./skills/deslop",
@@ -41,6 +40,7 @@
     "./skills/spec-review",
     "./skills/status",
     "./skills/tdd",
+    "./skills/technical-design",
     "./skills/technical-writing",
     "./skills/ux-stress-test",
     "./skills/verification-skill",
