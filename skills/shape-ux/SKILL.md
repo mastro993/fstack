@@ -8,7 +8,7 @@ compatibility: Works best with the Mobbin MCP, subagents, and a harness that ren
 
 **Goal:** the user's doubts about the UX settled through prototypes, with a handoff an engineer can build from alone.
 
-Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `shape-ux 6: let the user pick, load the recap skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+Copy every step into your to-do list tool.
 
 A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
 

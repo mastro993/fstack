@@ -9,7 +9,7 @@ compatibility: Needs git and a way to run the code being measured. Uses the meas
 
 **Goal:** the number at its target, moved past the noise, with the behavior unchanged.
 
-Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `optimize 2: take the baseline, load the measure skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+Copy every step into your to-do list tool.
 
 A calling skill's rules win over these.
 
