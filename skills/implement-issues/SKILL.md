@@ -1,7 +1,6 @@
 ---
 name: implement-issues
-description: Take several issues, a parent issue, or a plan of several pull requests to one tested pull request each, linked as GitHub stacks.
-disable-model-invocation: true
+description: Use when the user asks to build two or more filed issues, or a parent issue with its sub-issues. Not for several changes the user lists in the chat.
 compatibility: Needs git, the gh CLI (authenticated), and subagents to work side by side. Uses the implement, workspace, pr-open, verify, pr-babysit, and handoff skills from the same plugin.
 ---
 
