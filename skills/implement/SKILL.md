@@ -1,7 +1,6 @@
 ---
 name: implement
-description: Take a code change, from a request, an issue, or a spec, to a tested pull request ready for review.
-disable-model-invocation: true
+description: Use when building an issue, a plan, or a spec agreed with the user, or when a brief or another skill names it. Not for a small change the user asks for directly.
 compatibility: Needs git, the project's own checks, and gh for the pull request. Uses the diagnose, design, workspace, tdd, deslop, code-review, verify, and ship skills from the same plugin when a change calls for them, and a fresh subagent for the review of a risky change when the harness has one.
 ---
 

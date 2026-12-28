@@ -1,6 +1,6 @@
 ---
 name: design
-description: Use when the user asks which way to build something, before any code is written.
+description: Use when the user asks to settle a technical decision before any code is written, not for a quick question about how to do something.
 compatibility: Uses the domain-driven-design, spec-review, measure, and round-table skills from the same plugin when a decision calls for them, and offers the create-issues and implement skills for the build.
 ---
 
