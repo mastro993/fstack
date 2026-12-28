@@ -196,6 +196,12 @@ If you installed them before chef was retired or `design` became `technical-desi
 npx skills remove chef setup-chef clarify logbook design
 ```
 
+If you had `design`, add its replacement the same way:
+
+```sh
+npx skills add mastro993/fstack --skill technical-design
+```
+
 If you install only some skills, include the ones they call:
 
 | Skill | Needs |
