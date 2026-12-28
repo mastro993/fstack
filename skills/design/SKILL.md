@@ -15,7 +15,7 @@ A calling skill's rules win over these.
 3. When the code already settles the question, or one shape survives the constraints, that is the decision: cite it, with no alternatives and no ADR. Otherwise compare two or three shapes that differ in types, signatures, or boundaries against every constraint.
 4. When only running it can tell, build a throwaway prototype in a scratch folder. Take numbers from the **measure** skill and boundaries, new modules, and aggregates from the **domain-driven-design** skill.
 5. Send a decision that can't be undone (stored data, a public API, a migration) to the **spec-review** skill, and mention the **round-table** skill when strong alternatives remain. A break for a caller outside the repo is the user's choice: give options, costs, and your recommendation.
-6. When there was a real alternative, write an ADR in the project's format, else in the ADR format of the **shape** skill, with the rejected shapes and any open question answered by your recommendation as an assumption. Link it from the spec, and mark an ADR it replaces as superseded.
+6. When there was a real alternative, write an ADR in the project's format, else in the ADR format of the **domain-driven-design** skill, with the rejected shapes and any open question answered by your recommendation as an assumption. Link it from the spec, and mark an ADR it replaces as superseded.
 
 ## Inside another workflow
 
