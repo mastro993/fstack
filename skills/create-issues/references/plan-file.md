@@ -12,7 +12,7 @@ Each task's ID is `<plan-slug>-<n>`, numbered from 1 in the order the tasks are 
 
 ## Shape
 
-1. **Header**, the parent: `# <goal>`, then the parent template from SKILL.md, with the tier and why in `## Context`, and `## Order` (the tasks in landing order, the tracer bullet first, which run in parallel and why).
+1. **Header**, the parent: `# <goal>`, then the parent template from SKILL.md, with the tier and why in `## Context`, each prototype's source in a code block under `## Prototypes`, and `## Order` (the tasks in landing order, the tracer bullet first, which run in parallel and why).
 2. **One section per task**: `## <id>: <outcome title>`, holding the sub-issue template from SKILL.md with each heading one level down (`### What to build`, …) and no Parent section. What to build also names the **footprint**: the files the task touches, plus any shared state it changes (a migration, config, generated files, a lockfile, a fixture). The first task's `Writes` also lists the plan file itself. Dependencies reads `Blocked by: <id>, … · Parallel with: <id>, …`.
 
 Write the template's checklists as plain bullets. Link files in the repository by paths relative to the plan file.
