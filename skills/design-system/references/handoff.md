@@ -2,8 +2,6 @@
 
 For **Both**, do Plan, then Issues. Every pick ends with [Building in a new session](#building-in-a-new-session). The project's own locations and formats win.
 
-Other fstack skills live at `../../<name>/SKILL.md` from this file.
-
 ## Plan
 
 1. Write `docs/design-system/plan.md`, in the plan format of [formats.md](formats.md#plan-docsdesign-systemplanmd): the catalog with a tier for every component, every opportunity with its call sites, and the slices in order with their checks and dependencies.

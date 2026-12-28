@@ -70,7 +70,7 @@ For other apps, see [Install](#-install).
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [round-table](skills/round-table/SKILL.md) |
 
-Your agent starts these on its own when the work calls for them: `create-issues`, `diagnose`, `handle-code-review`, `handoff`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `status`, `tdd`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
+Your agent starts these on its own when the work calls for them: `code-review`, `create-issues`, `design`, `deslop`, `diagnose`, `domain-driven-design`, `handle-code-review`, `handoff`, `implement`, `implement-issues`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `shape-ux`, `ship`, `spec-review`, `status`, `tdd`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
 
 Some skills start a separate agent, called a subagent, for a fresh review or for parallel work. It runs on your session's model, unless your app or your request picks another. [round-table](skills/round-table/SKILL.md) takes the models you name.
 
@@ -200,7 +200,7 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | diagnose, measure, design, workspace, tdd, deslop, code-review, verify, status, handoff, ship, and what ship needs |
+| implement | diagnose, measure, design, workspace, tdd, deslop, code-review, verify, status, handoff, ship, what ship needs, and implement-issues for a parent issue |
 | implement-issues | implement, and what implement needs |
 | optimize | measure, diagnose, implement, and what implement needs |
 | ship | code-review, verify, pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, handle-code-review |
