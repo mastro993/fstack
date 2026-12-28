@@ -8,7 +8,7 @@ compatibility: Needs git, the gh CLI (authenticated), and subagents to work side
 
 **Goal:** every issue, or every pull request of the plan, in its own pull request ready for review, linked as GitHub stacks where one builds on another.
 
-Before you start, copy every step into your to-do list tool.
+Before you start, copy every step into your todo tool.
 
 1. **Collect** the open issues, a parent's sub-issues included, with their blockers and the files they touch, read with the tracker commands of the **status** skill. From a plan with no issues, take its pull requests, each with a done-check. After a break, start from the branches and pull requests already there.
 2. **Shape the stacks:** a parent's sub-issues in one, blockers at the bottom; issues that touch the same code in one; unrelated ones each on their own. Show the plan, ask together everything only the user can decide, and carry on with what doesn't wait for an answer.

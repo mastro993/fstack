@@ -9,7 +9,7 @@ compatibility: Needs git and a way to run the code being measured. Uses the meas
 
 **Goal:** the number at its target, moved past the noise, with the behavior unchanged.
 
-Before you start, copy every step into your to-do list tool.
+Before you start, copy every step into your todo tool.
 
 A calling skill's rules win over these.
 

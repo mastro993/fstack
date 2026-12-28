@@ -8,7 +8,7 @@ compatibility: Needs git and the gh CLI (authenticated). Uses the code-review, v
 
 **Goal:** a pull request you are convinced is ready for review, then watched until the user merges it.
 
-Before you start, copy every step into your to-do list tool.
+Before you start, copy every step into your todo tool.
 
 A calling skill's rules win over these.
 

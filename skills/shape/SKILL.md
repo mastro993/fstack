@@ -8,7 +8,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** a vision of the product you and the user share, in a spec someone can build from without reopening the conversation.
 
-Before you start, copy every step into your to-do list tool.
+Before you start, copy every step into your todo tool.
 
 A calling skill's rules win over these.
 
