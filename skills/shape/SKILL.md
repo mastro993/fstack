@@ -2,7 +2,7 @@
 name: shape
 description: Shape a rough feature idea with its owner, question by question, into a shared vision and a spec someone can build from.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the design, domain-driven-design, shape-ux, recap, spec-review, create-issues, implement, and implement-issues skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the technical-design, domain-driven-design, shape-ux, recap, spec-review, create-issues, implement, and implement-issues skills from the same plugin.
 ---
 
 # Shape
@@ -23,7 +23,7 @@ With nobody to answer, take your recommendation at every question, make the tech
    - Show what the options mean: an example with real-looking data, a diagram, or a mockup. Use the **shape-ux** skill when the user is unsure how a screen or flow should work.
    - Number the decisions.
 4. **Model the domain** during the interview with the **domain-driven-design** skill: its language part from the first round, its architecture part once the rules are clear. Its questions join yours.
-5. **Make the technical choices** with the **design** skill, each tied to the numbered decision or constraint behind it. First ask whether to make them together or leave them to you, unless the user already said.
+5. **Make the technical choices** with the **technical-design** skill, each tied to the numbered decision or constraint behind it. First ask whether to make them together or leave them to you, unless the user already said.
    - **Together:** decide the obvious ones, and ask about the rest as in step 3, with what each option costs.
    - **Yours:** decide them all.
 6. **Confirm** the whole design with the **recap** skill, the technical choices you made listed for the user to change, unless they already called it final. The exact glossary and context map changes always need their approval; write the rest without waiting, and mark the unapproved ones proposed.

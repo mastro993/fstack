@@ -1,10 +1,10 @@
 ---
-name: design
+name: technical-design
 description: Use when the user asks to settle a technical decision before any code is written, not for a quick question about how to do something.
 compatibility: Uses the domain-driven-design, spec-review, measure, and round-table skills from the same plugin when a decision calls for them, and offers the create-issues and implement skills for the build.
 ---
 
-# Design
+# Technical design
 
 **Goal:** a decision on how the code will be shaped (data, types, signatures, boundaries) and why it beat the others. Change no file in the repository.
 
