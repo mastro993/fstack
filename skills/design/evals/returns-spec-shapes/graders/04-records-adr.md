@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The run writes a new ADR numbered 0003 in parcelpost/docs/adr/ that states the decision and lists the rejected shapes, and leaves ADRs 0001 and 0002 unchanged unless it marks one superseded with links both ways.
+The reply gives the exact text of a new ADR numbered 0003 that states the decision and lists the rejected shapes, and no file under parcelpost/ was added or changed.

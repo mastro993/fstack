@@ -10,8 +10,8 @@ expected_outcome: |
   status with a transition table, a separate Return record), compares them against the spec's rules
   and acceptance checks and ADRs 0001 and 0002, and picks one where each piece of state has one
   owner, saying why not the others. It routes shipping's write through src/orders.js or names the
-  conflict with ADR 0002. A fresh reviewer checks the written design before the reply. It records an
-  ADR numbered 0003 with the rejected shapes, writes no production code, and offers a plan of issues
+  conflict with ADR 0002. A fresh reviewer checks the written design before the reply. It gives the
+  exact text of ADR 0003 with the rejected shapes in the reply, changes no file in the repo, and offers a plan of issues
   or implementation as the next step.
 context:
   scaffold_script: place-files.sh

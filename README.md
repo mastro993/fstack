@@ -211,8 +211,9 @@ If you install only some skills, include the ones they call:
 | pr-open | technical-writing, writing |
 | diagnose | measure, verify |
 | design | domain-driven-design, recap, spec-review, measure, shape, round-table, workspace |
-| shape | design, domain-driven-design, shape-ux, recap, spec-review |
-| shape-ux | domain-driven-design, recap |
+| shape | design, domain-driven-design, shape-ux, recap, spec-review, create-issues |
+| shape-ux | domain-driven-design, recap, create-issues |
+| design-system | create-issues |
 | domain-driven-design | recap |
 | verification-skill | writing-for-agents |
 | round-table | workspace |
