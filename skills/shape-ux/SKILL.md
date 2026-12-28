@@ -1,7 +1,6 @@
 ---
 name: shape-ux
-description: Help the user settle how a product, screen, or flow should work and look, through questions and prototypes.
-disable-model-invocation: true
+description: Use when the user is unsure how a screen or flow should work or look, and wants to settle it before it is built.
 compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, recap, create-issues, implement, and implement-issues skills from the same plugin.
 ---
 
