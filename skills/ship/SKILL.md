@@ -8,6 +8,8 @@ compatibility: Needs git and the gh CLI (authenticated). Uses the code-review, v
 
 **Goal:** a pull request you are convinced is ready for review, then watched until the user merges it.
 
+Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `ship 4: push and open the pull request, load the pr-open skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+
 A calling skill's rules win over these.
 
 1. Commit only the files of this change, on its own branch. With no remote to push to, stop there and say so.

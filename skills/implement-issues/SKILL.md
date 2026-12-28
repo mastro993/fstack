@@ -8,6 +8,8 @@ compatibility: Needs git, the gh CLI (authenticated), and subagents to work side
 
 **Goal:** every issue, or every pull request of the plan, in its own pull request ready for review, linked as GitHub stacks where one builds on another.
 
+Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `implement-issues 4: check each draft, load the verify and pr-babysit skills`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+
 1. **Collect** the open issues, a parent's sub-issues included, with their blockers and the files they touch, read with the tracker commands of the **status** skill. From a plan with no issues, take its pull requests, each with a done-check. After a break, start from the branches and pull requests already there.
 2. **Shape the stacks:** a parent's sub-issues in one, blockers at the bottom; issues that touch the same code in one; unrelated ones each on their own. Show the plan, ask together everything only the user can decide, and carry on with what doesn't wait for an answer.
 3. **Build** each stack from the bottom up, separate stacks side by side. Each pull request gets an **owner**: a fresh subagent in its own worktree, set up with the **workspace** skill. Give it the base (in a stack, the branch below), the issue and its parent, or the plan entry and the plan's header, the done-check, and the **implement** skill to follow up to its commit. It then opens a draft with the **pr-open** skill. Without subagents, do them one at a time.

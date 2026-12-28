@@ -11,6 +11,8 @@ metadata:
 
 **Goal:** as many high-win, low-risk pull requests as the codebase holds, in the app, its CI, and its running costs, each with its numbers before and after.
 
+Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `perf-hunter 5: stop and clean up, load the workspace skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+
 1. When the hunt covers costs, the app runs on paid services, and the repository holds no bills, ask the user once for read access or an export. Start without waiting for the answer, and pass it to the hunter when it comes.
 2. Start the **hunter**: a new session or subagent on the strongest model available, able to start its own subagents. Send it the kickoff below, with the absolute path filled in, any limit the user gave added, and any area they left out removed. When the app has no agent that can start others, follow the kickoff yourself, and take each follow-up as your next instruction.
 3. Check on it every 1 to 2 hours with the app's timer, and whenever it stops. While it makes progress, leave it alone.

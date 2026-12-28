@@ -9,6 +9,8 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** a vision of the product you and the user share, in a spec someone can build from without reopening the conversation.
 
+Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `shape 8: review the spec, load the spec-review skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+
 A calling skill's rules win over these.
 
 The user decides scope, behavior, and UX. A product choice you make for them, or a part of their request you leave out, is an **assumption**, listed for them to overrule. Write no file in the repository: the spec is a draft in the harness's scratchpad, else a folder made with `mktemp -d`, until it is filed as issues.

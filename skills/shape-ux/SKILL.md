@@ -8,6 +8,8 @@ compatibility: Works best with the Mobbin MCP, subagents, and a harness that ren
 
 **Goal:** the user's doubts about the UX settled through prototypes, with a handoff an engineer can build from alone.
 
+Before step 1, add every step to your to-do tool, or list them in a message when you have none, each with this skill's name, its number, and the skills it names: `shape-ux 6: let the user pick, load the recap skill`. Close an item only once the skills it needed were loaded. After the context is compacted, load this skill again before the next item.
+
 A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
 
 Write no file in the repository. `RUN` holds every file: the harness's scratchpad, else a folder made with `mktemp -d`. An **area** is one screen, component, or flow; a **variant** is one structural answer for it. Give subagents this file's path and their part, `decisions.md`, and `references.md`: one for research, one per prototype, and a fresh one for the checks.
