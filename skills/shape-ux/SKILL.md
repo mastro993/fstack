@@ -8,7 +8,7 @@ compatibility: Works best with the Mobbin MCP, subagents, and a harness that ren
 
 **Goal:** the user's doubts about the UX settled through prototypes, with a handoff an engineer can build from alone.
 
-Copy every step into your to-do list tool.
+Before you start, copy every step into your to-do list tool.
 
 A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
 

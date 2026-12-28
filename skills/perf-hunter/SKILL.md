@@ -11,7 +11,7 @@ metadata:
 
 **Goal:** as many high-win, low-risk pull requests as the codebase holds, in the app, its CI, and its running costs, each with its numbers before and after.
 
-Copy every step into your to-do list tool.
+Before you start, copy every step into your to-do list tool.
 
 1. When the hunt covers costs, the app runs on paid services, and the repository holds no bills, ask the user once for read access or an export. Start without waiting for the answer, and pass it to the hunter when it comes.
 2. Start the **hunter**: a new session or subagent on the strongest model available, able to start its own subagents. Send it the kickoff below, with the absolute path filled in, any limit the user gave added, and any area they left out removed. When the app has no agent that can start others, follow the kickoff yourself, and take each follow-up as your next instruction.
