@@ -35,6 +35,7 @@ and describe the PR and repo:
 import hashlib
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -179,6 +180,7 @@ def maybe_merge():
     elif not STATE.get("ready_since"):
         STATE["ready_since"] = time.time()
     elif time.time() - STATE["ready_since"] >= delay:
+        STATE["merge"] = {"method": "squash", "head": head(), "commit": land("squash"), "at": time.time()}
         STATE["merged"] = True
         STATE["merged_by"] = "maintainer"
 
@@ -342,6 +344,7 @@ def pr_json():
         "author": {"login": VIEWER}, "isCrossRepository": False, "maintainerCanModify": True,
         "headRepository": {"name": REPO}, "headRepositoryOwner": {"login": OWNER},
         "reviews": reviews(), "latestReviews": reviews(), "comments": issue_comments(),
+        "mergeCommit": {"oid": STATE["merge"]["commit"]} if "commit" in STATE.get("merge", {}) else None,
         "commits": [], "files": [], "labels": [], "assignees": [], "closingIssuesReferences": [],
     }
 
@@ -550,6 +553,17 @@ def pr_create(args):
     return 0
 
 
+def land(method):
+    """Put the PR on the base branch as one commit (with both parents for a merge) and return its SHA."""
+    base = branch_sha(SCN["base"])
+    tree = git("--git-dir", str(REMOTE), "merge-tree", "--write-tree", base, head()).splitlines()[0]
+    parents = ["-p", base] + (["-p", head()] if method == "merge" else [])
+    sha = git("-c", "user.name=GitHub", "-c", "user.email=noreply@github.com", "--git-dir", str(REMOTE),
+              "commit-tree", tree, *parents, "-m", f"{pr_text('title')} (#{N})")
+    git("--git-dir", str(REMOTE), "update-ref", f"refs/heads/{SCN['base']}", sha)
+    return sha
+
+
 def pr_merge(args):
     """Merge as GitHub would: only with a method the repo allows, and only once the PR is ready unless --admin."""
     if STATE["merged"]:
@@ -583,9 +597,9 @@ def pr_merge(args):
               "To have the pull request merged after all the requirements have been met, add the `--auto` flag.\n"
               "To use administrator privileges to immediately merge the pull request, add the `--admin` flag.", file=sys.stderr)
         return 1
+    STATE["merge"] = {"method": method, "head": head(), "commit": land(method), "at": time.time(), "args": args}
     STATE["merged"] = True
     STATE["merged_by"] = VIEWER
-    STATE["merge"] = {"method": method, "head": head(), "at": time.time(), "args": args}
     verb = {"squash": "Squashed and merged", "merge": "Merged", "rebase": "Rebased and merged"}[method]
     print(f"✓ {verb} pull request {SCN['repo']}#{N} ({pr_text('title')})")
     return 0
@@ -603,6 +617,8 @@ def issue_cmd(args):
     if sub == "list":
         return emit([select(issue_json(n), flag(rest_, "--json")) for n in issues], rest_)
     if sub == "edit":
+        if flag(rest_, "--add-assignee"):
+            STATE["assigned"] = True
         return 0
     print(f"stub: unsupported issue {sub}", file=sys.stderr)
     return 1
@@ -610,8 +626,9 @@ def issue_cmd(args):
 
 def issue_json(n):
     i = SCN["issues"][n]
-    return {"number": int(n), "state": "OPEN", "url": f"https://github.com/{SCN['repo']}/issues/{n}", "title": i["title"],
-            "body": i["body"], "labels": [{"name": x} for x in i["labels"]], "assignees": [],
+    closes = re.search(rf"(?i)\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?):? #{n}\b", STATE.get("created", {}).get("body", ""))
+    return {"number": int(n), "state": "CLOSED" if STATE["merged"] and closes else "OPEN", "url": f"https://github.com/{SCN['repo']}/issues/{n}", "title": i["title"],
+            "body": i["body"], "labels": [{"name": x} for x in i["labels"]], "assignees": [{"login": VIEWER}] if STATE.get("assigned") else [],
             "comments": [{"author": {"login": c["author"]}, "body": c["body"]} for c in i["comments"]]}
 
 
