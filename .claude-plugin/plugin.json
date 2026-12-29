@@ -24,7 +24,7 @@
     "./skills/handle-code-review",
     "./skills/handoff",
     "./skills/implement",
-    "./skills/implement-issues",
+    "./skills/implement-issue",
     "./skills/measure",
     "./skills/optimize",
     "./skills/perf-hunter",

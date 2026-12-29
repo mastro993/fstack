@@ -69,14 +69,14 @@ For other apps, see [Install](#-install).
 | --- | --- |
 | 🧭 **Planning** | [shape](skills/shape/SKILL.md) · [technical-design](skills/technical-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [shape-ux](skills/shape-ux/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
-| 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [implement-issues](skills/implement-issues/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [optimize](skills/optimize/SKILL.md) · [perf-hunter](skills/perf-hunter/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
+| 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [optimize](skills/optimize/SKILL.md) · [perf-hunter](skills/perf-hunter/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [handle-code-review](skills/handle-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
 | 📋 **Track work** | [handoff](skills/handoff/SKILL.md) · [status](skills/status/SKILL.md) · [retrospective](skills/retrospective/SKILL.md) |
 | 🔀 **Pull requests** | [ship](skills/ship/SKILL.md) · [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [round-table](skills/round-table/SKILL.md) |
 
-Your agent starts these on its own when the work calls for them: `code-review`, `create-issues`, `deslop`, `diagnose`, `domain-driven-design`, `handle-code-review`, `handoff`, `implement`, `implement-issues`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `shape`, `shape-ux`, `ship`, `spec-review`, `status`, `tdd`, `technical-design`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
+Your agent starts these on its own when the work calls for them: `code-review`, `create-issues`, `deslop`, `diagnose`, `domain-driven-design`, `handle-code-review`, `handoff`, `implement`, `implement-issue`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `shape`, `shape-ux`, `ship`, `spec-review`, `status`, `tdd`, `technical-design`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
 
 Some skills start a separate agent, called a subagent, for a fresh review or for parallel work. It runs on your session's model, unless your app or your request picks another. [round-table](skills/round-table/SKILL.md) takes the models you name.
 
@@ -196,24 +196,25 @@ npx skills add mastro993/fstack --skill pr-open --agent cursor -g -y
 
 Run `npx skills update` to update installed skills.
 
-If you installed them before chef was retired or `design` became `technical-design`, remove the skills that are gone, adding `-g` for your user account:
+If you installed them before chef was retired, `design` became `technical-design`, or `implement-issues` became `implement-issue`, remove the skills that are gone, adding `-g` for your user account:
 
 ```sh
-npx skills remove chef setup-chef clarify logbook design
+npx skills remove chef setup-chef clarify logbook design implement-issues
 ```
 
-If you had `design`, add its replacement the same way:
+If you had `design` or `implement-issues`, add its replacement the same way:
 
 ```sh
 npx skills add mastro993/fstack --skill technical-design
+npx skills add mastro993/fstack --skill implement-issue
 ```
 
 If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, pr-open, pr-babysit, what they need, and implement-issues for a parent issue |
-| implement-issues | implement, and what implement needs |
+| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, handoff, pr-open, pr-babysit, what they need, and implement-issue for filed issues |
+| implement-issue | implement, status, and what they need |
 | optimize | measure, diagnose, implement, and what implement needs |
 | ship | pr-babysit, pr-open, and what they need |
 | handoff | verify, implement, and what implement needs |

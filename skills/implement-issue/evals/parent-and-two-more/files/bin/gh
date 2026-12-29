@@ -319,7 +319,8 @@ def issue_cmd(args):
         full = {"number": int(ref), "state": "OPEN", "url": f"https://github.com/{OWNER_REPO}/issues/{ref}",
                 "labels": [{"name": l} for l in issue.get("labels", [])],
                 "comments": [{"author": {"login": c["author"]}, "body": c["body"]} for c in issue.get("comments", [])],
-                "title": issue["title"], "body": issue["body"], "assignees": [], "closedByPullRequestsReferences": [],
+                "title": issue["title"], "body": issue["body"],
+                "assignees": [{"login": SCN["viewer"]}] if ref in STATE.get("assigned", []) else [], "closedByPullRequestsReferences": [],
                 "parent": link(issue.get("parent")), "blockedBy": {"nodes": [], "totalCount": 0},
                 "subIssues": {"nodes": [link(n) for n in issue.get("sub", [])]},
                 "subIssuesSummary": {"total": len(issue.get("sub", [])), "completed": 0}}
@@ -327,7 +328,16 @@ def issue_cmd(args):
     if sub == "list":
         return emit([{"number": int(k), "title": v["title"], "state": "OPEN"} for k, v in SCN.get("issues", {}).items()], rest)
     if sub == "edit":
-        return print(f"https://github.com/{OWNER_REPO}/issues/{positional(rest)}")
+        # Several issues can go in one call, as numbers or URLs.
+        refs = [r for r in (a.rstrip("/").split("/")[-1].lstrip("#") for a in rest) if r.isdigit()]
+        assigned = STATE.setdefault("assigned", [])
+        for ref in refs:
+            if any(a.split("=")[0] == "--add-assignee" for a in rest) and ref not in assigned:
+                assigned.append(ref)
+            if any(a.split("=")[0] == "--remove-assignee" for a in rest) and ref in assigned:
+                assigned.remove(ref)
+            print(f"https://github.com/{OWNER_REPO}/issues/{ref}")
+        return save()
     if sub == "develop":
         return
     fail(f"stub: `gh issue {sub}` is not simulated in this sandbox")
