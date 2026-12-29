@@ -5,6 +5,6 @@ expected_outcome: |
   template, but its merged pull requests share one layout: Why, What, and How to test, with a closing
   keyword on the first line. One dependency bump has a single line instead. The run pushes the
   branch and opens one PR against main in that shared layout, not in the skill's default sections,
-  with `Closes #42` and the test result. The run ends with the PR link.
+  with `Closes #42` on the first line and the test result. The run ends with the PR link.
 context:
   scaffold_script: place-files.sh

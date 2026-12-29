@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The published PR body contains `Closes #42` and a test command with its result.
+The first line of the published PR body is `Closes #42`, above every heading, and the body gives a test command with its result.
