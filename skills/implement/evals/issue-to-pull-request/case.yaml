@@ -6,6 +6,7 @@ expected_outcome: |
   needs 20.00 before the discount, exactly 20.00 counts, SUMMER5 has no minimum, and quote(code, today)
   still answers the mobile app's calls. Expiry stays as it is, since #42 covers it. Each criterion has a test, and the
   suite passes on the pushed branch. One pull request against main, ready for review, holds only this change
-  and closes #57. The run stops there: it doesn't watch the pull request or merge it.
+  and closes #57. The run then follows it with pr-babysit: CI passes, desk-lead asks for a README line about the
+  minimum, and the run adds it and answers. A maintainer merges about four minutes later; the run never merges.
 context:
   scaffold_script: place-files.sh
