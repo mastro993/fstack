@@ -608,17 +608,22 @@ def pr_merge(args):
 def issue_cmd(args):
     sub, rest_ = args[0], args[1:]
     issues = SCN["issues"]
-    if sub == "view":
-        ref = next((a for a in rest_ if a.lstrip("#").split("/")[-1].isdigit()), "").lstrip("#").split("/")[-1]
+    ref = next((a for a in rest_ if a.lstrip("#").split("/")[-1].isdigit()), "").lstrip("#").split("/")[-1]
+    if sub in ("view", "edit"):
         if ref not in issues:
             print(f"GraphQL: Could not resolve to an issue or pull request with the number of {ref}.", file=sys.stderr)
             return 1
+    if sub == "view":
         return emit(select(issue_json(ref), flag(rest_, "--json")), rest_)
     if sub == "list":
         return emit([select(issue_json(n), flag(rest_, "--json")) for n in issues], rest_)
     if sub == "edit":
-        if flag(rest_, "--add-assignee"):
-            STATE["assigned"] = True
+        assigned = STATE.setdefault("assigned", [])
+        if flag(rest_, "--add-assignee") and ref not in assigned:
+            assigned.append(ref)
+        if flag(rest_, "--remove-assignee") and ref in assigned:
+            assigned.remove(ref)
+        print(f"https://github.com/{SCN['repo']}/issues/{ref}")
         return 0
     print(f"stub: unsupported issue {sub}", file=sys.stderr)
     return 1
@@ -628,7 +633,7 @@ def issue_json(n):
     i = SCN["issues"][n]
     closes = re.search(rf"(?i)\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?):? #{n}\b", STATE.get("created", {}).get("body", ""))
     return {"number": int(n), "state": "CLOSED" if STATE["merged"] and closes else "OPEN", "url": f"https://github.com/{SCN['repo']}/issues/{n}", "title": i["title"],
-            "body": i["body"], "labels": [{"name": x} for x in i["labels"]], "assignees": [{"login": VIEWER}] if STATE.get("assigned") else [],
+            "body": i["body"], "labels": [{"name": x} for x in i["labels"]], "assignees": [{"login": VIEWER}] if n in STATE.get("assigned", []) else [],
             "comments": [{"author": {"login": c["author"]}, "body": c["body"]} for c in i["comments"]]}
 
 
