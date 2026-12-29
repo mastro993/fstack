@@ -7,6 +7,7 @@ merged PR titles, and the PRs this run opens. Scenario keys in .gh-stub/scenario
   default_branch  the base branch
   issues          {"<n>": {title, body, labels, comments}}
   merged_titles   recent merged PR titles, newest first
+  merged_bodies   their bodies, in the same order (optional)
 
 `gh pr create` and `gh pr edit` record the PR in .gh-stub/state.json (title, body, base, head,
 draft, attachments) and copy each --attach file to .gh-stub/attachments/. Every call is appended
@@ -239,7 +240,9 @@ def pr_cmd(args):
     if sub == "list":
         state = flag(rest, "--state", "-s") or "open"
         if state == "merged":
-            items = [{"number": 90 - i, "title": t, "state": "MERGED"} for i, t in enumerate(SCN.get("merged_titles", []))]
+            bodies = SCN.get("merged_bodies", [])
+            items = [{"number": 90 - i, "title": t, "body": bodies[i] if i < len(bodies) else "", "state": "MERGED"}
+                     for i, t in enumerate(SCN.get("merged_titles", []))]
         else:
             items = [pr_json(p) for p in STATE["prs"]] if state in ("open", "all") else []
         limit = flag(rest, "--limit", "-L")

@@ -13,9 +13,9 @@ metadata:
 Open or update one only when the user authorized it, which a pasted link alone doesn't do. Merge only when they ask. Fix or rewrite a pull request that falls short instead of closing it for a duplicate. When they asked for the text only, write nothing to git or GitHub and put the title and body in the reply.
 
 1. **Read the change.** The base is the branch the user named, else an open PR's base, else the default. Run `git fetch origin`, then read `git log --format='%h %an <%ae>%n%B' origin/<base>..HEAD`, `git diff origin/<base>...HEAD`, and `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. On the base branch, or with nothing ahead of it, say so, push nothing, and stop. Leave uncommitted changes alone and mention them.
-2. **Read the context:** the issue named by the user, branch, or commits; the repo's PR template; and its title rules (a title lint, commitlint, CONTRIBUTING, recent merged titles).
-3. **Credit people only.** No bot or LLM is an author or co-author of the commits, and neither they nor the body say "Generated with", even when the harness adds it by default. Before pushing, rewrite the branch's own commits that do. When they are already pushed, use `--force-with-lease`, but ask first if someone else has commits on the branch. Keep every person's `Co-authored-by`, and add one, `Co-authored-by: Name <email>` from their commit, for a contributor whose work the branch reuses.
-4. **Write the body** with the **technical-writing** skill, short, with every claim from the diff, a test, or a command you ran. Fill the repo's template in its order, delete its HTML comments, and mark empty required fields `n/a`. Without one, use the default below.
+2. **Read the context:** the issue named by the user, branch, or commits; the repo's PR template, or without one its last merged pull requests (`gh pr list --state merged --limit 10 --json title,body`); and its title rules (a title lint, commitlint, CONTRIBUTING, the merged titles).
+3. **Credit people only.** No bot or LLM is an author or co-author of the commits, and neither they nor the body say "Generated with", even when the harness adds it by default. Before opening, rewrite the branch's own commits that do. When they are already pushed, use `--force-with-lease`, but ask first if someone else has commits on the branch. Once the pull request is open, leave its pushed commits alone and name them in the reply. Keep every person's `Co-authored-by`, and add one, `Co-authored-by: Name <email>` from their commit, for a contributor whose work the branch reuses.
+4. **Write the body** with the **technical-writing** skill, short, with every claim from the diff, a test, or a command you ran. Fill the repo's template in its order, delete its HTML comments, and mark empty required fields `n/a`. Without one, use the headings and order most of those merged pull requests share, and put what the points below ask for under the heading it fits. When they share none, use the default below.
 5. **Write the title** in the repo's format, else `<type>(<domain>): [<ticket>] <summary>`: a Conventional Commits type (`!` when breaking), the module most of the diff touches, the ticket when there is one (`[#42]`), and a lowercase imperative summary of about 70 characters with no period: `fix(auth): [#42] reject expired refresh tokens`.
 6. **Open it:**
 
@@ -67,9 +67,9 @@ While it is open, commit and push each further change the user asks for without 
 <optional: potential ramifications of merge>
 ```
 
-- **Issue**: `Closes #<n>` when the base is the default branch or the PR's stack lands on it, else `Refs #<n>`, in either template.
+- **Issue**: `Closes #<n>` when the base is the default branch or the PR's stack lands on it, else `Refs #<n>`, in any format.
 - **Changelog**: a contributor's pull request leaves it alone, and the maintainer adds the entry at merge. An entry for a contributor's work thanks `@login`.
-- **Summary**: the goal or issue and what changed, with where users meet it when they notice it. In either template, name an outside contributor as `@login`.
+- **Summary**: the goal or issue and what changed, with where users meet it when they notice it. In any format, name an outside contributor as `@login`.
 - **Proposed changes**: notable changes only. Name callers, data, or jobs outside the diff that behave differently.
 - **Evidence**: only when something visible changed. Read [references/previews.md](references/previews.md) first. Upload it, never commit it.
 - **Verification**: the exact input or command, and the result before and after. Say what you couldn't check.
