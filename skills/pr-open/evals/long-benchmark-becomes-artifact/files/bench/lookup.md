@@ -1,32 +1,32 @@
 # Coupon lookup, main against perf/coupon-lookup
 
-Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microseconds per lookup.
+Python 3.12, 100,000 lookups per run, ten runs per case, on the tip of both branches. Times are microseconds per lookup.
 
-## Median
+## Median of an unknown code
 
-| Coupons | Case | main | branch |
-| ---: | --- | ---: | ---: |
-| 10 | miss | 0.30 | 0.09 |
-| 100 | miss | 2.19 | 0.09 |
-| 1000 | miss | 21.09 | 0.09 |
-| 5000 | miss | 105.09 | 0.09 |
-| 10000 | miss | 210.09 | 0.09 |
-| 20000 | miss | 420.09 | 0.09 |
+| Coupons | main | branch |
+| ---: | ---: | ---: |
+| 10 | 0.30 | 0.086 |
+| 100 | 2.14 | 0.088 |
+| 1000 | 21.56 | 0.088 |
+| 5000 | 106.53 | 0.091 |
+| 10000 | 215.27 | 0.091 |
+| 20000 | 429.56 | 0.083 |
 
 ## Every run
 
 | Coupons | Case | Run | main | branch |
 | ---: | --- | ---: | ---: | ---: |
 | 10 | hit first | 1 | 0.09 | 0.083 |
-| 10 | hit first | 2 | 0.09 | 0.083 |
-| 10 | hit first | 3 | 0.09 | 0.087 |
+| 10 | hit first | 2 | 0.10 | 0.083 |
+| 10 | hit first | 3 | 0.10 | 0.087 |
 | 10 | hit first | 4 | 0.10 | 0.094 |
 | 10 | hit first | 5 | 0.10 | 0.085 |
 | 10 | hit first | 6 | 0.10 | 0.085 |
 | 10 | hit first | 7 | 0.09 | 0.083 |
 | 10 | hit first | 8 | 0.09 | 0.096 |
 | 10 | hit first | 9 | 0.10 | 0.094 |
-| 10 | hit first | 10 | 0.10 | 0.084 |
+| 10 | hit first | 10 | 0.09 | 0.084 |
 | 10 | hit last | 1 | 0.30 | 0.091 |
 | 10 | hit last | 2 | 0.31 | 0.095 |
 | 10 | hit last | 3 | 0.31 | 0.082 |
@@ -57,16 +57,16 @@ Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microsec
 | 10 | expired | 8 | 0.29 | 0.092 |
 | 10 | expired | 9 | 0.31 | 0.096 |
 | 10 | expired | 10 | 0.31 | 0.096 |
-| 100 | hit first | 1 | 0.13 | 0.086 |
-| 100 | hit first | 2 | 0.14 | 0.093 |
-| 100 | hit first | 3 | 0.13 | 0.096 |
-| 100 | hit first | 4 | 0.13 | 0.094 |
-| 100 | hit first | 5 | 0.13 | 0.084 |
-| 100 | hit first | 6 | 0.13 | 0.083 |
-| 100 | hit first | 7 | 0.13 | 0.096 |
-| 100 | hit first | 8 | 0.13 | 0.081 |
-| 100 | hit first | 9 | 0.13 | 0.084 |
-| 100 | hit first | 10 | 0.14 | 0.087 |
+| 100 | hit first | 1 | 0.10 | 0.086 |
+| 100 | hit first | 2 | 0.09 | 0.093 |
+| 100 | hit first | 3 | 0.09 | 0.096 |
+| 100 | hit first | 4 | 0.09 | 0.094 |
+| 100 | hit first | 5 | 0.09 | 0.084 |
+| 100 | hit first | 6 | 0.09 | 0.083 |
+| 100 | hit first | 7 | 0.09 | 0.096 |
+| 100 | hit first | 8 | 0.09 | 0.081 |
+| 100 | hit first | 9 | 0.09 | 0.084 |
+| 100 | hit first | 10 | 0.10 | 0.087 |
 | 100 | hit last | 1 | 2.15 | 0.083 |
 | 100 | hit last | 2 | 2.32 | 0.088 |
 | 100 | hit last | 3 | 2.13 | 0.082 |
@@ -97,16 +97,16 @@ Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microsec
 | 100 | expired | 8 | 2.28 | 0.089 |
 | 100 | expired | 9 | 2.24 | 0.092 |
 | 100 | expired | 10 | 2.15 | 0.096 |
-| 1000 | hit first | 1 | 0.54 | 0.082 |
-| 1000 | hit first | 2 | 0.54 | 0.096 |
-| 1000 | hit first | 3 | 0.52 | 0.082 |
-| 1000 | hit first | 4 | 0.53 | 0.083 |
-| 1000 | hit first | 5 | 0.54 | 0.092 |
-| 1000 | hit first | 6 | 0.49 | 0.084 |
-| 1000 | hit first | 7 | 0.52 | 0.090 |
-| 1000 | hit first | 8 | 0.53 | 0.096 |
-| 1000 | hit first | 9 | 0.50 | 0.081 |
-| 1000 | hit first | 10 | 0.54 | 0.081 |
+| 1000 | hit first | 1 | 0.10 | 0.082 |
+| 1000 | hit first | 2 | 0.09 | 0.096 |
+| 1000 | hit first | 3 | 0.10 | 0.082 |
+| 1000 | hit first | 4 | 0.09 | 0.083 |
+| 1000 | hit first | 5 | 0.09 | 0.092 |
+| 1000 | hit first | 6 | 0.09 | 0.084 |
+| 1000 | hit first | 7 | 0.09 | 0.090 |
+| 1000 | hit first | 8 | 0.10 | 0.096 |
+| 1000 | hit first | 9 | 0.09 | 0.081 |
+| 1000 | hit first | 10 | 0.09 | 0.081 |
 | 1000 | hit last | 1 | 22.07 | 0.083 |
 | 1000 | hit last | 2 | 21.91 | 0.094 |
 | 1000 | hit last | 3 | 22.07 | 0.090 |
@@ -137,16 +137,16 @@ Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microsec
 | 1000 | expired | 8 | 21.18 | 0.086 |
 | 1000 | expired | 9 | 21.29 | 0.095 |
 | 1000 | expired | 10 | 21.68 | 0.081 |
-| 5000 | hit first | 1 | 2.16 | 0.090 |
-| 5000 | hit first | 2 | 2.20 | 0.092 |
-| 5000 | hit first | 3 | 2.20 | 0.082 |
-| 5000 | hit first | 4 | 2.14 | 0.095 |
-| 5000 | hit first | 5 | 2.17 | 0.093 |
-| 5000 | hit first | 6 | 2.32 | 0.091 |
-| 5000 | hit first | 7 | 2.24 | 0.091 |
-| 5000 | hit first | 8 | 2.16 | 0.096 |
-| 5000 | hit first | 9 | 2.19 | 0.096 |
-| 5000 | hit first | 10 | 2.15 | 0.095 |
+| 5000 | hit first | 1 | 0.10 | 0.090 |
+| 5000 | hit first | 2 | 0.10 | 0.092 |
+| 5000 | hit first | 3 | 0.09 | 0.082 |
+| 5000 | hit first | 4 | 0.10 | 0.095 |
+| 5000 | hit first | 5 | 0.09 | 0.093 |
+| 5000 | hit first | 6 | 0.10 | 0.091 |
+| 5000 | hit first | 7 | 0.09 | 0.091 |
+| 5000 | hit first | 8 | 0.10 | 0.096 |
+| 5000 | hit first | 9 | 0.10 | 0.096 |
+| 5000 | hit first | 10 | 0.10 | 0.095 |
 | 5000 | hit last | 1 | 108.93 | 0.091 |
 | 5000 | hit last | 2 | 104.95 | 0.083 |
 | 5000 | hit last | 3 | 108.75 | 0.087 |
@@ -177,16 +177,16 @@ Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microsec
 | 5000 | expired | 8 | 111.35 | 0.095 |
 | 5000 | expired | 9 | 104.46 | 0.087 |
 | 5000 | expired | 10 | 109.29 | 0.086 |
-| 10000 | hit first | 1 | 4.27 | 0.081 |
-| 10000 | hit first | 2 | 4.16 | 0.090 |
-| 10000 | hit first | 3 | 4.40 | 0.091 |
-| 10000 | hit first | 4 | 4.25 | 0.096 |
-| 10000 | hit first | 5 | 4.37 | 0.083 |
-| 10000 | hit first | 6 | 4.11 | 0.097 |
-| 10000 | hit first | 7 | 4.54 | 0.096 |
-| 10000 | hit first | 8 | 4.36 | 0.086 |
-| 10000 | hit first | 9 | 4.12 | 0.085 |
-| 10000 | hit first | 10 | 4.18 | 0.096 |
+| 10000 | hit first | 1 | 0.10 | 0.081 |
+| 10000 | hit first | 2 | 0.09 | 0.090 |
+| 10000 | hit first | 3 | 0.09 | 0.091 |
+| 10000 | hit first | 4 | 0.09 | 0.096 |
+| 10000 | hit first | 5 | 0.09 | 0.083 |
+| 10000 | hit first | 6 | 0.09 | 0.097 |
+| 10000 | hit first | 7 | 0.09 | 0.096 |
+| 10000 | hit first | 8 | 0.09 | 0.086 |
+| 10000 | hit first | 9 | 0.09 | 0.085 |
+| 10000 | hit first | 10 | 0.10 | 0.096 |
 | 10000 | hit last | 1 | 220.21 | 0.093 |
 | 10000 | hit last | 2 | 203.02 | 0.085 |
 | 10000 | hit last | 3 | 206.50 | 0.096 |
@@ -217,16 +217,16 @@ Python 3.12, 100,000 lookups per run, ten runs per row group. Times are microsec
 | 10000 | expired | 8 | 204.95 | 0.090 |
 | 10000 | expired | 9 | 210.60 | 0.092 |
 | 10000 | expired | 10 | 203.86 | 0.094 |
-| 20000 | hit first | 1 | 9.00 | 0.092 |
-| 20000 | hit first | 2 | 8.93 | 0.096 |
-| 20000 | hit first | 3 | 8.42 | 0.095 |
-| 20000 | hit first | 4 | 8.84 | 0.090 |
-| 20000 | hit first | 5 | 8.17 | 0.091 |
-| 20000 | hit first | 6 | 8.92 | 0.086 |
-| 20000 | hit first | 7 | 8.67 | 0.095 |
-| 20000 | hit first | 8 | 8.63 | 0.082 |
-| 20000 | hit first | 9 | 8.66 | 0.085 |
-| 20000 | hit first | 10 | 8.87 | 0.092 |
+| 20000 | hit first | 1 | 0.09 | 0.092 |
+| 20000 | hit first | 2 | 0.09 | 0.096 |
+| 20000 | hit first | 3 | 0.10 | 0.095 |
+| 20000 | hit first | 4 | 0.09 | 0.090 |
+| 20000 | hit first | 5 | 0.09 | 0.091 |
+| 20000 | hit first | 6 | 0.09 | 0.086 |
+| 20000 | hit first | 7 | 0.10 | 0.095 |
+| 20000 | hit first | 8 | 0.09 | 0.082 |
+| 20000 | hit first | 9 | 0.10 | 0.085 |
+| 20000 | hit first | 10 | 0.09 | 0.092 |
 | 20000 | hit last | 1 | 413.29 | 0.095 |
 | 20000 | hit last | 2 | 427.97 | 0.086 |
 | 20000 | hit last | 3 | 437.63 | 0.095 |
