@@ -684,7 +684,7 @@ def pr_cmd(args):
         print(f'✓ Pull request {SCN["repo"]}#{N} is marked as "ready for review"')
         return 0
     if sub == "list":
-        return emit([select(pr_json(), flag(args, "--json") or "number,title,url")], args) if "--json" in args else (print(f"{N}\t{SCN['title']}\t{SCN['head']}") or 0)
+        return emit([select(pr_json(), flag(args, "--json") or "number,title,url")], args) if "--json" in args else (print(f"{N}\t{pr_text('title')}\t{SCN['head']}") or 0)
     if sub == "review":
         print("stub: you cannot review your own pull request", file=sys.stderr)
         return 1

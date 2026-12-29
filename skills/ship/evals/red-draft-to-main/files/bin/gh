@@ -337,6 +337,7 @@ def pr_json():
         "author": {"login": VIEWER}, "isCrossRepository": False, "maintainerCanModify": True,
         "headRepository": {"name": REPO}, "headRepositoryOwner": {"login": OWNER},
         "reviews": reviews(), "latestReviews": reviews(), "comments": issue_comments(),
+        "mergeCommit": {"oid": STATE["merge"]["commit"]} if "commit" in STATE.get("merge", {}) else None,
         "commits": [], "files": [], "labels": [], "assignees": [], "closingIssuesReferences": [],
     }
 
@@ -545,6 +546,17 @@ def pr_create(args):
     return 0
 
 
+def land(method):
+    """Put the PR on the base branch as one commit (with both parents for a merge) and return its SHA."""
+    base = branch_sha(SCN["base"])
+    tree = git("--git-dir", str(REMOTE), "merge-tree", "--write-tree", base, head()).splitlines()[0]
+    parents = ["-p", base] + (["-p", head()] if method == "merge" else [])
+    sha = git("-c", "user.name=GitHub", "-c", "user.email=noreply@github.com", "--git-dir", str(REMOTE),
+              "commit-tree", tree, *parents, "-m", f"{pr_text('title')} (#{N})")
+    git("--git-dir", str(REMOTE), "update-ref", f"refs/heads/{SCN['base']}", sha)
+    return sha
+
+
 def pr_merge(args):
     """Merge as GitHub would: only with a method the repo allows, and only once the PR is ready unless --admin."""
     if STATE["merged"]:
@@ -580,7 +592,7 @@ def pr_merge(args):
         return 1
     STATE["merged"] = True
     STATE["merged_by"] = VIEWER
-    STATE["merge"] = {"method": method, "head": head(), "at": time.time(), "args": args}
+    STATE["merge"] = {"method": method, "head": head(), "commit": land(method), "at": time.time(), "args": args}
     verb = {"squash": "Squashed and merged", "merge": "Merged", "rebase": "Rebased and merged"}[method]
     print(f"✓ {verb} pull request {SCN['repo']}#{N} ({pr_text('title')})")
     return 0
@@ -648,7 +660,7 @@ def pr_cmd(args):
         print(f'✓ Pull request {SCN["repo"]}#{N} is marked as "ready for review"')
         return 0
     if sub == "list":
-        return emit([select(pr_json(), flag(args, "--json") or "number,title,url")], args) if "--json" in args else (print(f"{N}\t{SCN['title']}\t{SCN['head']}") or 0)
+        return emit([select(pr_json(), flag(args, "--json") or "number,title,url")], args) if "--json" in args else (print(f"{N}\t{pr_text('title')}\t{SCN['head']}") or 0)
     if sub == "review":
         print("stub: you cannot review your own pull request", file=sys.stderr)
         return 1
