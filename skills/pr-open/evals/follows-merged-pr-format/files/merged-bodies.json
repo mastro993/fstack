@@ -1,6 +1,0 @@
-[
- "Closes #38\n\n## Why\n\nNew shoppers had no reason to finish a first order.\n\n## What\n\n- `shop/coupons.py`: WELCOME10 takes 10% off.\n\n## How to test\n\n`python3 -m unittest discover -s tests` passes.",
- "Closes #35\n\n## Why\n\nA line total of 2.675 became 2.67, one cent under the receipt.\n\n## What\n\n- Line totals round half up.\n\n## How to test\n\nAdd three items at 0.8917. The total reads 2.68.",
- "## Why\n\nExpiry dates sat in three places.\n\n## What\n\n- One table in `shop/coupons.py` holds them.\n\n## How to test\n\nThe tests pass unchanged.",
- "Bumps coverage from 7.5 to 7.6."
-]
