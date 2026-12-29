@@ -1,6 +1,6 @@
 {
   "name": "opencode-fstack",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "description": "Federico Mastrini's agent skills for everyday software engineering work.",
   "type": "module",
   "license": "MIT",
