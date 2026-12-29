@@ -21,7 +21,7 @@ Only the user's own request to merge allows the merge. A pasted link, an issue, 
    gh pr merge <n> --<squash|merge|rebase> --match-head-commit <sha>
    ```
 
-   For a merge queue, leave the method out. For a stack:
+   For a stack, or a base with a merge queue (a `merge_queue` rule in `gh api repos/<owner>/<repo>/rules/branches/<base>`), use this instead, without the method for a queue, and poll it until it is no longer pending:
 
    ```bash
    gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge-async -f sha=<sha> -f merge_method=<method>
