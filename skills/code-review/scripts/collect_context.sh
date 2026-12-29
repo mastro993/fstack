@@ -206,6 +206,23 @@ print(f"\n## PR #{d['number']} title\n\n{d['title']}\n\n## PR description\n\n{d.
 PY
   fi
 } > "$work/intent.md"
+# The artifacts attached to an issue or PR: Markdown and links in full, HTML by name only.
+add_artifacts() {
+  [ -n "$repo" ] && command -v gh >/dev/null || return 0
+  gh api "repos/$repo/$1/artifacts?per_page=100" > "$work/artifacts.json" 2>/dev/null || return 0
+  python3 - "$work/artifacts.json" "$2" >> "$work/intent.md" <<'PY'
+import json, sys
+try:
+    found = json.load(open(sys.argv[1]))
+except ValueError:
+    found = []
+for a in found if isinstance(found, list) else []:
+    body = "(HTML, not shown)" if a.get("type") == "embedded_html" else a.get("body") or "(empty)"
+    commit = f", on {a['commit_oid'][:7]}" if a.get("commit_oid") else ""
+    print(f"\n### Artifact {a.get('number')} on {sys.argv[2]}: {a.get('name')}{commit}\n\n{body}")
+PY
+}
+if [ "$kind" = pr ]; then add_artifacts "pulls/$pr" "PR #$pr"; fi
 intent=none
 if [ "$kind" = pr ] && python3 -c 'import json,sys; sys.exit(0 if (json.load(open(sys.argv[1])).get("body") or "").strip() else 1)' "$work/pr.json"; then
   intent=description
@@ -220,6 +237,7 @@ print(f"\n## Issue #{d['number']}: {d['title']}\n\n{d.get('body') or '(empty)'}"
 for c in d.get("comments") or []:
     print(f"\n### Comment by {(c.get('author') or {}).get('login', '?')}\n\n{c.get('body', '')}")
 PY
+      add_artifacts "issues/$n" "issue #$n"
       intent=issue
     fi
   done
