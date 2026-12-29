@@ -8,6 +8,8 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 **Goal:** a vision of the product you and the user share, in a spec someone can build from without reopening the conversation.
 
+Before you start, copy every step into your todo tool.
+
 A calling skill's rules win over these.
 
 The user decides scope, behavior, and UX. A product choice you make for them, or a part of their request you leave out, is an **assumption**, listed for them to overrule. Write no file in the repository: the spec is a draft in the harness's scratchpad, else a folder made with `mktemp -d`, until it is filed as issues.

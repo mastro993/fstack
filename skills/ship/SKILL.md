@@ -8,6 +8,8 @@ compatibility: Needs git and the gh CLI (authenticated). Uses the code-review, v
 
 **Goal:** a pull request you are convinced is ready for review, then watched until the user merges it.
 
+Before you start, copy every step into your todo tool.
+
 A calling skill's rules win over these.
 
 1. Commit only the files of this change, on its own branch. With no remote to push to, stop there and say so.

@@ -10,6 +10,7 @@
 Write each as a goal and a path, and nothing else:
 
 - `**Goal:**`, one sentence. Then the path: short numbered steps, each naming the skill that does it. Then `**Reply:**`.
+- A workflow skill, `shape`, and `shape-ux` say, right after the goal: "Before you start, copy every step into your todo tool."
 - A line stays only if deleting it changes what the agent does. No reasons, narration, examples of the obvious, or rule said twice.
 - Exact commands and formats stay when the agent can't guess them.
 
