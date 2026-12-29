@@ -114,7 +114,7 @@ cmd = args[:2]
 if "--help" in args or "-h" in args:
     print(f"gh stub: usage for `gh {' '.join(a for a in args if not a.startswith('-'))}` is not available in this sandbox")
 elif args[:1] in (["--version"], ["version"]):
-    print("gh version 2.103.3 (2026-10-26)")
+    print(f"gh version {state.get('gh_version', '2.103.3')} (stub)")
 elif cmd == ["auth", "status"]:
     print("github.com\n  ✓ Logged in to github.com account millbrook-volunteer")
 elif cmd == ["repo", "view"]:
@@ -164,6 +164,8 @@ elif cmd == ["issue", "comment"]:
     issue["comments"].append(body())
     save()
     print(f"{issue['url']}#issuecomment-1")
+elif cmd == ["issue", "artifact"] and tuple(map(int, state.get("gh_version", "2.103.3").split(".")[:2])) < (2, 103):
+    sys.exit('unknown command "artifact" for "gh issue"')
 elif args[:3] == ["issue", "artifact", "create"]:
     issue = pick(state["issues"], args[3])
     names, source, rest = flag("--name"), flag("--body-file", "-F"), args[4:]
