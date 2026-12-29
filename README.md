@@ -212,8 +212,8 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, pr-open, what pr-open needs, and implement-issues for a parent issue |
-| implement-issues | implement, what implement needs, pr-babysit, and what pr-babysit needs |
+| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, pr-open, pr-babysit, what they need, and implement-issues for a parent issue |
+| implement-issues | implement, and what implement needs |
 | optimize | measure, diagnose, implement, and what implement needs |
 | ship | pr-babysit, pr-open, and what they need |
 | handoff | verify, implement, and what implement needs |
