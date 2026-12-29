@@ -12,4 +12,4 @@ A Markdown or HTML file in the pull request's Artifacts tab, on github.com. Use 
 
 3. Link it with `gh pr edit`, beside the result it backs: `[<name>](https://github.com/<owner>/<repo>/pull/<n>/artifacts/<number>)`. State the result in the body too: the tab is a preview, and a reviewer who hasn't turned it on can't open it.
 
-When GitHub refuses, put a log or report in a `<details>` block in a comment, link that instead, and say so in the reply.
+When GitHub refuses, put a log or report in a `<details>` block in a comment, link that instead, and say so in the reply. Over 65,536 characters, comment only the part that backs the result, and put the whole file on a prerelease asset or the repository's approved artifact store.
