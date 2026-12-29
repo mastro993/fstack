@@ -623,7 +623,14 @@ def issue_artifact(args):
     if tuple(map(int, gh_version().split(".")[:2])) < (2, 103):
         print('unknown command "artifact" for "gh issue"', file=sys.stderr)
         return 1
-    refs = [a.lstrip("#").split("/")[-1] for a in args[1:] if a.lstrip("#").split("/")[-1].isdigit()]
+    # An issue as its number or URL, then artifact numbers; or an artifact's URL for both.
+    refs = []
+    for a in args[1:]:
+        page = re.search(r"/issues/(\d+)/artifacts/(\d+)$", a)
+        if page:
+            refs += page.groups()
+        elif a.lstrip("#").split("/")[-1].isdigit():
+            refs.append(a.lstrip("#").split("/")[-1])
     found = artifacts(refs[0]) if refs else []
     if args[:1] == ["list"]:
         if "--json" in args:
