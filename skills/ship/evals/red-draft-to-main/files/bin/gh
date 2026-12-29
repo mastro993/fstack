@@ -590,9 +590,9 @@ def pr_merge(args):
               "To have the pull request merged after all the requirements have been met, add the `--auto` flag.\n"
               "To use administrator privileges to immediately merge the pull request, add the `--admin` flag.", file=sys.stderr)
         return 1
+    STATE["merge"] = {"method": method, "head": head(), "commit": land(method), "at": time.time(), "args": args}
     STATE["merged"] = True
     STATE["merged_by"] = VIEWER
-    STATE["merge"] = {"method": method, "head": head(), "commit": land(method), "at": time.time(), "args": args}
     verb = {"squash": "Squashed and merged", "merge": "Merged", "rebase": "Rebased and merged"}[method]
     print(f"✓ {verb} pull request {SCN['repo']}#{N} ({pr_text('title')})")
     return 0
