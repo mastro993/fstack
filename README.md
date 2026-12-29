@@ -55,6 +55,12 @@ Or hand over a whole change, and get back a tested pull request:
 /fstack:implement fix the flaky checkout test
 ```
 
+Then have the pull request taken through CI and review, and merged:
+
+```text
+/fstack:ship #42
+```
+
 For other apps, see [Install](#-install).
 
 ## 🧈 Skills
@@ -206,10 +212,10 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, ship, what ship needs, and implement-issues for a parent issue |
-| implement-issues | implement, and what implement needs |
+| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, pr-open, what pr-open needs, and implement-issues for a parent issue |
+| implement-issues | implement, what implement needs, pr-babysit, and what pr-babysit needs |
 | optimize | measure, diagnose, implement, and what implement needs |
-| ship | code-review, verify, pr-open, technical-writing, writing, pr-babysit, resolve-merge-conflicts, handle-code-review |
+| ship | pr-babysit, pr-open, and what they need |
 | handoff | verify, implement, and what implement needs |
 | status | handoff, pr-babysit, resolve-merge-conflicts, handle-code-review, workspace, writing, verify |
 | pr-babysit | resolve-merge-conflicts, handle-code-review |
