@@ -1,14 +1,14 @@
 ---
 name: tdd
 description: Use when the user asks for test-first, TDD, or red-green work.
-compatibility: Needs the project's test runner.
+compatibility: Needs the project's test runner. Uses the status skill from the same plugin for a filed issue.
 ---
 
 # Test-driven development
 
 **Goal:** the new behavior working and everything else still working, each behavior proven by a check seen failing first.
 
-1. **Baseline.** Run the fast and full suites once, or take the caller's result, and note what is already red. Learn where tests live and how they are written.
+1. **Baseline.** For a filed issue nobody holds, assign it first, with the tracker commands of the **status** skill. Run the fast and full suites once, or take the caller's result, and note what is already red. Learn where tests live and how they are written.
 2. **List** the behaviors a caller would notice, each with its check: zero, one, and many; both sides of every boundary; invalid input and failing collaborators; simple ones first. Add existing behaviors that must stay and have no test. For a bug, start with the check that would have caught it.
    - The check is a test when a cheap local one exists. When a test would mostly check mocks, copy the code, or need infrastructure the suite doesn't run, use a script or command from the project's own tools.
    - Code with no tests: [references/legacy-code.md](references/legacy-code.md) first. A feature across layers, or a UI: [references/outside-in.md](references/outside-in.md).

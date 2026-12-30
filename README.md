@@ -213,7 +213,7 @@ If you install only some skills, include the ones they call:
 
 | Skill | Needs |
 | --- | --- |
-| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, handoff, pr-open, pr-babysit, what they need, and implement-issue for filed issues |
+| implement | diagnose, measure, technical-design, workspace, tdd, deslop, code-review, verify, status, handoff, pr-open, pr-babysit, what they need, and implement-issue for filed issues |
 | implement-issue | implement, status, and what they need |
 | optimize | measure, diagnose, implement, and what implement needs |
 | ship | pr-babysit, pr-open, and what they need |
@@ -222,7 +222,8 @@ If you install only some skills, include the ones they call:
 | pr-babysit | resolve-merge-conflicts, handle-code-review |
 | technical-writing | writing |
 | pr-open | technical-writing, writing |
-| diagnose | measure, verify |
+| diagnose | measure, verify, status |
+| tdd | status |
 | technical-design | domain-driven-design, recap, spec-review, measure, shape, round-table, workspace |
 | shape | technical-design, domain-driven-design, shape-ux, recap, spec-review, create-issues |
 | shape-ux | domain-driven-design, recap, create-issues |
