@@ -1,6 +1,6 @@
 ---
 name: implement-issue
-description: Use when the user asks to build, fix, or continue one or more filed issues, a parent issue with its sub-issues included. Not for work the user only describes in the chat.
+description: Use when asked to implement, fix, or continue a GitHub issue, or one filed in another tracker, given by link or number. One issue, several, or a parent with its sub-issues. Not for work only described in the chat.
 compatibility: Needs git, the tracker's CLI or MCP, the gh CLI (authenticated) for stacks, and subagents to work side by side. Uses the implement, status, workspace, pr-open, verify, pr-babysit, and handoff skills from the same plugin.
 ---
 
