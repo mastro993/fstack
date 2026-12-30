@@ -1,7 +1,7 @@
 ---
 name: diagnose
 description: Use when a bug, crash, failing check, slowdown, or leak has no known cause.
-compatibility: Needs git and a way to run the app. Uses the measure and verify skills from the same plugin when a cause turns on a number or a running app, and the status skill for a filed issue, and offers the fix.
+compatibility: Needs git and a way to run the app. Uses the measure and verify skills from the same plugin when a cause turns on a number or a running app, and offers the fix.
 ---
 
 # Diagnose
@@ -14,7 +14,7 @@ A calling skill's rules win over these.
 2. Test the user's explanation, and what already failed fixes assumed, like any other claim.
 3. Follow the symptom back to the first wrong decision in the code. For a slowdown or leak, profile the process, and take numbers from the **measure** skill.
 4. Confirm it with something the running program does that would differ if you were wrong, such as the bug vanishing when the condition is flipped in a throwaway copy and coming back when restored.
-5. When the user asked for a fix too and no other skill called, make it in their tree, at the cause, and show the reproduction passing. When it is for a filed issue nobody holds, assign the issue first, with the tracker commands of the **status** skill.
+5. When the user asked for a fix too and no other skill called, make it in their tree, at the cause, and show the reproduction passing.
 
 Without a reproduction, that observation, and the path from the line to the symptom, the answer is the strongest hypothesis, or "not reproduced" with what you need.
 
