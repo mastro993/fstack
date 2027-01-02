@@ -7,7 +7,7 @@
 - A skill refers to another one, its reference files and scripts included, as "the **<name>** skill", never by path.
 - A step that needs another agent asks for a subagent, on the session's model unless the user names one.
 
-Write each, except `wtf`, which stays one sentence, as a goal and a path, and nothing else:
+Write each as a goal and a path, and nothing else:
 
 - `**Goal:**`, one sentence. Then the path: short numbered steps, each naming the skill that does it. Then `**Reply:**`.
 - A workflow skill, `shape`, and `shape-ux` say, right after the goal: "Before you start, copy every step into your todo tool."
