@@ -1,0 +1,5 @@
+interface:
+  display_name: "WTF"
+  short_description: "Get the last message explained again, in much simpler words"
+policy:
+  allow_implicit_invocation: false

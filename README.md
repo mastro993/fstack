@@ -75,6 +75,7 @@ For other apps, see [Install](#-install).
 | 🔀 **Pull requests** | [ship](skills/ship/SKILL.md) · [pr-open](skills/pr-open/SKILL.md) · [pr-babysit](skills/pr-babysit/SKILL.md) · [resolve-merge-conflicts](skills/resolve-merge-conflicts/SKILL.md) |
 | ✍️ **Writing** | [writing](skills/writing/SKILL.md) · [technical-writing](skills/technical-writing/SKILL.md) · [writing-for-agents](skills/writing-for-agents/SKILL.md) |
 | 👩‍🍳 **Agent coordination** | [round-table](skills/round-table/SKILL.md) |
+| 🍴 **Misc** | [wtf](skills/wtf/SKILL.md) |
 
 Your agent starts these on its own when the work calls for them: `code-review`, `create-issues`, `deslop`, `diagnose`, `domain-driven-design`, `handle-code-review`, `handoff`, `implement`, `implement-issue`, `measure`, `pr-babysit`, `pr-open`, `recap`, `resolve-merge-conflicts`, `shape`, `shape-ux`, `ship`, `spec-review`, `status`, `tdd`, `technical-design`, `technical-writing`, `verify`, `workspace`, `writing`, and `writing-for-agents`. The others run when you type their name.
 
