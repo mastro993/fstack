@@ -46,6 +46,7 @@
     "./skills/verification-skill",
     "./skills/verify",
     "./skills/workspace",
+    "./skills/wtf",
     "./skills/writing",
     "./skills/writing-for-agents"
   ],

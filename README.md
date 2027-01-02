@@ -67,7 +67,7 @@ For other apps, see [Install](#-install).
 
 | Area | Skills |
 | --- | --- |
-| 🧭 **Planning** | [shape](skills/shape/SKILL.md) · [technical-design](skills/technical-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
+| 🧭 **Planning** | [shape](skills/shape/SKILL.md) · [technical-design](skills/technical-design/SKILL.md) · [domain-driven-design](skills/domain-driven-design/SKILL.md) · [recap](skills/recap/SKILL.md) · [wtf](skills/wtf/SKILL.md) · [spec-review](skills/spec-review/SKILL.md) · [create-issues](skills/create-issues/SKILL.md) |
 | 🎨 **UX** | [shape-ux](skills/shape-ux/SKILL.md) · [ux-stress-test](skills/ux-stress-test/SKILL.md) · [design-system](skills/design-system/SKILL.md) |
 | 🔨 **Build and verify** | [implement](skills/implement/SKILL.md) · [implement-issue](skills/implement-issue/SKILL.md) · [diagnose](skills/diagnose/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [measure](skills/measure/SKILL.md) · [optimize](skills/optimize/SKILL.md) · [perf-hunter](skills/perf-hunter/SKILL.md) · [verification-skill](skills/verification-skill/SKILL.md) · [verify](skills/verify/SKILL.md) · [workspace](skills/workspace/SKILL.md) |
 | 🔍 **Code quality** | [code-review](skills/code-review/SKILL.md) · [handle-code-review](skills/handle-code-review/SKILL.md) · [deslop](skills/deslop/SKILL.md) |
